@@ -31,6 +31,9 @@
       color: var(--text);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
     header {
       background: var(--surface);
@@ -86,8 +89,10 @@
     }
     .container {
       max-width: 960px;
+      width: 100%;
       margin: 0 auto;
-      padding: 26px 20px 72px;
+      padding: 28px 20px 72px;
+      flex: 1;
     }
     .tabs {
       display: flex;
@@ -120,175 +125,6 @@
       border-color: var(--primary);
       box-shadow: 0 2px 8px rgba(37, 99, 235, 0.22);
     }
-    .quick-tool {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-top: 3px solid var(--primary);
-      border-radius: 12px;
-      padding: 22px 20px;
-      margin-bottom: 32px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
-    }
-    .quick-tool-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-    }
-    .quick-tool h2 {
-      font-size: 1.05rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--text);
-    }
-    .quick-tool span.tag {
-      font-size: 0.74rem;
-      color: var(--primary);
-      background: var(--primary-soft);
-      padding: 3px 9px;
-      border-radius: 5px;
-      font-weight: 600;
-    }
-    .quick-tool p.desc {
-      font-size: 0.88rem;
-      color: var(--text-sub);
-      margin-bottom: 14px;
-    }
-    .chip-area {
-      display: none;
-      flex-wrap: wrap;
-      gap: 6px;
-      padding: 12px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      margin-bottom: 12px;
-      align-items: center;
-    }
-    .chip-area.has-items {
-      display: flex;
-    }
-    .chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 10px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 0.86rem;
-      font-weight: 500;
-      color: var(--text);
-    }
-    .chip.winner {
-      background: var(--primary);
-      color: #ffffff;
-      border-color: var(--primary);
-    }
-    .chip button {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-size: 0.95rem;
-      line-height: 1;
-      cursor: pointer;
-      padding: 0 2px;
-    }
-    .chip.winner button {
-      color: #dbeafe;
-    }
-    .chip button:hover {
-      color: var(--text);
-    }
-    .chip-meta {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 4px;
-      font-size: 0.78rem;
-      color: var(--text-sub);
-      font-weight: 500;
-    }
-    .reset-link {
-      border: none;
-      background: none;
-      color: var(--primary);
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .quick-input-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .quick-input-row input {
-      flex: 1;
-      min-width: 0;
-      padding: 11px 14px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.92rem;
-      background: var(--bg);
-      color: var(--text);
-      outline: none;
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-    .quick-input-row input:focus {
-      background: var(--surface);
-      border-color: var(--primary);
-    }
-    .btn-outline {
-      flex-shrink: 0;
-      padding: 11px 18px;
-      border: 1px solid var(--primary-border);
-      border-radius: 8px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: background 0.15s ease;
-    }
-    .btn-outline:hover {
-      background: #dbeafe;
-    }
-    .btn-primary {
-      width: 100%;
-      padding: 12px 18px;
-      border: none;
-      border-radius: 8px;
-      background: var(--primary);
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 0.93rem;
-      cursor: pointer;
-      transition: background 0.15s ease;
-    }
-    .btn-primary:hover:not(:disabled) {
-      background: var(--primary-hover);
-    }
-    .btn-primary:disabled {
-      background: #e2e8f0;
-      color: #94a3b8;
-      cursor: not-allowed;
-    }
-    #quickResult {
-      margin-top: 12px;
-      padding: 12px 14px;
-      border-radius: 8px;
-      background: var(--primary-soft);
-      border: 1px solid var(--primary-border);
-      font-weight: 700;
-      font-size: 0.96rem;
-      color: var(--primary-hover);
-      display: none;
-      text-align: center;
-    }
-    #quickResult.show {
-      display: block;
-    }
     .section-head {
       display: flex;
       align-items: center;
@@ -300,6 +136,11 @@
       font-weight: 700;
       color: var(--text);
       letter-spacing: -0.01em;
+    }
+    .tool-count {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-sub);
     }
     .grid {
       display: grid;
@@ -343,6 +184,17 @@
       color: var(--text-sub);
       line-height: 1.5;
     }
+    .empty-msg {
+      color: var(--text-sub);
+      font-size: 0.92rem;
+      margin-top: 16px;
+      padding: 36px 16px;
+      text-align: center;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      display: none;
+    }
     footer {
       text-align: center;
       padding: 32px 16px;
@@ -360,7 +212,7 @@
       <h1>베베그램 툴박스</h1>
       <p>일상의 계산부터 모임의 추첨까지, 설치 없이 바로 쓰는 스마트 도구함</p>
       <div class="search-box">
-        <input type="text" id="searchInput" placeholder="필요한 도구를 검색해 보세요 (예: 연봉, 중개보수, 사다리, 작명)" />
+        <input type="text" id="searchInput" placeholder="필요한 도구를 검색해 보세요 (예: 추첨, 경력, 이사, 작명)" />
       </div>
     </div>
   </header>
@@ -375,35 +227,17 @@
       <button class="tab-btn" data-cat="유틸·변환">유틸·변환</button>
     </div>
 
-    <section class="quick-tool">
-      <div class="quick-tool-head">
-        <h2>빠른 무작위 추첨</h2>
-        <span class="tag">Quick Draw</span>
-      </div>
-      <p class="desc">이름이나 항목을 하나씩 추가한 뒤 추첨하기를 누르세요.</p>
-
-      <div class="chip-area" id="chipArea">
-        <div class="chip-meta">
-          <span id="chipCount">등록된 항목 0개</span>
-          <button type="button" class="reset-link" onclick="clearItems()">전체 비우기</button>
-        </div>
-        <div id="chipList" style="display:flex; flex-wrap:wrap; gap:6px; width:100%;"></div>
-      </div>
-
-      <div class="quick-input-row">
-        <input type="text" id="nameInput" placeholder="이름 또는 항목 입력 (예: 김대리)" autocomplete="off" />
-        <button type="button" class="btn-outline" onclick="addItem()">추가</button>
-      </div>
-
-      <button type="button" class="btn-primary" id="drawBtn" onclick="pickRandom()" disabled>2개 이상 추가하면 추첨할 수 있습니다</button>
-      <div id="quickResult"></div>
-    </section>
-
     <div class="section-head">
-      <h2 class="section-title">전체 도구</h2>
+      <h2 class="section-title" id="sectionTitle">전체 도구</h2>
+      <span class="tool-count" id="toolCount"></span>
     </div>
     <div class="grid" id="toolsGrid">
       <!-- TOOLS_LIST_START -->
+      <a class="tool-card" href="/tools/random-draw/" data-cat="복불복·게임">
+        <span class="badge">복불복·게임</span>
+        <h3>무작위 이름 추첨기 (당첨자·순서)</h3>
+        <p>모임 당첨자 선정, 다중 경품 뽑기, 발표·당번 전체 순서 배정</p>
+      </a>
       <a class="tool-card" href="/tools/career-tenure-calc/" data-cat="금융·직장">
         <span class="badge">금융·직장</span>
         <h3>경력일 재직기간 계산기 (년월일)</h3>
@@ -421,126 +255,19 @@
       </a>
       <!-- TOOLS_LIST_END -->
     </div>
-    <p id="emptyMsg" style="color:#64748b; font-size:0.9rem; margin-top:12px; display:none;">검색 조건에 맞는 도구가 없습니다.</p>
+    <p id="emptyMsg" class="empty-msg">현재 선택하신 조건에 등록된 도구가 없습니다.</p>
   </main>
 
   <footer>
-    <p>© Bebegram Toolbox (bebegram.com). All rights reserved.</p>
+    <p>&copy; Bebegram Toolbox (bebegram.com). All rights reserved.</p>
   </footer>
 
   <script>
-    let drawItems = [];
-    let winnerIndex = -1;
-    let isDrawing = false;
-
-    const nameInput = document.getElementById('nameInput');
-    const chipArea = document.getElementById('chipArea');
-    const chipList = document.getElementById('chipList');
-    const chipCount = document.getElementById('chipCount');
-    const drawBtn = document.getElementById('drawBtn');
-    const quickResult = document.getElementById('quickResult');
-
-    function renderChips() {
-      chipList.innerHTML = '';
-      if (drawItems.length === 0) {
-        chipArea.classList.remove('has-items');
-      } else {
-        chipArea.classList.add('has-items');
-        chipCount.textContent = '등록된 항목 ' + drawItems.length + '개';
-        drawItems.forEach((item, idx) => {
-          const chip = document.createElement('span');
-          chip.className = 'chip' + (idx === winnerIndex ? ' winner' : '');
-          const textNode = document.createElement('span');
-          textNode.textContent = item;
-          const delBtn = document.createElement('button');
-          delBtn.type = 'button';
-          delBtn.setAttribute('aria-label', '삭제');
-          delBtn.textContent = '×';
-          delBtn.onclick = () => removeItem(idx);
-          chip.appendChild(textNode);
-          chip.appendChild(delBtn);
-          chipList.appendChild(chip);
-        });
-      }
-
-      if (drawItems.length >= 2) {
-        drawBtn.disabled = false;
-        drawBtn.textContent = '추첨하기 (' + drawItems.length + '명 중 1명 선정)';
-      } else {
-        drawBtn.disabled = true;
-        drawBtn.textContent = '2개 이상 추가하면 추첨할 수 있습니다';
-      }
-    }
-
-    function addItem() {
-      if (isDrawing) return;
-      const raw = nameInput.value.trim();
-      if (!raw) {
-        nameInput.focus();
-        return;
-      }
-      const parts = raw.split(',').map(s => s.trim()).filter(Boolean);
-      parts.forEach(p => drawItems.push(p));
-      winnerIndex = -1;
-      quickResult.classList.remove('show');
-      nameInput.value = '';
-      renderChips();
-      nameInput.focus();
-    }
-
-    function removeItem(idx) {
-      if (isDrawing) return;
-      drawItems.splice(idx, 1);
-      winnerIndex = -1;
-      quickResult.classList.remove('show');
-      renderChips();
-    }
-
-    function clearItems() {
-      if (isDrawing) return;
-      drawItems = [];
-      winnerIndex = -1;
-      quickResult.classList.remove('show');
-      renderChips();
-      nameInput.focus();
-    }
-
-    nameInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        addItem();
-      }
-    });
-
-    function pickRandom() {
-      if (isDrawing || drawItems.length < 2) return;
-      if (nameInput.value.trim()) {
-        addItem();
-      }
-      isDrawing = true;
-      drawBtn.disabled = true;
-      quickResult.classList.add('show');
-
-      let count = 0;
-      const timer = setInterval(() => {
-        const tempIdx = Math.floor(Math.random() * drawItems.length);
-        winnerIndex = tempIdx;
-        renderChips();
-        quickResult.textContent = '추첨 진행 중: ' + drawItems[tempIdx];
-        count++;
-        if (count > 14) {
-          clearInterval(timer);
-          const finalIdx = Math.floor(Math.random() * drawItems.length);
-          winnerIndex = finalIdx;
-          isDrawing = false;
-          renderChips();
-          quickResult.textContent = '선정 결과: ' + drawItems[finalIdx];
-        }
-      }, 65);
-    }
-
     const searchInput = document.getElementById('searchInput');
     const tabBtns = document.querySelectorAll('.tab-btn');
+    const sectionTitle = document.getElementById('sectionTitle');
+    const toolCount = document.getElementById('toolCount');
+    const emptyMsg = document.getElementById('emptyMsg');
     let currentCat = 'all';
 
     function filterCards() {
@@ -559,7 +286,9 @@
           card.style.display = 'none';
         }
       });
-      document.getElementById('emptyMsg').style.display = visible === 0 ? 'block' : 'none';
+      sectionTitle.textContent = currentCat === 'all' ? '전체 도구' : currentCat;
+      toolCount.textContent = visible + '개';
+      emptyMsg.style.display = visible === 0 ? 'block' : 'none';
     }
 
     searchInput.addEventListener('input', filterCards);
