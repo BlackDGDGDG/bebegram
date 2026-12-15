@@ -3,24 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>베베그램 툴즈 - 생활 계산기 및 웹 유틸리티 포털</title>
-  <meta name="description" content="금융, 직장, 부동산, 육아 계산기부터 모임용 추첨 도구와 단위 변환기까지 설치 없이 바로 사용하는 웹 유틸리티 모음입니다." />
+  <title>베베그램 툴박스 - 바로 쓰는 일상 계산기·추첨 도구함</title>
+  <meta name="description" content="금융, 직장, 부동산, 육아 계산부터 모임 추첨과 단위 변환까지 설치 없이 바로 쓰는 베베그램 스마트 도구함입니다." />
   <link rel="canonical" href="https://bebegram.com/" />
-  <meta property="og:title" content="베베그램 툴즈 - 생활 계산기 및 웹 유틸리티" />
-  <meta property="og:description" content="설치 없이 바로 사용하는 생활·금융·육아 계산기 및 추첨 유틸리티 모음" />
+  <meta property="og:title" content="베베그램 툴박스 - 바로 쓰는 일상 계산기·추첨 도구함" />
+  <meta property="og:description" content="일상의 계산부터 모임의 추첨까지, 설치 없이 바로 쓰는 스마트 도구함" />
   <meta property="og:url" content="https://bebegram.com/" />
   <meta property="og:type" content="website" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2750483885140323" crossorigin="anonymous"></script>
   <style>
     :root {
-      --bg: #fafafa;
+      --bg: #f8fafc;
       --surface: #ffffff;
-      --text: #111827;
-      --text-sub: #4b5563;
-      --muted: #9ca3af;
-      --border: #e5e7eb;
-      --accent: #111827;
-      --accent-soft: #f3f4f6;
+      --text: #0f172a;
+      --text-sub: #475569;
+      --muted: #94a3b8;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --primary-border: #bfdbfe;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -33,23 +35,27 @@
     header {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 44px 20px 36px;
+      padding: 42px 20px 34px;
     }
     .header-inner {
       max-width: 960px;
       margin: 0 auto;
     }
-    .brand-label {
-      font-size: 0.78rem;
+    .brand-pill {
+      display: inline-block;
+      font-size: 0.75rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 8px;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
     }
     header h1 {
-      font-size: 1.65rem;
-      font-weight: 700;
+      font-size: 1.75rem;
+      font-weight: 800;
       letter-spacing: -0.03em;
       color: var(--text);
       margin-bottom: 8px;
@@ -57,133 +63,242 @@
     header p {
       color: var(--text-sub);
       font-size: 0.95rem;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
     .search-box {
-      max-width: 460px;
+      max-width: 480px;
     }
     .search-box input {
       width: 100%;
-      padding: 12px 16px;
-      border-radius: 8px;
+      padding: 13px 16px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--bg);
       font-size: 0.95rem;
       color: var(--text);
       outline: none;
-      transition: border-color 0.15s ease, background 0.15s ease;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
     }
     .search-box input:focus {
       background: var(--surface);
-      border-color: var(--accent);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
     }
     .container {
       max-width: 960px;
       margin: 0 auto;
-      padding: 28px 20px 72px;
+      padding: 26px 20px 72px;
     }
     .tabs {
       display: flex;
-      gap: 6px;
+      gap: 8px;
       overflow-x: auto;
       padding-bottom: 12px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
       scrollbar-width: none;
     }
     .tabs::-webkit-scrollbar { display: none; }
     .tab-btn {
       flex-shrink: 0;
-      padding: 7px 14px;
-      border-radius: 6px;
+      padding: 8px 15px;
+      border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text-sub);
       font-size: 0.88rem;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
       transition: all 0.15s ease;
     }
     .tab-btn:hover {
-      border-color: #d1d5db;
-      color: var(--text);
+      border-color: var(--primary-border);
+      color: var(--primary);
     }
     .tab-btn.active {
-      background: var(--accent);
+      background: var(--primary);
       color: #ffffff;
-      border-color: var(--accent);
+      border-color: var(--primary);
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.22);
     }
     .quick-tool {
       background: var(--surface);
       border: 1px solid var(--border);
+      border-top: 3px solid var(--primary);
       border-radius: 12px;
-      padding: 22px 24px;
+      padding: 22px 20px;
       margin-bottom: 32px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
     }
     .quick-tool-head {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: center;
       margin-bottom: 6px;
     }
     .quick-tool h2 {
-      font-size: 1.02rem;
-      font-weight: 600;
+      font-size: 1.05rem;
+      font-weight: 700;
       letter-spacing: -0.02em;
+      color: var(--text);
     }
     .quick-tool span.tag {
-      font-size: 0.75rem;
-      color: var(--text-sub);
-      background: var(--accent-soft);
-      padding: 2px 8px;
-      border-radius: 4px;
-      font-weight: 500;
+      font-size: 0.74rem;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 3px 9px;
+      border-radius: 5px;
+      font-weight: 600;
     }
-    .quick-tool p {
+    .quick-tool p.desc {
       font-size: 0.88rem;
       color: var(--text-sub);
       margin-bottom: 14px;
     }
-    .quick-row {
+    .chip-area {
+      display: none;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+    .chip-area.has-items {
+      display: flex;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .chip.winner {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    .chip button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0 2px;
+    }
+    .chip.winner button {
+      color: #dbeafe;
+    }
+    .chip button:hover {
+      color: var(--text);
+    }
+    .chip-meta {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+      font-size: 0.78rem;
+      color: var(--text-sub);
+      font-weight: 500;
+    }
+    .reset-link {
+      border: none;
+      background: none;
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .quick-input-row {
       display: flex;
       gap: 8px;
-      flex-wrap: wrap;
+      margin-bottom: 10px;
     }
-    .quick-row input {
+    .quick-input-row input {
       flex: 1;
-      min-width: 200px;
+      min-width: 0;
       padding: 11px 14px;
       border: 1px solid var(--border);
       border-radius: 8px;
       font-size: 0.92rem;
       background: var(--bg);
+      color: var(--text);
       outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
-    .quick-row input:focus {
+    .quick-input-row input:focus {
       background: var(--surface);
-      border-color: var(--accent);
+      border-color: var(--primary);
     }
-    .quick-row button {
+    .btn-outline {
+      flex-shrink: 0;
       padding: 11px 18px;
-      border: none;
+      border: 1px solid var(--primary-border);
       border-radius: 8px;
-      background: var(--accent);
-      color: #ffffff;
-      font-weight: 600;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
       font-size: 0.9rem;
       cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .btn-outline:hover {
+      background: #dbeafe;
+    }
+    .btn-primary {
+      width: 100%;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.93rem;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+    .btn-primary:disabled {
+      background: #e2e8f0;
+      color: #94a3b8;
+      cursor: not-allowed;
     }
     #quickResult {
       margin-top: 12px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      color: var(--text);
-      min-height: 22px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--primary-hover);
+      display: none;
+      text-align: center;
+    }
+    #quickResult.show {
+      display: block;
+    }
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
     }
     .section-title {
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--text-sub);
-      margin-bottom: 14px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
       letter-spacing: -0.01em;
     }
     .grid {
@@ -197,28 +312,29 @@
       color: inherit;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 20px;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
     }
     .tool-card:hover {
-      border-color: #9ca3af;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+      border-color: var(--primary-border);
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.08);
+      transform: translateY(-2px);
     }
     .badge {
       display: inline-block;
       font-size: 0.74rem;
-      font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 4px;
-      background: var(--accent-soft);
-      color: var(--text-sub);
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 5px;
+      background: var(--primary-soft);
+      color: var(--primary);
       margin-bottom: 10px;
     }
     .tool-card h3 {
-      font-size: 1.02rem;
+      font-size: 1.04rem;
       margin-bottom: 6px;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: -0.02em;
       color: var(--text);
     }
@@ -240,11 +356,11 @@
 <body>
   <header>
     <div class="header-inner">
-      <div class="brand-label">Bebegram Tools</div>
-      <h1>생활 계산기 및 웹 유틸리티</h1>
-      <p>금융·부동산·육아 계산부터 모임 추첨까지 설치 없이 바로 사용할 수 있는 실용 도구 모음</p>
+      <div class="brand-pill">Bebegram Toolbox</div>
+      <h1>베베그램 툴박스</h1>
+      <p>일상의 계산부터 모임의 추첨까지, 설치 없이 바로 쓰는 스마트 도구함</p>
       <div class="search-box">
-        <input type="text" id="searchInput" placeholder="도구 검색 (예: 연봉, 중개보수, 사다리, 작명)" />
+        <input type="text" id="searchInput" placeholder="필요한 도구를 검색해 보세요 (예: 연봉, 중개보수, 사다리, 작명)" />
       </div>
     </div>
   </header>
@@ -264,49 +380,151 @@
         <h2>빠른 무작위 추첨</h2>
         <span class="tag">Quick Draw</span>
       </div>
-      <p>항목이나 이름을 쉼표(,)로 구분하여 입력하면 무작위로 한 항목을 선정합니다.</p>
-      <div class="quick-row">
-        <input type="text" id="namesInput" placeholder="항목 입력 (예: 김대리, 박과장, 이팀장, 최사원)" />
-        <button type="button" onclick="pickRandom()">추첨하기</button>
+      <p class="desc">이름이나 항목을 하나씩 추가한 뒤 추첨하기를 누르세요.</p>
+
+      <div class="chip-area" id="chipArea">
+        <div class="chip-meta">
+          <span id="chipCount">등록된 항목 0개</span>
+          <button type="button" class="reset-link" onclick="clearItems()">전체 비우기</button>
+        </div>
+        <div id="chipList" style="display:flex; flex-wrap:wrap; gap:6px; width:100%;"></div>
       </div>
+
+      <div class="quick-input-row">
+        <input type="text" id="nameInput" placeholder="이름 또는 항목 입력 (예: 김대리)" autocomplete="off" />
+        <button type="button" class="btn-outline" onclick="addItem()">추가</button>
+      </div>
+
+      <button type="button" class="btn-primary" id="drawBtn" onclick="pickRandom()" disabled>2개 이상 추가하면 추첨할 수 있습니다</button>
       <div id="quickResult"></div>
     </section>
 
-    <h2 class="section-title">전체 도구 목록</h2>
+    <div class="section-head">
+      <h2 class="section-title">전체 도구</h2>
+    </div>
     <div class="grid" id="toolsGrid">
       <!-- TOOLS_LIST_START -->
       <a class="tool-card" href="/tools/baby-name/" data-cat="육아·가족">
         <span class="badge">육아·가족</span>
-        <h3>성씨별 신생아 아기 이름 작명기</h3>
-        <p>성씨 입력 기반 신생아 이름 추천, 스타일 필터, 발음오행 분석 및 뜻풀이</p>
+        <h3>성씨별 아기 이름 작명기</h3>
+        <p>성씨와 발음오행, 선호 스타일을 반영한 신생아 이름 추천 및 뜻풀이</p>
       </a>
       <!-- TOOLS_LIST_END -->
     </div>
-    <p id="emptyMsg" style="color:#6b7280; font-size:0.9rem; margin-top:12px; display:none;">조건에 맞는 도구가 없습니다.</p>
+    <p id="emptyMsg" style="color:#64748b; font-size:0.9rem; margin-top:12px; display:none;">검색 조건에 맞는 도구가 없습니다.</p>
   </main>
 
   <footer>
-    <p>© Bebegram Tools (bebegram.com). All rights reserved.</p>
+    <p>© Bebegram Toolbox (bebegram.com). All rights reserved.</p>
   </footer>
 
   <script>
-    function pickRandom() {
-      const raw = document.getElementById('namesInput').value;
-      const items = raw.split(',').map(s => s.trim()).filter(Boolean);
-      const out = document.getElementById('quickResult');
-      if (items.length < 2) {
-        out.textContent = '쉼표(,)로 구분하여 2개 이상의 항목을 입력해 주세요.';
+    let drawItems = [];
+    let winnerIndex = -1;
+    let isDrawing = false;
+
+    const nameInput = document.getElementById('nameInput');
+    const chipArea = document.getElementById('chipArea');
+    const chipList = document.getElementById('chipList');
+    const chipCount = document.getElementById('chipCount');
+    const drawBtn = document.getElementById('drawBtn');
+    const quickResult = document.getElementById('quickResult');
+
+    function renderChips() {
+      chipList.innerHTML = '';
+      if (drawItems.length === 0) {
+        chipArea.classList.remove('has-items');
+      } else {
+        chipArea.classList.add('has-items');
+        chipCount.textContent = '등록된 항목 ' + drawItems.length + '개';
+        drawItems.forEach((item, idx) => {
+          const chip = document.createElement('span');
+          chip.className = 'chip' + (idx === winnerIndex ? ' winner' : '');
+          const textNode = document.createElement('span');
+          textNode.textContent = item;
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.setAttribute('aria-label', '삭제');
+          delBtn.textContent = '×';
+          delBtn.onclick = () => removeItem(idx);
+          chip.appendChild(textNode);
+          chip.appendChild(delBtn);
+          chipList.appendChild(chip);
+        });
+      }
+
+      if (drawItems.length >= 2) {
+        drawBtn.disabled = false;
+        drawBtn.textContent = '추첨하기 (' + drawItems.length + '명 중 1명 선정)';
+      } else {
+        drawBtn.disabled = true;
+        drawBtn.textContent = '2개 이상 추가하면 추첨할 수 있습니다';
+      }
+    }
+
+    function addItem() {
+      if (isDrawing) return;
+      const raw = nameInput.value.trim();
+      if (!raw) {
+        nameInput.focus();
         return;
       }
+      const parts = raw.split(',').map(s => s.trim()).filter(Boolean);
+      parts.forEach(p => drawItems.push(p));
+      winnerIndex = -1;
+      quickResult.classList.remove('show');
+      nameInput.value = '';
+      renderChips();
+      nameInput.focus();
+    }
+
+    function removeItem(idx) {
+      if (isDrawing) return;
+      drawItems.splice(idx, 1);
+      winnerIndex = -1;
+      quickResult.classList.remove('show');
+      renderChips();
+    }
+
+    function clearItems() {
+      if (isDrawing) return;
+      drawItems = [];
+      winnerIndex = -1;
+      quickResult.classList.remove('show');
+      renderChips();
+      nameInput.focus();
+    }
+
+    nameInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        addItem();
+      }
+    });
+
+    function pickRandom() {
+      if (isDrawing || drawItems.length < 2) return;
+      if (nameInput.value.trim()) {
+        addItem();
+      }
+      isDrawing = true;
+      drawBtn.disabled = true;
+      quickResult.classList.add('show');
+
       let count = 0;
       const timer = setInterval(() => {
-        const temp = items[Math.floor(Math.random() * items.length)];
-        out.textContent = '추첨 중: ' + temp;
+        const tempIdx = Math.floor(Math.random() * drawItems.length);
+        winnerIndex = tempIdx;
+        renderChips();
+        quickResult.textContent = '추첨 진행 중: ' + drawItems[tempIdx];
         count++;
-        if (count > 12) {
+        if (count > 14) {
           clearInterval(timer);
-          const winner = items[Math.floor(Math.random() * items.length)];
-          out.textContent = '선정 결과: ' + winner;
+          const finalIdx = Math.floor(Math.random() * drawItems.length);
+          winnerIndex = finalIdx;
+          isDrawing = false;
+          renderChips();
+          quickResult.textContent = '선정 결과: ' + drawItems[finalIdx];
         }
       }, 65);
     }
@@ -343,6 +561,8 @@
         filterCards();
       });
     });
+
+    filterCards();
   </script>
 </body>
 </html>
