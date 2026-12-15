@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>이사 당일 잔금 및 공과금 통합 정산 계산기 - 베베그램 툴박스</title>
+    <meta name="description" content="아파트 오피스텔 이사 당일 잔금, 관리비 일할 계산, 장기수선충당금 환급, 선수관리비 정산을 한 번에 정확하게 계산하세요.">
+    <link rel="canonical" href="https://bebegram.com/tools/moving-settlement/">
+    
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="이사 당일 잔금 및 공과금 통합 정산 계산기">
+    <meta property="og:description" content="아파트 오피스텔 이사 당일 잔금, 관리비 일할 계산, 장기수선충당금 환급, 선수관리비 정산을 한 번에 정확하게 계산하세요.">
+    <meta property="og:url" content="https://bebegram.com/tools/moving-settlement/">
+    <meta property="og:site_name" content="베베그램 툴박스">
+
+    <!-- Structured Data: FAQPage -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "장기수선충당금은 누가 돌려받나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "장기수선충당금은 소유자가 부담해야 하는 금액이므로, 임차인(세입자)이 거주 기간 동안 관리비를 통해 대신 납부한 금액은 퇴거 시 집주인(임대인)으로부터 반환받아야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "이사 당일 관리비는 어떻게 정산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "이사 당일이 속한 달의 총 일수와 실제 거주한 일수를 기준으로 당월 관리비를 일할 계산합니다. 보통 관리사무소에서 중간 관리비 정산서를 발급받아 확인합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "선수관리비(관리비 예치금)는 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "건물 입주 시 최초에 관리비 납부의 유예를 위해 예치해 두는 금액입니다. 매매 시에는 매수인이 기존 매도인의 선수관리비 승계 금액을 매도인에게 지급하고, 퇴거 시에는 다음 세입자나 집주인으로부터 전액 반환받습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "도시가스 요금은 어떻게 정산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "이사 당일 오전 도시가스 고객센터에 연락하거나 자가 검침을 통해 계량기 지시수를 확인한 후, 당일까지 사용한 요금을 정산하여 즉시 납부하거나 계좌로 송금합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "계산 결과는 법적 효력이 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "본 계산기는 실무 기준에 따른 참고용 산출 도구입니다. 정확한 금액은 아파트 관리사무소 및 도시가스·한전 등 유관 기관의 공식 고지서 및 중간 정산 내역을 우선으로 하여 최종 확인하시기 바랍니다."
+          }
+        }
+      ]
+    }
+    </script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2750483885140323" crossorigin="anonymous"></script>
+
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --primary-light: #eff6ff;
+            --primary-border: #bfdbfe;
+            --danger: #dc2626;
+            --success: #16a34a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* 네비게이션 바 */
+        header {
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-home {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .nav-home:hover {
+            text-decoration: underline;
+        }
+
+        .nav-badge {
+            background: var(--primary-light);
+            color: var(--primary);
+            border: 1px solid var(--primary-border);
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* 메인 컨테이너 */
+        main {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .page-title-box {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .category-label {
+            display: inline-block;
+            color: var(--primary);
+            background: var(--primary-light);
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        h1 {
+            font-size: 1.85rem;
+            font-weight: 700;
+            color: var(--text-main);
+            letter-spacing: -0.025em;
+        }
+
+        /* 카드 컴포넌트 스타일 */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-top: 3px solid var(--primary);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-main);
+        }
+
+        /* 폼 그룹 */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+
+        .label-desc {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 0.2rem;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="date"],
+        select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 1rem;
+            color: var(--text-main);
+            background: #fff;
+            transition: border-color 0.15s ease;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+
+        /* 버튼 스타일 */
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 0.875rem 1.5rem;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: background-color 0.15s ease;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-secondary {
+            background-color: #e2e8f0;
+            color: var(--text-main);
+        }
+
+        .btn-secondary:hover {
+            background-color: #cbd5e1;
+        }
+
+        .btn-copy {
+            background-color: #0f172a;
+            color: white;
+            margin-top: 1rem;
+            width: 100%;
+        }
+
+        .btn-copy:hover {
+            background-color: #1e293b;
+        }
+
+        /* 결과 영역 (초기 숨김) */
+        #resultSection {
+            display: none;
+        }
+
+        .highlight-box {
+            background: var(--primary-light);
+            border: 1px solid var(--primary-border);
+            border-radius: 6px;
+            padding: 1.5rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .highlight-title {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .highlight-amount {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .highlight-subtext {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+
+        /* 영수증 테이블 */
+        .receipt-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .receipt-table th,
+        .receipt-table td {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--border-color);
+            text-align: left;
+        }
+
+        .receipt-table th {
+            background-color: #f1f5f9;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .receipt-table td.text-right,
+        .receipt-table th.text-right {
+            text-align: right;
+        }
+
+        .receipt-table tr.total-row {
+            font-weight: 700;
+            background-color: var(--primary-light);
+        }
+
+        .receipt-table tr.total-row td {
+            border-top: 2px solid var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+
+        /* 텍스트 복사 영역 */
+        .copy-box {
+            background: #f1f5f9;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 1rem;
+            font-family: monospace;
+            font-size: 0.85rem;
+            white-space: pre-wrap;
+            word-break: break-all;
+            margin-top: 1rem;
+            max-height: 200px;
+            overflow-y: auto;
+            color: var(--text-main);
+        }
+
+        /* 가이드 콘텐츠 섹션 스타일 */
+        .guide-section {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .guide-section h2 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+
+        .guide-section h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 1.5rem 0 0.75rem 0;
+            color: var(--text-main);
+        }
+
+        .guide-section p {
+            margin-bottom: 1rem;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .guide-section ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .guide-section li {
+            margin-bottom: 0.5rem;
+        }
+
+        .guide-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+        }
+
+        .guide-table th, .guide-table td {
+            border: 1px solid var(--border-color);
+            padding: 0.75rem;
+            text-align: left;
+        }
+
+        .guide-table th {
+            background-color: #f1f5f9;
+            font-weight: 600;
+        }
+
+        /* FAQ 스타일 */
+        .faq-item {
+            margin-bottom: 1.25rem;
+        }
+
+        .faq-q {
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 0.25rem;
+        }
+
+        .faq-a {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* 푸터 */
+        footer {
+            text-align: center;
+            padding: 2.5rem 0;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border-color);
+            background: var(--card-bg);
+        }
+
+        /* 반응형 디자인 */
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .form-group.full-width {
+                grid-column: span 1;
+            }
+            h1 {
+                font-size: 1.5rem;
+            }
+            .card {
+                padding: 1.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 네비게이션 바 -->
+    <header>
+        <div class="nav-container">
+            <a href="/" class="nav-home">← 베베그램 툴박스 홈</a>
+            <span class="nav-badge">Bebegram Toolbox</span>
+        </div>
+    </header>
+
+    <!-- 메인 컨텐츠 영역 -->
+    <main>
+        <div class="page-title-box">
+            <span class="category-label">생활·부동산</span>
+            <h1>이사 당일 잔금 및 공과금 통합 정산 계산기</h1>
+        </div>
+
+        <!-- 입력 폼 카드 -->
+        <div class="card">
+            <h2 class="card-title">정산 조건 입력</h2>
+            <form id="settlementForm" onsubmit="return false;">
+                
+                <div class="form-grid">
+                    <!-- 거래 유형 선택 -->
+                    <div class="form-group">
+                        <label for="tradeType">거래 유형</label>
+                        <select id="tradeType" onchange="toggleTradeType()">
+                            <option value="jeonse">전세/월세 퇴거</option>
+                            <option value="sale">매매</option>
+                        </select>
+                    </div>
+
+                    <!-- 이사일 입력 -->
+                    <div class="form-group">
+                        <label for="moveDate">이사일 (잔금일)</label>
+                        <input type="date" id="moveDate" required>
+                    </div>
+
+                    <!-- 보증금 또는 매매 잔금 -->
+                    <div class="form-group full-width" id="depositGroup">
+                        <label id="principalLabel" for="principalAmount">보증금 반환 금액 (원)</label>
+                        <input type="text" id="principalAmount" placeholder="예: 300,000,000" onkeyup="formatCurrencyInput(this)">
+                        <div class="label-desc" id="principalDesc">임대인이 임차인에게 반환해야 할 보증금 총액입니다.</div>
+                    </div>
+
+                    <!-- 선수관리비 -->
+                    <div class="form-group">
+                        <label for="advanceManagementFee">선수관리비 (원)</label>
+                        <input type="text" id="advanceManagementFee" placeholder="예: 300,000" onkeyup="formatCurrencyInput(this)">
+                        <div class="label-desc">관리비 예치금으로 승계 또는 반환되는 금액입니다.</div>
+                    </div>
+
+                    <!-- 장기수선충당금 환급액 -->
+                    <div class="form-group" id="ltsrfGroup">
+                        <label for="ltsrfAmount">장기수선충당금 환급액 (원)</label>
+                        <input type="text" id="ltsrfAmount" placeholder="예: 150,000" onkeyup="formatCurrencyInput(this)">
+                        <div class="label-desc">거주 기간 동안 납부한 장기수선충당금 총액입니다.</div>
+                    </div>
+
+                    <!-- 관리비 일할 계산 -->
+                    <div class="form-group">
+                        <label for="monthlyManagementFee">당월 총 관리비 (원)</label>
+                        <input type="text" id="monthlyManagementFee" placeholder="예: 200,000" onkeyup="formatCurrencyInput(this)">
+                        <div class="label-desc">이사 당일 속한 월의 총 관리비 부과액입니다.</div>
+                    </div>
+
+                    <!-- 도시가스/수도 정산 -->
+                    <div class="form-group">
+                        <label for="utilityFee">도시가스 및 수도 기본료 등 (원)</label>
+                        <input type="text" id="utilityFee" placeholder="예: 45,000" onkeyup="formatCurrencyInput(this)">
+                        <div class="label-desc">당월 실사용 정산 요금 또는 정산 합계액입니다.</div>
+                    </div>
+
+                    <!-- 기타 가감 항목 -->
+                    <div class="form-group">
+                        <label for="extraFee">기타 가감 항목 (원)</label>
+                        <input type="text" id="extraFee" placeholder="예: 0" onkeyup="formatCurrencyInput(this)">
+                        <div class="label-desc">추가 정산이 필요한 수수료나 협의 금액 (+/-)</div>
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button type="button" class="btn btn-secondary" onclick="resetForm()">초기화</button>
+                    <button type="button" class="btn btn-primary" onclick="calculateSettlement()">정산 결과 산출하기</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- 정산 결과 카드 (계산 전 숨김) -->
+        <div class="card" id="resultSection">
+            <h2 class="card-title">통합 정산 산출 결과</h2>
+            
+            <div class="highlight-box">
+                <div class="highlight-title" id="resultHeadline">최종 수령/입금 정산 총액</div>
+                <div class="highlight-amount" id="totalSettlementAmount">0 원</div>
+                <div class="highlight-subtext" id="resultSubDescription">세부 항목을 확인하신 후 정산을 진행하세요.</div>
+            </div>
+
+            <h3 style="font-size: 1.05rem; font-weight: 600; margin-bottom: 0.75rem;">항목별 상세 영수증</h3>
+            <table class="receipt-table" id="receiptTable">
+                <thead>
+                    <tr>
+                        <th>정산 항목</th>
+                        <th>산출 근거 및 설명</th>
+                        <th class="text-right">금액 (원)</th>
+                    </tr>
+                </thead>
+                <tbody id="receiptTableBody">
+                    <!-- 자바스크립트로 동적 생성 -->
+                </tbody>
+            </table>
+
+            <div style="margin-top: 2rem;">
+                <h3 style="font-size: 1.05rem; font-weight: 600; margin-bottom: 0.5rem;">임대인/중개사 전달용 텍스트</h3>
+                <div class="copy-box" id="copyTextContent">여기에 복사할 텍스트가 표시됩니다.</div>
+                <button type="button" class="btn btn-copy" onclick="copyResultText()">정산 내역 텍스트 원클릭 복사</button>
+            </div>
+        </div>
+
+        <!-- 가이드 및 정보성 콘텐츠 섹션 -->
+        <section class="guide-section">
+            <h2>이사 당일 통합 정산 가이드</h2>
+            <p>아파트 및 오피스텔 이사 당일에는 보증금(또는 매매 잔금) 외에도 관리비 일할 계산, 장기수선충당금 반환, 선수관리비 정산 등 복잡한 금전 거래가 동시에 이루어집니다. 현행 실무 기준에 맞춘 정확한 산출 방식을 통해 분쟁 없는 깔끔한 정산을 진행할 수 있습니다.</p>
+
+            <h3>이용 방법 및 주요 입력 항목</h3>
+            <ul>
+                <li><strong>거래 유형:</strong> 전월세 퇴거인지 매매인지 선택합니다. 전월세의 경우 보증금 반환과 장기수선충당금 정산이 핵심이며, 매매의 경우 선수관리비 승계가 포함됩니다.</li>
+                <li><strong>이사일 (잔금일):</strong> 공과금 및 관리비 일할 계산의 기준이 되는 날짜입니다. 해당 월의 총 일수를 기준으로 당일까지의 사용분을 계산합니다.</li>
+                <li><strong>장기수선충당금:</strong> 아파트 주요 시설 교체 및 보수를 위해 세입자가 관리비로 대납한 금액입니다. 퇴거 시 집주인으로부터 전액 환급받아야 합니다.</li>
+                <li><strong>선수관리비:</strong> 최초 입주 시 예치해 두는 금액으로, 매매 시 매수인이 승계하고 매도인이 돌려받는 구조입니다.</li>
+            </ul>
+
+            <h3>관리비 및 공과금 일할 계산 기준</h3>
+            <p>관리비는 이사 당일을 기준으로 전 거주자와 신규 거주자가 나누어 부담합니다. 일반적으로 아파트 관리사무소에 이사 일자를 통보하면 '중간 관리비 정산서'를 발급받을 수 있으며, 이를 바탕으로 정확한 일할 계산이 가능합니다.</p>
+
+            <table class="guide-table">
+                <thead>
+                    <tr>
+                        <th>정산 항목</th>
+                        <th>부담 주체</th>
+                        <th>산출 기준 및 참고 사항</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>보증금 / 잔금</td>
+                        <td>임대인 ↔ 임차인</td>
+                        <td>전액 반환 또는 매매 대금 정산</td>
+                    </tr>
+                    <tr>
+                        <td>장기수선충당금</td>
+                        <td>임대인 (집주인)</td>
+                        <td>실거주 기간 납부 총액 임차인에게 환급</td>
+                    </tr>
+                    <tr>
+                        <td>선수관리비</td>
+                        <td>매도인 ↔ 매수인 (매매 시)</td>
+                        <td>최초 예치금 승계 및 정산</td>
+                    </tr>
+                    <tr>
+                        <td>당월 관리비 및 공과금</td>
+                        <td>이사일 기준으로 일할 계산 분담</td>
+                        <td>당월 총 관리비 ÷ 당월 총 일수 × 거주 일수</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>자주 묻는 질문 (FAQ)</h3>
+            
+            <div class="faq-item" style="margin-top: 1.5rem;">
+                <div class="faq-q">Q. 장기수선충당금은 누가 돌려받나요?</div>
+                <div class="faq-a">장기수선충당금은 소유자가 부담해야 하는 금액이므로, 임차인(세입자)이 거주 기간 동안 관리비를 통해 대신 납부한 금액은 퇴거 시 집주인(임대인)으로부터 반환받아야 합니다.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-q">Q. 이사 당일 관리비는 어떻게 정산하나요?</div>
+                <div class="faq-a">이사 당일이 속한 달의 총 일수와 실제 거주한 일수를 기준으로 당월 관리비를 일할 계산합니다. 보통 관리사무소에서 중간 관리비 정산서를 발급받아 확인합니다.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-q">Q. 선수관리비(관리비 예치금)는 무엇인가요?</div>
+                <div class="faq-a">건물 입주 시 최초에 관리비 납부의 유예를 위해 예치해 두는 금액입니다. 매매 시에는 매수인이 기존 매도인의 선수관리비 승계 금액을 매도인에게 지급하고, 퇴거 시에는 다음 세입자나 집주인으로부터 전액 반환받습니다.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-q">Q. 도시가스 요금은 어떻게 정산하나요?</div>
+                <div class="faq-a">이사 당일 오전 도시가스 고객센터에 연락하거나 자가 검침을 통해 계량기 지시수를 확인한 후, 당일까지 사용한 요금을 정산하여 즉시 납부하거나 계좌로 송금합니다.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-q">Q. 계산 결과는 법적 효력이 있나요?</div>
+                <div class="faq-a">본 계산기는 실무 기준에 따른 참고용 산출 도구입니다. 정확한 금액은 아파트 관리사무소 및 도시가스·한전 등 유관 기관의 공식 고지서 및 중간 정산 내역을 우선으로 하여 최종 확인하시기 바랍니다.</div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 푸터 -->
+    <footer>
+        <p>&copy; 베베그램 툴박스. All rights reserved.</p>
+    </footer>
+
+    <!-- 자바스크립트 로직 -->
+    <script>
+        // 오늘 날짜 기본 설정
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('moveDate').value = today;
+            toggleTradeType();
+        });
+
+        // 거래 유형 변경에 따른 UI 조정
+        function toggleTradeType() {
+            const tradeType = document.getElementById('tradeType').value;
+            const principalLabel = document.getElementById('principalLabel');
+            const principalDesc = document.getElementById('principalDesc');
+            const ltsrfGroup = document.getElementById('ltsrfGroup');
+
+            if (tradeType === 'jeonse') {
+                principalLabel.textContent = '보증금 반환 금액 (원)';
+                principalDesc.textContent = '임대인이 임차인에게 반환해야 할 보증금 총액입니다.';
+                ltsrfGroup.style.display = 'block';
+            } else {
+                principalLabel.textContent = '매매 잔금 금액 (원)';
+                principalDesc.textContent = '매수인이 매도인에게 지급해야 할 최종 매매 잔금입니다.';
+                ltsrfGroup.style.display = 'none';
+            }
+        }
+
+        // 숫자 천단위 콤마 포맷팅
+        function formatCurrencyInput(input) {
+            let value = input.value.replace(/[^0-9]/g, '');
+            if (value) {
+                value = Number(value).toLocaleString('ko-KR');
+            }
+            input.value = value;
+        }
+
+        function parseCurrency(value) {
+            if (!value) return 0;
+            return Number(value.replace(/[^0-9]/g, '')) || 0;
+        }
+
+        // 초기화 버튼
+        function resetForm() {
+            document.getElementById('settlementForm').reset();
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('moveDate').value = today;
+            toggleTradeType();
+            document.getElementById('resultSection').style.display = 'none';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 일할 계산 로직 및 결과 산출
+        function calculateSettlement() {
+            const tradeType = document.getElementById('tradeType').value;
+            const moveDateStr = document.getElementById('moveDate').value;
+            
+            if (!moveDateStr) {
+                alert('이사일을 정확히 선택해주세요.');
+                return;
+            }
+
+            const principal = parseCurrency(document.getElementById('principalAmount').value);
+            const advanceFee = parseCurrency(document.getElementById('advanceManagementFee').value);
+            const ltsrf = tradeType === 'jeonse' ? parseCurrency(document.getElementById('ltsrfAmount').value) : 0;
+            const monthlyFee = parseCurrency(document.getElementById('monthlyManagementFee').value);
+            const utilityFee = parseCurrency(document.getElementById('utilityFee').value);
+            const extraFee = parseCurrency(document.getElementById('extraFee').value);
+
+            // 일할 계산 산출 (이사일 기준 해당 월의 일수 및 경과 일수)
+            const moveDate = new Date(moveDateStr);
+            const year = moveDate.getFullYear();
+            const month = moveDate.getMonth();
+            
+            const totalDaysInMonth = new Date(year, month + 1, 0).getDate();
+            const moveDay = moveDate.getDate();
+
+            // 관리비 및 공과금 일할 계산 (이사 당일 포함 여부는 실무상 전 거주자가 당일치 부담 또는 일할 계산)
+            // 여기서는 표준 일할 계산: (월 관리비 / 월 총 일수) * 이사일까지의 일수 (또는 남은 일수)
+            // 전월세 퇴거 시: 당월 관리비 중 이사일까지의 사용분을 전 거주자가 부담하거나 이미 납부한 분에서 정산
+            const dailyManagementFee = totalDaysInMonth > 0 ? (monthlyFee / totalDaysInMonth) : 0;
+            const proratedManagementFee = Math.round(dailyManagementFee * moveDay);
+            const proratedUtilityFee = Math.round((utilityFee / totalDaysInMonth) * moveDay);
+
+            let totalSettlement = 0;
+            let receiptRows = [];
+
+            if (tradeType === 'jeonse') {
+                // 전세/월세 퇴거 시 임차인 관점: 보증금 + 장기수선충당금 - 당월 관리비일할 - 공과금일할 +/- 기타
+                // 총 수령액 = 보증금(+) + 장기수선충당금(+) - 관리비일할(-) - 공과금일할(-) +/- 기타
+                totalSettlement = principal + ltsrf - proratedManagementFee - proratedUtilityFee + extraFee;
+
+                receiptRows.push({
+                    name: '보증금 반환',
+                    desc: '임대인으로부터 반환받을 임차보증금',
+                    amount: principal
+                });
+                receiptRows.push({
+                    name: '장기수선충당금 환급',
+                    desc: '거주 기간 동안 납부한 충당금 반환',
+                    amount: ltsrf
+                });
+                receiptRows.push({
+                    name: '당월 관리비 일할 계산',
+                    desc: `${moveDateStr.replaceAll('-', '.')} 기준 (${moveDay}일치 사용분)`,
+                    amount: -proratedManagementFee
+                });
+                receiptRows.push({
+                    name: '공과금 일할 계산',
+                    desc: '도시가스 및 수도 요금 일할 정산',
+                    amount: -proratedUtilityFee
+                });
+                if (extraFee !== 0) {
+                    receiptRows.push({
+                        name: '기타 가감 항목',
+                        desc: '추가 협의 및 정산 금액',
+                        amount: extraFee
+                    });
+                }
+            } else {
+                // 매매 시: 매매 잔금 + 선수관리비 승계 +/- 기타
+                totalSettlement = principal + advanceFee + extraFee;
+
+                receiptRows.push({
+                    name: '매매 잔금',
+                    desc: '매수인이 매도인에게 지급할 최종 잔금',
+                    amount: principal
+                });
+                receiptRows.push({
+                    name: '선수관리비 승계',
+                    desc: '관리비 예치금 승계 및 정산',
+                    amount: advanceFee
+                });
+                if (extraFee !== 0) {
+                    receiptRows.push({
+                        name: '기타 가감 항목',
+                        desc: '추가 협의 및 정산 금액',
+                        amount: extraFee
+                    });
+                }
+            }
+
+            // 결과 HTML 렌더링
+            document.getElementById('totalSettlementAmount').textContent = totalSettlement.toLocaleString('ko-KR') + ' 원';
+            
+            const headlineText = tradeType === 'jeonse' ? '임차인 최종 수령 정산 총액' : '매도인 최종 수령 정산 총액';
+            document.getElementById('resultHeadline').textContent = headlineText;
+
+            let tbodyHtml = '';
+            receiptRows.forEach(row => {
+                const amountClass = row.amount < 0 ? 'color: var(--danger);' : '';
+                const sign = row.amount < 0 ? '- ' : (row.amount > 0 && row.name.includes('가감') ? '+ ' : '');
+                const formattedAmount = sign + Math.abs(row.amount).toLocaleString('ko-KR') + ' 원';
+                
+                tbodyHtml += `
+                    <tr>
+                        <td><strong>${row.name}</strong></td>
+                        <td>${row.desc}</td>
+                        <td class="text-right" style="${amountClass}">${formattedAmount}</td>
+                    </tr>
+                `;
+            });
+
+            // 총합 행 추가
+            tbodyHtml += `
+                <tr class="total-row">
+                    <td>최종 정산 합계</td>
+                    <td>상기 항목이 모두 반영된 최종 입금/수령액</td>
+                    <td class="text-right">${totalSettlement.toLocaleString('ko-KR')} 원</td>
+                </tr>
+            `;
+
+            document.getElementById('receiptTableBody').innerHTML = tbodyHtml;
+
+            // 텍스트 복사 박스 생성
+            let copyText = `[이사 당일 통합 정산 내역서]\n`;
+            copyText += `- 거래 유형: ${tradeType === 'jeonse' ? '전월세 퇴거' : '매매'}\n`;
+            copyText += `- 이사일: ${moveDateStr}\n`;
+            receiptRows.forEach(row => {
+                copyText += `- ${row.name}: ${row.amount.toLocaleString('ko-KR')}원\n`;
+            });
+            copyText += `=====================\n`;
+            copyText += `최종 정산 총액: ${totalSettlement.toLocaleString('ko-KR')}원`;
+
+            document.getElementById('copyTextContent').textContent = copyText;
+
+            // 결과 영역 표시 및 스크롤 이동
+            const resultSection = document.getElementById('resultSection');
+            resultSection.style.display = 'block';
+            resultSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 클립보드 복사 기능
+        function copyResultText() {
+            const textContent = document.getElementById('copyTextContent').textContent;
+            navigator.clipboard.writeText(textContent).then(() => {
+                alert('정산 내역 텍스트가 클립보드에 복사되었습니다. 카카오톡이나 메시지창에 바로 붙여넣기 하세요.');
+            }).catch(err => {
+                console.error('복사 실패:', err);
+                alert('복사에 실패했습니다. 직접 텍스트를 드래그하여 복사해주세요.');
+            });
+        }
+    </script>
+</body>
+</html>
