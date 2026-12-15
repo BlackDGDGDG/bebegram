@@ -1,14 +1,14 @@
-name: "웹 계산기 & 게임 생성기"
+name: "웹 도구 생성 및 부분 수정"
 
 on:
   workflow_dispatch:
     inputs:
       topic:
-        description: "만들 도구 또는 게임 주제 (예: 사다리타기 복불복 게임 / 퇴직금 실수령액 계산기)"
+        description: "도구 주제 (부분 수정 시에는 간단한 제목만 입력)"
         required: true
         type: string
       category:
-        description: "메인 화면 카테고리 선택"
+        description: "메인 카테고리 선택"
         required: true
         type: choice
         options:
@@ -17,9 +17,13 @@ on:
           - "생활·부동산"
           - "육아·가족"
           - "유틸·변환"
-        default: "게임"
+        default: "복불복·게임"
       slug:
-        description: "영문 URL 주소 (비워두면 자동 생성, 예:game)"
+        description: "영문 슬러그 (부분 수정 시 기존 슬러그 필수 입력, 예: baby-name)"
+        required: false
+        type: string
+      edit_instruction:
+        description: "[부분 수정 전용] 기존 화면에서 수정할 내용 입력 (비워두면 신규 생성)"
         required: false
         type: string
 
@@ -30,29 +34,30 @@ jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: 저장소 체크아웃
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Python 세팅
+      - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
-      - name: Gemini SDK 설치
+      - name: Install Gemini SDK
         run: pip install google-genai
 
-      - name: AI 웹 도구 & 게임 생성 및 사이트맵 갱신
+      - name: Build or update web tool
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TOOL_TOPIC: ${{ inputs.topic }}
           TOOL_CATEGORY: ${{ inputs.category }}
           TOOL_SLUG: ${{ inputs.slug }}
+          EDIT_INSTRUCTION: ${{ inputs.edit_instruction }}
         run: python build_tool.py
 
-      - name: GitHub 저장소에 자동 커밋 & 배포
+      - name: Commit and push changes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add .
-          git diff --staged --quiet || git commit -m "feat: add tool - ${{ inputs.topic }}"
+          git diff --staged --quiet || git commit -m "chore: update tool - ${{ inputs.topic }}"
           git push
