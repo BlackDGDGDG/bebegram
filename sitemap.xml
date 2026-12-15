@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="[http://www.sitemaps.org/schemas/sitemap/0.9](http://www.sitemaps.org/schemas/sitemap/0.9)">
   <url>
     <loc>https://bebegram.com/</loc>
     <lastmod>2026-12-15</lastmod>
@@ -9,11 +9,11 @@
     <lastmod>2026-12-15</lastmod>
   </url>
   <url>
-    <loc>https://bebegram.com/tools/moving-settlement/</loc>
+    <loc>https://bebegram.com/tools/career-tenure-calc/</loc>
     <lastmod>2026-12-15</lastmod>
   </url>
   <url>
-    <loc>https://bebegram.com/tools/career-tenure-calc/</loc>
+    <loc>https://bebegram.com/tools/moving-settlement/</loc>
     <lastmod>2026-12-15</lastmod>
   </url>
 </urlset>

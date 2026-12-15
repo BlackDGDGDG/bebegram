@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>다중 직장 합산 경력 및 근속일수 계산기 | 베베그램 툴박스</title>
+  <meta name="description" content="여러 회사의 입사일, 퇴사일, 휴직 및 수습 차감 기간을 입력하여 이력서용 총 합산 경력과 근속일수를 정확하게 산출합니다. 중복 재직 기간 제외 및 퇴직금 발생 요건 충족 여부 확인 가능.">
+  <link rel="canonical" href="https://bebegram.com/tools/career-tenure-calc/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="다중 직장 합산 경력 및 근속일수 계산기">
+  <meta property="og:description" content="이력서 및 경력기술서 작성용 다중 직장 경력 합산 계산기. 중복 경력 제외 및 차감일수 반영 기능 지원.">
+  <meta property="og:url" content="https://bebegram.com/tools/career-tenure-calc/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "경력 계산 시 입사일과 퇴사일 당일이 모두 포함되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "현행 실무 및 인사 관리 기준에 따라 입사일과 퇴사일은 모두 재직 일수에 포함(초일 및 말일 산입)하여 계산하는 것이 일반적입니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "여러 직장의 재직 기간이 중복될 때 경력 산정 기준은 무엇인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "이중 취업이나 이전 직장의 잔여 휴가 사용 등으로 재직 기간이 겹치는 경우, 이력서 검수 기준에 따라 중복되는 일수를 1회만 인정하도록 선택 계산할 수 있습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "수습 기간이나 무급 휴직 기간은 경력에서 제외해야 하나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "정규직 수습 기간은 통상 전체 경력에 포함되나, 무급 휴직이나 개인 사유 휴직은 제출처의 제출 지침에 따라 경력 일수에서 차감할 수 있습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "퇴직금 수급 자격인 1년 이상 근속 판단 기준은 어떻게 되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "근로기준법상 동일한 사업장에서 계속 근로 기간이 1년(365일) 이상이고 주 15시간 이상 근무한 경우 퇴직금 지급 대상이 됩니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "이력서 표기 시 총 경력 개월 수 산정 방식은 어떻게 되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "총 인정 일수를 365일로 나누어 연수를 구하고, 남은 일수를 30일 기준으로 나누어 개월 수를 산출하는 방식이 널리 쓰입니다."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg-slate: #f8fafc;
+      --card-bg: #ffffff;
+      --border-color: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --primary-blue: #2563eb;
+      --primary-hover: #1d4ed8;
+      --soft-blue-bg: #eff6ff;
+      --soft-blue-border: #bfdbfe;
+      --danger-color: #dc2626;
+      --danger-hover: #b91c1c;
+      --success-color: #16a34a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-slate);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Navigation */
+    .nav-bar {
+      background-color: #ffffff;
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.875rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-left {
+      color: var(--primary-blue);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.2s ease;
+    }
+
+    .nav-left:hover {
+      color: var(--primary-hover);
+    }
+
+    .nav-badge {
+      background-color: var(--soft-blue-bg);
+      color: var(--primary-blue);
+      border: 1px solid var(--soft-blue-border);
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 0 1rem 3rem;
+    }
+
+    .header-section {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .category-tag {
+      display: inline-block;
+      color: var(--primary-blue);
+      font-weight: 700;
+      font-size: 0.875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+    }
+
+    .page-title {
+      font-size: 1.875rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.02em;
+    }
+
+    .page-desc {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 680px;
+      margin: 0 auto;
+      word-break: keep-all;
+    }
+
+    /* Main Card */
+    .card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-top: 3px solid var(--primary-blue);
+      border-radius: 8px;
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+      color: var(--text-main);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Option Toggle */
+    .option-box {
+      background-color: var(--bg-slate);
+      border: 1px solid var(--border-color);
+      padding: 1rem;
+      border-radius: 6px;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .option-box input[type="checkbox"] {
+      width: 1.125rem;
+      height: 1.125rem;
+      accent-color: var(--primary-blue);
+      cursor: pointer;
+    }
+
+    .option-box label {
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      color: var(--text-main);
+    }
+
+    /* Dynamic Company Items */
+    .company-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .company-item {
+      background-color: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 1.25rem;
+      position: relative;
+    }
+
+    .company-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px dashed var(--border-color);
+    }
+
+    .item-number {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--primary-blue);
+    }
+
+    .btn-remove {
+      background: none;
+      border: none;
+      color: var(--danger-color);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+    }
+
+    .btn-remove:hover {
+      background-color: #fef2f2;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.375rem;
+    }
+
+    .form-group label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.625rem 0.75rem;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      background-color: #ffffff;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary-blue);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+    }
+
+    .checkbox-inline {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.35rem;
+    }
+
+    .checkbox-inline input {
+      accent-color: var(--primary-blue);
+      width: 1rem;
+      height: 1rem;
+      cursor: pointer;
+    }
+
+    .checkbox-inline span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    /* Deductions Section */
+    .deduction-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+    }
+
+    /* Action Buttons */
+    .button-group {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.75rem 1.25rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .btn-add {
+      background-color: #ffffff;
+      border-color: var(--primary-blue);
+      color: var(--primary-blue);
+      width: 100%;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-add:hover {
+      background-color: var(--soft-blue-bg);
+    }
+
+    .btn-primary {
+      background-color: var(--primary-blue);
+      color: #ffffff;
+      flex: 2;
+      min-width: 160px;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-slate);
+      border-color: var(--border-color);
+      color: var(--text-main);
+      flex: 1;
+      min-width: 100px;
+    }
+
+    .btn-secondary:hover {
+      background-color: #e2e8f0;
+    }
+
+    /* Results Card (Hidden by default) */
+    #result-card {
+      display: none;
+    }
+
+    .result-summary-box {
+      background-color: var(--soft-blue-bg);
+      border: 1px solid var(--soft-blue-border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .summary-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary-blue);
+      margin-bottom: 0.25rem;
+    }
+
+    .summary-value {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .summary-subtext {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    /* Result Table */
+    .table-wrapper {
+      overflow-x: auto;
+      margin-bottom: 1.5rem;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+
+    .data-table th, .data-table td {
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border-color);
+    }
+
+    .data-table th {
+      background-color: var(--bg-slate);
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+
+    .data-table td {
+      background-color: #ffffff;
+      color: var(--text-main);
+    }
+
+    .badge-status {
+      display: inline-block;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .badge-pass {
+      background-color: #dcfce7;
+      color: var(--success-color);
+    }
+
+    .badge-fail {
+      background-color: #f1f5f9;
+      color: var(--text-muted);
+    }
+
+    /* Copy Section */
+    .copy-box {
+      background-color: var(--bg-slate);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 1rem;
+    }
+
+    .copy-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .copy-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .btn-copy {
+      background-color: var(--primary-blue);
+      color: #ffffff;
+      border: none;
+      padding: 0.35rem 0.75rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-copy:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .copy-textarea {
+      width: 100%;
+      height: 110px;
+      padding: 0.75rem;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      font-size: 0.85rem;
+      background-color: #ffffff;
+      color: var(--text-main);
+      resize: vertical;
+      outline: none;
+      white-space: pre-wrap;
+    }
+
+    /* Guide Section */
+    .guide-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 2rem;
+      margin-top: 2.5rem;
+    }
+
+    .guide-section-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 2px solid var(--bg-slate);
+    }
+
+    .guide-sub-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 1.5rem 0 0.75rem;
+    }
+
+    .guide-text {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+      line-height: 1.7;
+    }
+
+    .guide-list {
+      margin-left: 1.25rem;
+      margin-bottom: 1.25rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .guide-list li {
+      margin-bottom: 0.5rem;
+      line-height: 1.6;
+    }
+
+    /* FAQ Box */
+    .faq-item {
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      margin-bottom: 0.75rem;
+      overflow: hidden;
+    }
+
+    .faq-question {
+      background-color: var(--bg-slate);
+      padding: 1rem 1.25rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+
+    .faq-answer {
+      padding: 1rem 1.25rem;
+      background-color: #ffffff;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      border-top: 1px solid var(--border-color);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 0.75rem 2rem;
+      }
+
+      .card {
+        padding: 1.25rem;
+      }
+
+      .page-title {
+        font-size: 1.5rem;
+      }
+
+      .summary-value {
+        font-size: 1.35rem;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2750483885140323" crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="nav-bar">
+    <a href="/" class="nav-left">&larr; 베베그램 툴박스 홈</a>
+    <span class="nav-badge">Bebegram Toolbox</span>
+  </header>
+
+  <div class="container">
+    <!-- Header Title Section -->
+    <section class="header-section">
+      <span class="category-tag">금융·직장</span>
+      <h1 class="page-title">다중 직장 합산 경력 및 근속일수 계산기</h1>
+      <p class="page-desc">
+        여러 회사의 입사일, 퇴사일, 수습 및 무급 휴직 차감 일수를 합산하여 이력서 기재용 총 경력(연, 월, 일)을 산출하고 퇴직금 요건 충족 여부를 확인합니다.
+      </p>
+    </section>
+
+    <!-- Calculation Input Card -->
+    <main class="card">
+      <div class="card-title">
+        <span>경력 사항 입력</span>
+      </div>
+
+      <!-- Overlap deduplication option -->
+      <div class="option-box">
+        <input type="checkbox" id="dedupe-overlap" checked>
+        <label for="dedupe-overlap">중복 재직 기간 자동 제외 (동시 재직 기간 중복 계산 방지)</label>
+      </div>
+
+      <!-- Company Input List Container -->
+      <div id="company-container" class="company-list">
+        <!-- Dynamic company items inserted here -->
+      </div>
+
+      <button type="button" class="btn btn-add" onclick="addCompanyRow()">+ 직장 경력 추가</button>
+
+      <div class="button-group">
+        <button type="button" class="btn btn-primary" onclick="calculateCareer()">계산하기</button>
+        <button type="button" class="btn btn-secondary" onclick="resetForm()">초기화</button>
+      </div>
+    </main>
+
+    <!-- Results Display Card (Hidden until Calculate clicked) -->
+    <section id="result-card" class="card">
+      <div class="card-title">
+        <span>경력 산출 결과</span>
+      </div>
+
+      <div class="result-summary-box">
+        <div class="summary-label">총 인정 경력</div>
+        <div class="summary-value" id="res-total-text">0년 0개월 (총 0일)</div>
+        <div class="summary-subtext" id="res-overlap-text">중복 재직 기간 및 차감일수가 반영된 최종 결과입니다.</div>
+      </div>
+
+      <!-- Detail Table -->
+      <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--text-main);">회사별 세부 재직 내역</h3>
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>회사명</th>
+              <th>재직 기간</th>
+              <th>차감 기간</th>
+              <th>인정 일수</th>
+              <th>퇴직금 요건(1년 이상)</th>
+            </tr>
+          </thead>
+          <tbody id="result-table-body">
+            <!-- Table Rows inserted dynamically -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Resume Text Copy Box -->
+      <div class="copy-box">
+        <div class="copy-header">
+          <span class="copy-title">이력서 및 경력기술서 제출용 요약 텍스트</span>
+          <button type="button" class="btn-copy" onclick="copyResultText()">원클릭 복사</button>
+        </div>
+        <textarea id="copy-textarea" class="copy-textarea" readonly></textarea>
+      </div>
+    </section>
+
+    <!-- Detailed Guide & FAQs (1,500+ Characters) -->
+    <article class="guide-card">
+      <h2 class="guide-section-title">다중 직장 합산 경력 및 근속일수 계산기 이용 가이드</h2>
+
+      <p class="guide-text">
+        본 계산기는 전·현직 직장의 근무 기간을 정교하게 합산하여 이력서, 경력기술서, 연봉 협상 문서 작성 시 필요한 총 경력 연수 및 일수를 정확하게 산출하도록 설계되었습니다. 여러 직장에서 연속적 혹은 비연속적으로 근무했거나, 이직 과정에서 재직 기간이 상호 중복된 경우에도 실무 표준 기준에 따라 차감 및 중복 조정을 처리할 수 있습니다.
+      </p>
+
+      <h3 class="guide-sub-title">1. 입력 항목별 기준 및 활용 방법</h3>
+      <ul class="guide-list">
+        <li><strong>회사명 (선택 입력):</strong> 이력서 및 결과 요약문 생성을 위한 항목으로 미입력 시 '직장 N'으로 자동 표기됩니다.</li>
+        <li><strong>입사일 및 퇴사일:</strong> 첫 출근일과 마지막 근무일을 각각 선택합니다. '현재 재직 중'을 체크하는 경우 계산 실행 당일을 기준 퇴사일로 자동 산정합니다.</li>
+        <li><strong>수습·휴직 차감:</strong> 개인적 사유의 무급 휴직, 육아휴직 일부 기간, 경력 미인정 수습 기간 등이 있는 경우 개월 수 및 일수로 입력하여 총 인정 일수에서 차감합니다.</li>
+        <li><strong>중복 재직 기간 자동 제외:</strong> 전 직장의 잔여 연차 사용 기간과 신규 직장의 입사일이 겹치는 등 두 개 이상 사업장의 근무 기간이 중복될 때, 중복된 일수를 1회만 경력으로 산정하는 옵션입니다.</li>
+      </ul>
+
+      <h3 class="guide-sub-title">2. 경력 산출 공식 및 실무 적용 기준표</h3>
+      <p class="guide-text">
+        인사 관리 및 취업 시장에서 보편적으로 사용되는 경력 일수 계산 규칙은 아래와 같습니다.
+      </p>
+
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>구분</th>
+              <th>적용 공식 및 산정 기준</th>
+              <th>비고</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>재직 일수 산정</td>
+              <td>(퇴사일 - 입사일) + 1일</td>
+              <td>초일 및 말일 양일 모두 포함 기준</td>
+            </tr>
+            <tr>
+              <td>순 인정 일수</td>
+              <td>총 재직 일수 - (차감 개월 &times; 30일 + 차감 일수)</td>
+              <td>수습 및 무급 휴직 일수 제외</td>
+            </tr>
+            <tr>
+              <td>연·개월 환산</td>
+              <td>총 일수 &divide; 365일 (연), 잔여 일수 &divide; 30일 (개월)</td>
+              <td>HR 실무 표준 공통 산식 적용</td>
+            </tr>
+            <tr>
+              <td>퇴직금 요건 판단</td>
+              <td>단일 사업장 계속 근로 기간 &ge; 365일</td>
+              <td>근로기준법상 퇴직금 발생 최소 요건</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="guide-sub-title">3. 자주 묻는 질문 (FAQ)</h3>
+      <div class="faq-item">
+        <div class="faq-question">Q1. 경력 계산 시 입사일과 퇴사일 당일이 모두 포함되나요?</div>
+        <div class="faq-answer">
+          네, 현행 노동법 및 인사 실무 기준에 따라 입사일(초일)과 퇴사일(말일)은 모두 재직 기간에 산입하여 계산합니다. 예를 들어 월요일 입사 후 당해 주 금요일 퇴사 시 총 근무 일수는 5일로 계산됩니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">Q2. 여러 직장의 재직 기간이 중복될 때 경력 산정 기준은 무엇인가요?</div>
+        <div class="faq-answer">
+          이중 취업 또는 이전 직장의 퇴사 처리 지연으로 인해 재직 기간이 겹치는 경우, 이력서 검수 과정에서 경력 부풀리기로 오인될 수 있습니다. 본 계산기의 '중복 재직 기간 자동 제외' 옵션을 켜면 중복 날짜 구간을 단일 기간으로 통합하여 순 경력만을 계산해 줍니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">Q3. 수습 기간이나 무급 휴직 기간은 경력에서 제외해야 하나요?</div>
+        <div class="faq-answer">
+          정규직 입사 후 수습 기간은 일반적으로 전체 경력에 포함됩니다. 다만 제출처(공공기관, 특정 기업)의 채용 공고 지침에 따라 무급 휴직이나 경력 미인정 기간을 제외하도록 규정한 경우, 차감 항목에 해당 일수를 입력하여 계산하세요.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">Q4. 퇴직금 수급 자격인 1년 이상 근속 판단 기준은 어떻게 되나요?</div>
+        <div class="faq-answer">
+          근로기준법에 따라 동일한 사업장에서 계속 근로 기간이 365일 이상이고, 주당 소정근로시간이 15시간 이상인 경우 퇴직금 지급 요건이 충족됩니다. 본 도구의 결과 표에서는 각 회사별로 365일 이상 근속 여부를 자동으로 판별해 드립니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">Q5. 이력서 작성 시 N년 N개월 표기는 어떻게 환산하나요?</div>
+        <div class="faq-answer">
+          총 인정 일수를 365일로 나누어 연(年)수를 산출하고, 남은 일수를 30일 기준으로 나누어 개월(月)수를 계산합니다. 소수점 이하 잔여 일수는 이력서 작성 표준에 따라 개월 수로 반올림하거나 일단위까지 상세 명시할 수 있습니다.
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <script>
+    let companyCount = 0;
+
+    // Add Initial Company Row on Load
+    document.addEventListener("DOMContentLoaded", function() {
+      addCompanyRow();
+    });
+
+    // Helper: Formats Date Object to YYYY-MM-DD for date inputs
+    function formatDateToInput(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    // Add a new company form item
+    function addCompanyRow() {
+      companyCount++;
+      const container = document.getElementById("company-container");
+      const div = document.createElement("div");
+      div.className = "company-item";
+      div.id = `company-row-${companyCount}`;
+
+      div.innerHTML = `
+        <div class="company-item-header">
+          <span class="item-number">직장 #${companyCount}</span>
+          <button type="button" class="btn-remove" onclick="removeCompanyRow(${companyCount})">삭제</button>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>회사명 (선택)</label>
+            <input type="text" class="form-control comp-name" placeholder="예: 베베그램">
+          </div>
+          <div class="form-group">
+            <label>입사일</label>
+            <input type="date" class="form-control comp-start">
+          </div>
+          <div class="form-group">
+            <label>퇴사일</label>
+            <input type="date" class="form-control comp-end">
+            <div class="checkbox-inline">
+              <input type="checkbox" id="curr-${companyCount}" class="comp-current" onchange="toggleCurrentWork(this, ${companyCount})">
+              <label for="curr-${companyCount}">현재 재직 중</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>수습·휴직 차감</label>
+            <div class="deduction-grid">
+              <input type="number" class="form-control comp-ded-m" placeholder="개월" min="0">
+              <input type="number" class="form-control comp-ded-d" placeholder="일수" min="0">
+            </div>
+          </div>
+        </div>
+      `;
+      container.appendChild(div);
+      updateRemoveButtons();
+    }
+
+    // Remove individual company row
+    function removeCompanyRow(id) {
+      const row = document.getElementById(`company-row-${id}`);
+      if (row) {
+        row.remove();
+        updateRemoveButtons();
+      }
+    }
+
+    // Maintain remove button visibility (Hide delete button if only 1 item left)
+    function updateRemoveButtons() {
+      const rows = document.querySelectorAll(".company-item");
+      rows.forEach((row) => {
+        const removeBtn = row.querySelector(".btn-remove");
+        if (rows.length === 1) {
+          removeBtn.style.display = "none";
+        } else {
+          removeBtn.style.display = "inline-block";
+        }
+      });
+    }
+
+    // Toggle current employment checkbox
+    function toggleCurrentWork(chk, id) {
+      const row = document.getElementById(`company-row-${id}`);
+      const endDateInput = row.querySelector(".comp-end");
+      if (chk.checked) {
+        endDateInput.value = formatDateToInput(new Date());
+        endDateInput.disabled = true;
+      } else {
+        endDateInput.disabled = false;
+      }
+    }
+
+    // Main Calculation Logic
+    function calculateCareer() {
+      const rows = document.querySelectorAll(".company-item");
+      const companyData = [];
+      const dedupeOverlap = document.getElementById("dedupe-overlap").checked;
+
+      let hasValidInput = false;
+
+      rows.forEach((row, idx) => {
+        const nameInput = row.querySelector(".comp-name").value.trim();
+        const startStr = row.querySelector(".comp-start").value;
+        const endStr = row.querySelector(".comp-end").value;
+        const isCurrent = row.querySelector(".comp-current").checked;
+        const dedM = parseInt(row.querySelector(".comp-ded-m").value) || 0;
+        const dedD = parseInt(row.querySelector(".comp-ded-d").value) || 0;
+
+        const compName = nameInput || `직장 ${idx + 1}`;
+
+        if (startStr && endStr) {
+          const startDate = new Date(startStr);
+          const endDate = isCurrent ? new Date() : new Date(endStr);
+
+          if (startDate <= endDate) {
+            hasValidInput = true;
+            // Inclusive day count
+            const rawDays = Math.floor((endDate - startDate) / (1000 * 60 * 60 * 24)) + 1;
+            const totalDedDays = (dedM * 30) + dedD;
+            const netDays = Math.max(0, rawDays - totalDedDays);
+
+            companyData.push({
+              name: compName,
+              start: startDate,
+              end: endDate,
+              startStr: startStr,
+              endStr: isCurrent ? "재직중" : endStr,
+              rawDays: rawDays,
+              dedMonths: dedM,
+              dedDays: dedD,
+              totalDedDays: totalDedDays,
+              netDays: netDays,
+              isCurrent: isCurrent
+            });
+          }
+        }
+      });
+
+      if (!hasValidInput || companyData.length === 0) {
+        alert("올바른 입사일과 퇴사일을 입력해 주세요.");
+        return;
+      }
+
+      let totalNetDays = 0;
+
+      if (dedupeOverlap) {
+        // Calculate merged non-overlapping date ranges
+        const intervals = companyData.map(c => ({
+          start: c.start.getTime(),
+          end: c.end.getTime()
+        })).sort((a, b) => a.start - b.start);
+
+        const merged = [];
+        if (intervals.length > 0) {
+          let curr = intervals[0];
+          for (let i = 1; i < intervals.length; i++) {
+            if (intervals[i].start <= curr.end) {
+              curr.end = Math.max(curr.end, intervals[i].end);
+            } else {
+              merged.push(curr);
+              curr = intervals[i];
+            }
+          }
+          merged.push(curr);
+        }
+
+        let mergedTotalDays = 0;
+        merged.forEach(inv => {
+          mergedTotalDays += Math.floor((inv.end - inv.start) / (1000 * 60 * 60 * 24)) + 1;
+        });
+
+        // Subtract sum of all company deductions
+        const grandTotalDeductions = companyData.reduce((acc, curr) => acc + curr.totalDedDays, 0);
+        totalNetDays = Math.max(0, mergedTotalDays - grandTotalDeductions);
+      } else {
+        // Simple summation
+        totalNetDays = companyData.reduce((acc, curr) => acc + curr.netDays, 0);
+      }
+
+      // Convert days to Years, Months, Days
+      const years = Math.floor(totalNetDays / 365);
+      const remDays = totalNetDays % 365;
+      const months = Math.floor(remDays / 30);
+      const days = remDays % 30;
+
+      // Update Summary Output
+      const totalText = `${years}년 ${months}개월 (총 ${totalNetDays.toLocaleString()}일)`;
+      document.getElementById("res-total-text").innerText = totalText;
+      document.getElementById("res-overlap-text").innerText = dedupeOverlap
+        ? "중복 재직 기간 자동 제외 및 차감 일수가 적용되었습니다."
+        : "중복 재직 기간 포함 단순 합산 결과입니다.";
+
+      // Render Table
+      const tbody = document.getElementById("result-table-body");
+      tbody.innerHTML = "";
+
+      let copyLines = [];
+      copyLines.push(`[총 합산 경력]`);
+      copyLines.push(`- 인정 경력: ${years}년 ${months}개월 (총 ${totalNetDays.toLocaleString()}일)`);
+      copyLines.push(`\n[회사별 재직 내역]`);
+
+      companyData.forEach(comp => {
+        const tr = document.createElement("tr");
+
+        const dedText = (comp.dedMonths > 0 || comp.dedDays > 0)
+          ? `${comp.dedMonths}개월 ${comp.dedDays}일`
+          : "없음";
+
+        const isSeveranceEligible = comp.rawDays >= 365;
+        const badgeHtml = isSeveranceEligible
+          ? `<span class="badge-status badge-pass">충족 (${comp.rawDays}일)</span>`
+          : `<span class="badge-status badge-fail">미달 (${comp.rawDays}일)</span>`;
+
+        tr.innerHTML = `
+          <td><strong>${escapeHtml(comp.name)}</strong></td>
+          <td>${comp.startStr} ~ ${comp.endStr}</td>
+          <td>${dedText}</td>
+          <td>${comp.netDays.toLocaleString()}일</td>
+          <td>${badgeHtml}</td>
+        `;
+        tbody.appendChild(tr);
+
+        copyLines.push(`- ${comp.name}: ${comp.startStr} ~ ${comp.endStr} (인정 ${comp.netDays}일 / 차감 ${dedText})`);
+      });
+
+      document.getElementById("copy-textarea").value = copyLines.join("\n");
+
+      // Show Result Card & Scroll into View
+      const resultCard = document.getElementById("result-card");
+      resultCard.style.display = "block";
+      resultCard.scrollIntoView({ behavior: "smooth" });
+    }
+
+    // One-click text copy
+    function copyResultText() {
+      const textarea = document.getElementById("copy-textarea");
+      if (!textarea.value) return;
+
+      textarea.select();
+      textarea.setSelectionRange(0, 99999);
+      navigator.clipboard.writeText(textarea.value).then(() => {
+        alert("이력서 제출용 텍스트가 클립보드에 복사되었습니다.");
+      }).catch(() => {
+        document.execCommand("copy");
+        alert("이력서 제출용 텍스트가 클립보드에 복사되었습니다.");
+      });
+    }
+
+    // Reset Form
+    function resetForm() {
+      document.getElementById("company-container").innerHTML = "";
+      companyCount = 0;
+      addCompanyRow();
+      document.getElementById("dedupe-overlap").checked = true;
+      document.getElementById("result-card").style.display = "none";
+    }
+
+    // Security helper: HTML Escape
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+    }
+  </script>
+</body>
+</html>
