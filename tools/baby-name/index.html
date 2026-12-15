@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<lang="ko">
+<html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,8 +7,8 @@
 <meta name="description" content="성씨에 맞는 최신 아기 이름을 무료로 작명하세요. 남아, 여아, 중성 이름 추천과 함께 세련된 트렌드, 순우리말, 한자 뜻풀이, 발음오행 상생 분석, 글로벌 영어 표기를 제공합니다.">
 <link rel="canonical" href="https://bebegram.com/tools/baby-name/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="성씨별 신생아 아기 이름 작명기">
-<meta property="og:description" content="성씨에 어울리는 최상의 신생아 이름을 추천해 드립니다. 발음오행 상생 분석과 한자 뜻풀이, 글로벌 발음까지 한눈에 확인하세요.">
+<meta property="og:title" content="성씨별 신생아 아기 이름 작명기 - 베베그램 툴박스">
+<meta property="og:description" content="성씨에 어울리는 신생아 이름을 추천합니다. 발음오행 상생 분석과 한자 뜻풀이, 글로벌 발음까지 한눈에 확인하세요.">
 <meta property="og:url" content="https://bebegram.com/tools/baby-name/">
 <script type="application/ld+json">
 {
@@ -63,19 +63,18 @@
   --bg-main: #f8fafc;
   --bg-card: #ffffff;
   --text-primary: #0f172a;
-  --text-secondary: #334155;
-  --text-muted: #64748b;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
   --border: #e2e8f0;
-  --border-focus: #0f172a;
-  --accent: #0f172a;
-  --accent-light: #f1f5f9;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-soft: #eff6ff;
+  --primary-border: #bfdbfe;
   --surface-subtle: #f8fafc;
-  --success-bg: #f0fdf4;
-  --success-text: #166534;
-  --warning-bg: #fffbeb;
-  --warning-text: #92400e;
-  --radius: 8px;
-  --font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --success-bg: #eff6ff;
+  --success-text: #1d4ed8;
+  --radius: 12px;
+  --font-stack: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
 }
 
 * {
@@ -101,11 +100,11 @@ a {
 .top-nav {
   background: var(--bg-card);
   border-bottom: 1px solid var(--border);
-  padding: 0.85rem 1.5rem;
+  padding: 0.9rem 1.25rem;
 }
 
 .top-nav-inner {
-  max-width: 1040px;
+  max-width: 960px;
   margin: 0 auto;
   display: flex;
   justify-content: space-between;
@@ -113,8 +112,8 @@ a {
 }
 
 .nav-back-link {
-  font-size: 0.875rem;
-  font-weight: 500;
+  font-size: 0.88rem;
+  font-weight: 600;
   color: var(--text-secondary);
   display: inline-flex;
   align-items: center;
@@ -123,49 +122,53 @@ a {
 }
 
 .nav-back-link:hover {
-  color: var(--text-primary);
+  color: var(--primary);
 }
 
 .nav-brand {
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--text-primary);
-  letter-spacing: -0.01em;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 4px 10px;
+  border-radius: 6px;
 }
 
 /* Container */
 .container {
-  max-width: 1040px;
+  max-width: 960px;
   margin: 0 auto;
-  padding: 2.5rem 1.25rem 4rem;
+  padding: 2.25rem 1.25rem 4.5rem;
 }
 
 /* Page Title Section */
 .page-header {
-  margin-bottom: 2rem;
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 1.5rem;
+  margin-bottom: 1.75rem;
 }
 
 .page-category {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--text-muted);
-  margin-bottom: 0.5rem;
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 4px 10px;
+  border-radius: 6px;
+  margin-bottom: 0.65rem;
 }
 
 .page-title {
-  font-size: 1.875rem;
-  font-weight: 700;
+  font-size: 1.75rem;
+  font-weight: 800;
   color: var(--text-primary);
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
   margin-bottom: 0.5rem;
 }
 
 .page-description {
-  font-size: 1rem;
+  font-size: 0.95rem;
   color: var(--text-secondary);
   max-width: 720px;
 }
@@ -174,9 +177,11 @@ a {
 .form-card {
   background: var(--bg-card);
   border: 1px solid var(--border);
+  border-top: 3px solid var(--primary);
   border-radius: var(--radius);
   padding: 1.75rem;
   margin-bottom: 2rem;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
 }
 
 .form-grid {
@@ -194,36 +199,38 @@ a {
 
 .form-label {
   font-size: 0.875rem;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--text-primary);
 }
 
 .form-input, .form-select {
   width: 100%;
-  height: 42px;
+  height: 44px;
   padding: 0 0.875rem;
   font-size: 0.9375rem;
   color: var(--text-primary);
-  background-color: var(--bg-card);
+  background-color: var(--surface-subtle);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 8px;
   outline: none;
-  transition: border-color 0.15s ease;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
 }
 
 .form-input:focus, .form-select:focus {
-  border-color: var(--border-focus);
+  background-color: var(--bg-card);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
 }
 
 .radio-group {
   display: flex;
-  gap: 0.5rem;
+  gap: 0.45rem;
   flex-wrap: wrap;
 }
 
 .radio-btn {
   flex: 1;
-  min-width: 70px;
+  min-width: 64px;
   position: relative;
 }
 
@@ -235,30 +242,37 @@ a {
 }
 
 .radio-btn label {
-  display: block;
-  text-align: center;
-  padding: 0.5rem 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 0.65rem;
   font-size: 0.875rem;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--text-secondary);
   background: var(--surface-subtle);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 8px;
   cursor: pointer;
   user-select: none;
   transition: all 0.15s ease;
 }
 
+.radio-btn label:hover {
+  border-color: var(--primary-border);
+  color: var(--primary);
+}
+
 .radio-btn input:checked + label {
-  background: var(--accent);
+  background: var(--primary);
   color: #ffffff;
-  border-color: var(--accent);
-  font-weight: 600;
+  border-color: var(--primary);
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.22);
 }
 
 .btn-row {
   display: flex;
-  gap: 0.75rem;
+  gap: 0.65rem;
   align-items: center;
   justify-content: flex-end;
   border-top: 1px solid var(--border);
@@ -269,23 +283,23 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 42px;
-  padding: 0 1.25rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  border-radius: 6px;
+  height: 44px;
+  padding: 0 1.35rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border-radius: 8px;
   cursor: pointer;
   transition: all 0.15s ease;
   border: 1px solid transparent;
 }
 
 .btn-primary {
-  background: var(--accent);
+  background: var(--primary);
   color: #ffffff;
 }
 
 .btn-primary:hover {
-  background: #1e293b;
+  background: var(--primary-hover);
 }
 
 .btn-secondary {
@@ -308,29 +322,36 @@ a {
 }
 
 .results-count {
-  font-size: 0.9375rem;
+  font-size: 0.95rem;
+  font-weight: 600;
   color: var(--text-secondary);
 }
 
 .results-count strong {
-  color: var(--text-primary);
+  color: var(--primary);
+  font-weight: 800;
 }
 
 .view-saved-btn {
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--text-primary);
-  background: transparent;
-  border: none;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--primary);
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
+  padding: 6px 12px;
+  border-radius: 8px;
   cursor: pointer;
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  transition: background 0.15s ease;
+}
+
+.view-saved-btn:hover {
+  background: #dbeafe;
 }
 
 /* Name Cards Grid */
 .name-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
   gap: 1rem;
   margin-bottom: 3rem;
 }
@@ -339,40 +360,42 @@ a {
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 1.25rem;
+  padding: 1.3rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
 }
 
 .name-card:hover {
-  border-color: #cbd5e1;
+  border-color: var(--primary-border);
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.08);
+  transform: translateY(-2px);
 }
 
 .card-top {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.8rem;
 }
 
 .name-title-group {
   display: flex;
   align-items: baseline;
-  gap: 0.5rem;
+  gap: 0.45rem;
 }
 
 .full-name {
-  font-size: 1.375rem;
-  font-weight: 700;
+  font-size: 1.35rem;
+  font-weight: 800;
   color: var(--text-primary);
   letter-spacing: -0.02em;
 }
 
 .hanja-name {
-  font-size: 0.9375rem;
-  color: var(--text-muted);
+  font-size: 0.9rem;
+  color: var(--text-secondary);
   font-weight: 500;
 }
 
@@ -382,21 +405,25 @@ a {
 }
 
 .badge {
-  font-size: 0.75rem;
-  font-weight: 600;
-  padding: 0.15rem 0.5rem;
-  border-radius: 4px;
-  background: var(--surface-subtle);
+  font-size: 0.73rem;
+  font-weight: 700;
+  padding: 0.18rem 0.55rem;
+  border-radius: 5px;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.badge.gender {
+  background: #f1f5f9;
   color: var(--text-secondary);
-  border: 1px solid var(--border);
 }
 
 /* Five Elements Box */
 .five-elements-box {
   background: var(--surface-subtle);
   border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  padding: 0.7rem 0.85rem;
   margin-bottom: 0.85rem;
   font-size: 0.8125rem;
 }
@@ -409,38 +436,39 @@ a {
 }
 
 .elem-flow {
-  font-weight: 600;
+  font-weight: 700;
   color: var(--text-primary);
 }
 
 .elem-status {
-  font-weight: 600;
-  font-size: 0.75rem;
-  padding: 0.1rem 0.4rem;
-  border-radius: 3px;
+  font-weight: 700;
+  font-size: 0.73rem;
+  padding: 0.12rem 0.5rem;
+  border-radius: 4px;
 }
 
 .status-good {
   background: var(--success-bg);
   color: var(--success-text);
+  border: 1px solid var(--primary-border);
 }
 
 .status-normal {
   background: #f1f5f9;
-  color: #334155;
+  color: var(--text-secondary);
 }
 
 .elem-desc {
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  line-height: 1.4;
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
 }
 
 .meaning-text {
-  font-size: 0.875rem;
+  font-size: 0.88rem;
   color: var(--text-secondary);
   margin-bottom: 0.75rem;
-  line-height: 1.5;
+  line-height: 1.55;
   flex-grow: 1;
 }
 
@@ -450,35 +478,41 @@ a {
   margin-bottom: 1rem;
 }
 
+.english-guide strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
 .card-actions {
   display: flex;
   gap: 0.5rem;
   border-top: 1px solid var(--border);
-  padding-top: 0.75rem;
+  padding-top: 0.8rem;
 }
 
 .action-btn {
   flex: 1;
-  height: 34px;
-  font-size: 0.8125rem;
-  font-weight: 600;
+  height: 36px;
+  font-size: 0.82rem;
+  font-weight: 700;
   background: var(--bg-card);
   border: 1px solid var(--border);
-  border-radius: 4px;
+  border-radius: 6px;
   color: var(--text-secondary);
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
 .action-btn:hover {
-  background: var(--surface-subtle);
-  color: var(--text-primary);
+  border-color: var(--primary-border);
+  background: var(--primary-soft);
+  color: var(--primary);
 }
 
 .action-btn.active {
-  background: var(--accent);
+  background: var(--primary);
   color: #ffffff;
-  border-color: var(--accent);
+  border-color: var(--primary);
 }
 
 /* Empty State */
@@ -488,7 +522,7 @@ a {
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-size: 0.9375rem;
   grid-column: 1 / -1;
 }
@@ -499,17 +533,17 @@ a {
   bottom: 2rem;
   left: 50%;
   transform: translateX(-50%) translateY(100px);
-  background: #0f172a;
+  background: var(--text-primary);
   color: #ffffff;
-  padding: 0.65rem 1.25rem;
-  border-radius: 6px;
+  padding: 0.7rem 1.3rem;
+  border-radius: 8px;
   font-size: 0.875rem;
-  font-weight: 500;
+  font-weight: 600;
   opacity: 0;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   z-index: 1000;
   pointer-events: none;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18);
 }
 
 .toast.show {
@@ -517,14 +551,14 @@ a {
   opacity: 1;
 }
 
-/* Saved Modal/Section */
+/* Saved Modal */
 .modal-overlay {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(15, 23, 42, 0.4);
+  background: rgba(15, 23, 42, 0.45);
   display: none;
   justify-content: center;
   align-items: center;
@@ -541,14 +575,15 @@ a {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   width: 100%;
-  max-width: 600px;
+  max-width: 560px;
   max-height: 80vh;
   display: flex;
   flex-direction: column;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.15);
 }
 
 .modal-header {
-  padding: 1.25rem 1.5rem;
+  padding: 1.2rem 1.4rem;
   border-bottom: 1px solid var(--border);
   display: flex;
   justify-content: space-between;
@@ -556,20 +591,20 @@ a {
 }
 
 .modal-title {
-  font-size: 1.125rem;
-  font-weight: 700;
+  font-size: 1.08rem;
+  font-weight: 800;
 }
 
 .modal-close {
   background: none;
   border: none;
-  font-size: 1.25rem;
+  font-size: 1.35rem;
   cursor: pointer;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 .modal-body {
-  padding: 1.5rem;
+  padding: 1.25rem 1.4rem;
   overflow-y: auto;
   flex-grow: 1;
 }
@@ -577,7 +612,7 @@ a {
 .saved-list {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.65rem;
 }
 
 .saved-item {
@@ -587,23 +622,25 @@ a {
   padding: 0.85rem 1rem;
   background: var(--surface-subtle);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 8px;
 }
 
 .saved-item-info {
   display: flex;
   align-items: baseline;
   gap: 0.5rem;
+  flex-wrap: wrap;
 }
 
 .saved-item-name {
-  font-weight: 700;
+  font-weight: 800;
   font-size: 1rem;
+  color: var(--text-primary);
 }
 
 .saved-item-meta {
   font-size: 0.8125rem;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 /* Editorial Guide Section */
@@ -612,15 +649,15 @@ a {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 2.25rem;
-  margin-top: 3rem;
+  margin-top: 2.5rem;
 }
 
 .guide-title {
-  font-size: 1.375rem;
-  font-weight: 700;
+  font-size: 1.3rem;
+  font-weight: 800;
   color: var(--text-primary);
   margin-bottom: 1rem;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
 }
 
 .guide-content p {
@@ -631,17 +668,19 @@ a {
 }
 
 .guide-subtitle {
-  font-size: 1.125rem;
+  font-size: 1.08rem;
   font-weight: 700;
   color: var(--text-primary);
-  margin: 1.75rem 0 0.85rem;
+  margin: 1.75rem 0 0.8rem;
+  padding-left: 0.65rem;
+  border-left: 3px solid var(--primary);
 }
 
 .guide-table-wrapper {
   overflow-x: auto;
   margin: 1.25rem 0;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 8px;
 }
 
 .guide-table {
@@ -652,11 +691,11 @@ a {
 }
 
 .guide-table th {
-  background: var(--surface-subtle);
-  color: var(--text-primary);
-  font-weight: 600;
+  background: var(--primary-soft);
+  color: var(--primary-hover);
+  font-weight: 700;
   padding: 0.75rem 1rem;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--primary-border);
 }
 
 .guide-table td {
@@ -672,52 +711,58 @@ a {
 .faq-list {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  margin-top: 1.25rem;
+  gap: 0.85rem;
+  margin-top: 1rem;
 }
 
 .faq-item {
   border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 1.125rem 1.25rem;
-  background: var(--bg-card);
+  border-radius: 8px;
+  padding: 1.1rem 1.2rem;
+  background: var(--surface-subtle);
 }
 
 .faq-question {
   font-weight: 700;
   font-size: 0.9375rem;
   color: var(--text-primary);
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.45rem;
 }
 
 .faq-answer {
   font-size: 0.875rem;
   color: var(--text-secondary);
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
 /* Footer */
 .footer {
+  background: var(--bg-card);
   border-top: 1px solid var(--border);
   padding: 2rem 1.25rem;
   text-align: center;
-  font-size: 0.8125rem;
+  font-size: 0.8rem;
   color: var(--text-muted);
-  margin-top: 4rem;
 }
 
 @media (max-width: 640px) {
   .container {
-    padding: 1.5rem 1rem 3rem;
+    padding: 1.5rem 1rem 3.5rem;
   }
   .form-card {
     padding: 1.25rem;
   }
   .guide-section {
-    padding: 1.5rem;
+    padding: 1.4rem;
   }
   .page-title {
-    font-size: 1.5rem;
+    font-size: 1.45rem;
+  }
+  .btn-row {
+    flex-direction: row;
+  }
+  .btn-row .btn {
+    flex: 1;
   }
 }
 </style>
@@ -727,17 +772,17 @@ a {
 
 <nav class="top-nav">
   <div class="top-nav-inner">
-    <a href="/" class="nav-back-link">&larr; 전체 도구 목록</a>
-    <span class="nav-brand">Bebegram Tools</span>
+    <a href="/" class="nav-back-link">&larr; 베베그램 툴박스 홈</a>
+    <a href="/" class="nav-brand">Bebegram Toolbox</a>
   </div>
 </nav>
 
 <main class="container">
   <header class="page-header">
-    <div class="page-category">육아 및 가족 &middot; 무료 작명 유틸리티</div>
+    <div class="page-category">육아·가족</div>
     <h1 class="page-title">성씨별 신생아 아기 이름 작명기</h1>
     <p class="page-description">
-      입력하신 성씨와 어울리는 아기 이름을 무료로 제안합니다. 한글 초성 발음오행 상생 분석, 한자 뜻풀이, 글로벌 영문 표기를 종합적으로 확인하세요.
+      입력하신 성씨와 어울리는 아기 이름을 제안합니다. 한글 초성 발음오행 상생 분석, 한자 뜻풀이, 글로벌 영문 표기를 한눈에 비교해 보세요.
     </p>
   </header>
 
@@ -783,7 +828,7 @@ a {
     </div>
 
     <div class="btn-row">
-      <button type="button" class="btn btn-secondary" id="resetBtn">설정 초기화</button>
+      <button type="button" class="btn btn-secondary" id="resetBtn">초기화</button>
       <button type="button" class="btn btn-primary" id="generateBtn">이름 추천받기</button>
     </div>
   </section>
@@ -792,25 +837,21 @@ a {
     <div class="results-count">
       추천 결과 <strong id="resultCount">0</strong>개
     </div>
-    <button class="view-saved-btn" id="openSavedBtn">찜한 이름 목록 보기 (<span id="savedCount">0</span>)</button>
+    <button type="button" class="view-saved-btn" id="openSavedBtn">찜한 이름 (<span id="savedCount">0</span>)</button>
   </div>
 
-  <section class="name-grid" id="nameGrid">
-    <!-- Dynamic Cards Here -->
-  </section>
+  <section class="name-grid" id="nameGrid"></section>
 
-  <!-- Editorial Section -->
   <article class="guide-section">
     <h2 class="guide-title">신생아 성씨별 무료 작명기 이용 안내 및 원리</h2>
     <div class="guide-content">
       <p>
-        신생아의 이름은 평생 불리고 사용되는 가장 중요한 첫 번째 선물입니다. 본 작명기는 정교한 한글 음운학적 발음오행(發音五行) 원리를 적용하여, 부모가 입력한 성씨와 소리의 조화를 이루는 이름을 탐색해 줍니다. 
-        전통적인 성명학 기준을 현대적으로 해석하여 감각적이고 세련된 이름부터 의미 깊은 한자 이름, 순우리말, 글로벌 표기가 용이한 이름까지 폭넓게 제안합니다.
+        신생아의 이름은 평생 불리고 사용되는 중요한 첫 선물입니다. 본 작명기는 한글 음운학적 발음오행(發音五行) 원리를 적용하여 입력한 성씨와 소리의 조화를 이루는 이름을 탐색합니다. 전통 성명학의 음운 기준을 현대적으로 해석해 감각적인 트렌드 이름부터 의미 깊은 한자 이름, 순우리말, 글로벌 영문 표기가 자연스러운 이름까지 폭넓게 제안합니다.
       </p>
 
       <h3 class="guide-subtitle">1. 발음오행(소리오행) 상생 분석 기준</h3>
       <p>
-        한글은 자음의 발음 기관과 소리 특성에 따라 목(木), 화(火), 토(土), 금(金), 수(水)의 오행으로 분류됩니다. 성씨의 첫 자음과 이름 첫 글자, 둘째 글자의 초성이 순탄하게 서로를 도우면 '상생(相生)'이라 하여 좋은 소리 결합으로 판단합니다.
+        한글은 자음의 발음 기관과 소리 특성에 따라 목(木), 화(火), 토(土), 금(金), 수(水)의 오행으로 분류됩니다. 성씨의 첫 자음과 이름 첫 글자, 둘째 글자의 초성이 순탄하게 서로를 도우면 상생(相生)이라 하여 안정적인 소리 결합으로 판단합니다.
       </p>
 
       <div class="guide-table-wrapper">
@@ -862,30 +903,30 @@ a {
       <p>
         <strong>첫째, 부르기 쉽고 명확한 발음인가:</strong> 성씨와 결합했을 때 받침의 연음 현상으로 인해 어색하거나 희화화되는 발음이 생기지 않는지 확인해야 합니다.<br>
         <strong>둘째, 대법원 인명용 한자 적합성:</strong> 한자 이름의 경우 출생신고 시 등록 가능한 대법원 인명용 한자인지 사전에 점검해야 합니다.<br>
-        <strong>셋째, 글로벌 확장성:</strong> 다문화 시대 및 글로벌 환경을 고려하여 영문 표기가 자연스럽고 외국인이 발음하기에도 무리가 없는지 검토하는 것이 좋습니다.
+        <strong>셋째, 글로벌 확장성:</strong> 영문 여권 및 글로벌 환경을 고려하여 로마자 표기가 자연스럽고 외국인이 발음하기에도 무리가 없는지 함께 검토하는 것이 좋습니다.
       </p>
 
       <h3 class="guide-subtitle">3. 자주 묻는 질문 (FAQ)</h3>
       <div class="faq-list">
         <div class="faq-item">
           <div class="faq-question">Q. 추천된 이름의 한자를 그대로 사용해야 하나요?</div>
-          <div class="faq-answer">아닙니다. 본 도구에서 추천하는 한자는 해당 발음의 대표적인 뜻이 좋은 대법원 인명용 한자입니다. 같은 발음을 가진 다른 인명용 한자로 자유롭게 변경하여 출생신고를 진행하셔도 무방합니다.</div>
+          <div class="faq-answer">아닙니다. 본 도구에서 표시하는 한자는 해당 발음에서 뜻이 좋은 대표적인 대법원 인명용 한자 예시입니다. 동일한 발음을 가진 다른 인명용 한자로 자유롭게 변경해 출생신고를 진행하셔도 무방합니다.</div>
         </div>
         <div class="faq-item">
           <div class="faq-question">Q. 순우리말 이름은 한자 표기가 없나요?</div>
-          <div class="faq-answer">순우리말 이름(예: 다온, 가람, 하람 등)은 대응하는 한자가 없으므로 가족관계등록부상 한글 이름으로 등록됩니다. 최근에는 깔끔하고 세련된 느낌을 위해 순우리말 이름을 선택하는 비중이 매우 높습니다.</div>
+          <div class="faq-answer">순우리말 이름(다온, 가람, 하람 등)은 대응하는 한자가 없으므로 가족관계등록부상 한글 이름으로 등록됩니다. 발음과 뜻이 직관적이어서 선호도가 높습니다.</div>
         </div>
         <div class="faq-item">
-          <div class="faq-question">Q. 발음오행 평가가 '무난함'으로 나오는 이유는 무엇인가요?</div>
-          <div class="faq-answer">성씨와 이름 자음 간에 상극(相克) 관계가 일부 포함되어 있더라도, 소리의 부드러움이나 현대적 감각이 우수한 이름일 수 있습니다. 발음오행은 성명학의 한 요소이므로 절대적인 기준보다는 참고 자료로 활용하시기 바랍니다.</div>
+          <div class="faq-question">Q. 발음오행 평가가 원만함이나 조화 무난으로 나오는 이유는 무엇인가요?</div>
+          <div class="faq-answer">성씨와 이름 자음 간에 상생 외의 조합이 일부 포함되어 있더라도 실제 발음의 부드러움이나 현대적 어감이 뛰어난 이름일 수 있습니다. 발음오행은 참고 지표로 활용하시기 바랍니다.</div>
         </div>
         <div class="faq-item">
           <div class="faq-question">Q. 출생신고 시 이름 글자 수 제한이 있나요?</div>
-          <div class="faq-answer">대한민국 가족관계등록법상 성을 제외한 이름은 5자 이내로 제한됩니다. 본 작명기에서 추천하는 대부분의 이름은 2자 형태의 가장 안정적이고 선호도 높은 구조입니다.</div>
+          <div class="faq-answer">대한민국 가족관계등록법상 성을 제외한 이름은 5자 이내로 제한됩니다. 본 작명기에서 추천하는 이름은 가장 안정적이고 활용도가 높은 2자 구조입니다.</div>
         </div>
         <div class="faq-item">
-          <div class="faq-question">Q. 마음에 드는 이름을 저장하면 데이터가 남아있나요?</div>
-          <div class="faq-answer">네, 찜하기 기능은 방문자님의 웹 브라우저 로컬 저장소(localStorage)에 안전하게 저장되므로 페이지를 새로고침하거나 나중에 재방문해도 목록을 유지하실 수 있습니다.</div>
+          <div class="faq-question">Q. 마음에 드는 이름을 찜하면 데이터가 유지되나요?</div>
+          <div class="faq-answer">네, 찜하기 목록은 사용 중인 브라우저의 로컬 저장소(localStorage)에 보관되므로 페이지를 새로고침하거나 재방문해도 그대로 확인하실 수 있습니다.</div>
         </div>
       </div>
     </div>
@@ -896,12 +937,10 @@ a {
   <div class="modal-content">
     <div class="modal-header">
       <h3 class="modal-title">찜한 이름 목록</h3>
-      <button class="modal-close" id="closeSavedBtn">&times;</button>
+      <button type="button" class="modal-close" id="closeSavedBtn">&times;</button>
     </div>
     <div class="modal-body">
-      <div class="saved-list" id="savedListContainer">
-        <!-- Saved items rendered here -->
-      </div>
+      <div class="saved-list" id="savedListContainer"></div>
     </div>
   </div>
 </div>
@@ -909,13 +948,11 @@ a {
 <div class="toast" id="toast">메시지</div>
 
 <footer class="footer">
-  <p>&copy; Bebegram Tools. All rights reserved. 본 서비스의 작명 분석 결과는 참고용이며 법적 효력을 갖지 않습니다.</p>
+  <p>&copy; Bebegram Toolbox (bebegram.com). All rights reserved. 본 서비스의 작명 분석 결과는 참고용이며 법적 효력을 갖지 않습니다.</p>
 </footer>
 
 <script>
-// --- Database of Names ---
 const NAME_DATABASE = [
-  // Trend
   { name1: "하", name2: "준", hanja: "昰 準", meaning: "바르고 평평한 덕을 갖추어 올바르게 성장하는 아이", eng: "Hajun", gender: "M", style: "trend" },
   { name1: "도", name2: "윤", hanja: "道 潤", meaning: "바른 길을 걸으며 주변을 윤택하고 따뜻하게 하는 사람", eng: "Doyun", gender: "M", style: "trend" },
   { name1: "서", name2: "준", hanja: "瑞 準", meaning: "상서롭고 모범이 되며 깊은 지혜를 지닌 아이", eng: "Seojun", gender: "M", style: "trend" },
@@ -926,37 +963,57 @@ const NAME_DATABASE = [
   { name1: "지", name2: "아", hanja: "智 雅", meaning: "지혜롭고 단아하며 인품이 훌륭한 사람", eng: "Jia", gender: "F", style: "trend" },
   { name1: "아", name2: "윤", hanja: "雅 潤", meaning: "우아함과 윤택함을 함께 갖춘 온화한 인재", eng: "Ayun", gender: "F", style: "trend" },
   { name1: "하", name2: "윤", hanja: "夏 潤", meaning: "여름날의 싱그러움과 풍요로운 온기를 지닌 아이", eng: "Hayun", gender: "F", style: "trend" },
-  
-  // Tradition
+
   { name1: "도", name2: "현", hanja: "道 賢", meaning: "도리를 지키고 어질며 어둠을 밝히는 뛰어난 학식", eng: "Dohyun", gender: "M", style: "tradition" },
   { name1: "정", name2: "우", hanja: "廷 祐", meaning: "조정을 빛낼 만한 기품과 하늘의 도우심을 받는 아이", eng: "Jungwoo", gender: "M", style: "tradition" },
   { name1: "재", name2: "윤", hanja: "載 潤", meaning: "복을 듬뿍 담아 세상에 넓은 은혜를 베푸는 사람", eng: "Jaeyun", gender: "M", style: "tradition" },
   { name1: "승", name2: "현", hanja: "昇 賢", meaning: "드높이 뛰어올라 어질고 지혜로운 인재가 됨", eng: "Seunghyun", gender: "M", style: "tradition" },
   { name1: "윤", name2: "서", hanja: "允 舒", meaning: "진실되고 마음이 여유로우며 펴짐이 바른 사람", eng: "Yunseo", gender: "F", style: "tradition" },
-  { name1: "채", name2: "원", hanja: "彩 媛", meaning: "다채롭고 고운 빛깔을 품은 매력적이고 어진 미인", eng: "Chaewon", gender: "F", style: "tradition" },
+  { name1: "채", name2: "원", hanja: "彩 媛", meaning: "다채롭고 고운 빛깔을 품은 매력적이고 어진 사람", eng: "Chaewon", gender: "F", style: "tradition" },
   { name1: "수", name2: "아", hanja: "秀 雅", meaning: "빼어나게 우수하고 행동이 단정하여 귀감이 됨", eng: "Sua", gender: "F", style: "tradition" },
   { name1: "민", name2: "서", hanja: "敏 舒", meaning: "민첩하고 총명하며 온화한 마음을 지닌 사람", eng: "Minseo", gender: "F", style: "tradition" },
 
-  // Pure Korean
   { name1: "로", name2: "운", hanja: "순우리말", meaning: "슬기롭고 이로운 기운이 늘 가득하라는 뜻", eng: "Roun", gender: "N", style: "pure" },
   { name1: "다", name2: "온", hanja: "순우리말", meaning: "좋은 모든 일들이 다 찾아오는 복된 아이", eng: "Daon", gender: "N", style: "pure" },
   { name1: "가", name2: "람", hanja: "순우리말", meaning: "강처럼 끝없이 넓고 푸르게 흐르는 기상", eng: "Garam", gender: "N", style: "pure" },
   { name1: "시", name2: "온", hanja: "순우리말", meaning: "시원하고 따뜻한 온기를 세상에 전하는 아이", eng: "Sion", gender: "N", style: "pure" },
-  { name1: "라", name2: "온", hanja: "순우리말", meaning: "'즐거운'을 뜻하는 순우리말에서 비롯된 이름", eng: "Raon", gender: "N", style: "pure" },
-  { name1: "하", name2: "람", hanja: "순우리말", meaning: "하늘이 내린 소중하고 소중한 사람", eng: "Haram", gender: "N", style: "pure" },
-  { name1: "아", name2: "린", hanja: "순우리말", meaning: "아리땁고 윤슬처럼 빛나는 어여쁜 아이", eng: "Arin", gender: "F", style: "pure" },
-  { name1: "한", name2: "결", hanja: "순우리말", meaning: "한결같이 곧고 곧은 마음을 간직하는 사람", eng: "Hangyeol", gender: "M", style: "pure" },
+  { name1: "라", name2: "온", hanja: "순우리말", meaning: "즐겁고 밝은 에너지를 뜻하는 순우리말 이름", eng: "Raon", gender: "N", style: "pure" },
+  { name1: "하", name2: "람", hanja: "순우리말", meaning: "하늘이 내린 소중한 사람이라는 뜻", eng: "Haram", gender: "N", style: "pure" },
+  { name1: "아", name2: "린", hanja: "순우리말", meaning: "맑고 깨끗하며 윤슬처럼 빛나는 아이", eng: "Arin", gender: "F", style: "pure" },
+  { name1: "한", name2: "결", hanja: "순우리말", meaning: "한결같이 곧고 바른 마음을 간직하는 사람", eng: "Hangyeol", gender: "M", style: "pure" },
 
-  // Global
   { name1: "리", name2: "안", hanja: "理 安", meaning: "이치에 밝고 평안하며 해외에서도 부르기 쉬운 발음", eng: "Rian", gender: "N", style: "global" },
   { name1: "노", name2: "아", hanja: "努 雅", meaning: "성실하게 노력하며 우아한 인품을 지닌 인재", eng: "Noah", gender: "M", style: "global" },
-  { name1: "제", name2: "인", hanja: "濟 仁", meaning: "세상을 구제하고 어진 마음을 널리 전함", eng: "Jane", gender: "F", style: "global" },
-  { name1: "유", name2: "진", hanja: "悠 眞", meaning: "유유자적하고 참된 가치를 발휘하는 사람", eng: "Eugene", gender: "N", style: "global" },
+  { name1: "제", name2: "인", hanja: "濟 仁", meaning: "세상을 돕고 어진 마음을 널리 전하는 사람", eng: "Jane", gender: "F", style: "global" },
+  { name1: "유", name2: "진", hanja: "悠 眞", meaning: "여유롭고 참된 가치를 발휘하는 사람", eng: "Eugene", gender: "N", style: "global" },
   { name1: "세", name2: "아", hanja: "世 雅", meaning: "세상 속에서 단아하고 독보적인 빛을 발함", eng: "Seah", gender: "F", style: "global" },
-  { name1: "이", name2: "안", hanja: "理 鞍", meaning: "다정하고 다재다능하여 세계로 나아가는 이름", eng: "Ian", gender: "M", style: "global" }
+  { name1: "이", name2: "안", hanja: "理 安", meaning: "다정하고 다재다능하여 세계로 나아가는 이름", eng: "Ian", gender: "M", style: "global" }
 ];
 
-// Phonetic Initial Consonant Mapping for Phonetic Five Elements
+const SURNAME_ROMAN = {
+  "김": "Kim", "이": "Lee", "박": "Park", "최": "Choi", "정": "Jung",
+  "강": "Kang", "조": "Cho", "윤": "Yoon", "장": "Jang", "임": "Lim",
+  "한": "Han", "오": "Oh", "서": "Seo", "신": "Shin", "권": "Kwon",
+  "황": "Hwang", "안": "Ahn", "송": "Song", "류": "Ryu", "유": "Yoo",
+  "전": "Jeon", "홍": "Hong", "고": "Ko", "문": "Moon", "양": "Yang",
+  "손": "Son", "배": "Bae", "백": "Baek", "허": "Heo", "남": "Nam",
+  "심": "Shim", "노": "Noh", "하": "Ha", "곽": "Kwak", "성": "Sung",
+  "차": "Cha", "주": "Joo", "우": "Woo", "구": "Koo", "나": "Na",
+  "민": "Min", "진": "Jin", "지": "Ji", "엄": "Eom", "채": "Chae",
+  "원": "Won", "천": "Chun", "방": "Bang", "공": "Kong", "현": "Hyun",
+  "함": "Ham", "변": "Byun", "염": "Yeom", "여": "Yeo", "추": "Chu",
+  "도": "Do", "소": "So", "석": "Seok", "선": "Sun", "설": "Seol",
+  "마": "Ma", "길": "Gil", "연": "Yeon", "위": "Wi", "표": "Pyo",
+  "명": "Myung", "기": "Ki", "반": "Ban", "왕": "Wang", "금": "Keum",
+  "옥": "Ok", "육": "Yook", "인": "In", "맹": "Maeng", "제": "Je",
+  "모": "Mo", "남궁": "Namkoong", "황보": "Hwangbo", "제갈": "Jegal",
+  "선우": "Sunwoo", "독고": "Dokgo"
+};
+
+function romanizeSurname(kor) {
+  return SURNAME_ROMAN[kor] || kor;
+}
+
 const INITIALS = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
 
 function getInitialConsonant(char) {
@@ -972,12 +1029,9 @@ function getFiveElement(consonant) {
   if (['ㄴ', 'ㄷ', 'ㄸ', 'ㄹ', 'ㅌ'].includes(consonant)) return '화';
   if (['ㅁ', 'ㅂ', 'ㅃ', 'ㅍ'].includes(consonant)) return '토';
   if (['ㅅ', 'ㅆ', 'ㅈ', 'ㅉ', 'ㅊ'].includes(consonant)) return '금';
-  if (['ㅇ', 'ㅎ'].includes(consonant)) return '수';
   return '수';
 }
 
-// Five Element Harmony Check Logic
-// Sangsaeng pairs: 목->화, 화->토, 토->금, 금->수, 수->목 / Same: 목-목, 화-화, etc.
 const SANGSAENG = {
   '목': ['화', '목', '수'],
   '화': ['토', '화', '목'],
@@ -991,18 +1045,16 @@ function evaluateHarmony(e1, e2, e3) {
   const match2 = SANGSAENG[e2] && SANGSAENG[e2].includes(e3);
 
   if (match1 && match2) {
-    return { status: "상생 우수", isGood: true, desc: "성씨와 이름 두 글자가 자연스럽게 상생하여 소리의 흐름이 매우 원만합니다." };
+    return { status: "상생 우수", isGood: true, desc: "성씨와 이름 두 글자가 자연스럽게 상생하여 소리의 흐름이 원만합니다." };
   } else if (match1 || match2) {
-    return { status: "원만함", isGood: false, desc: "음운의 연결이 대체로 유연하고 조화로운 발음 구조입니다." };
+    return { status: "원만함", isGood: false, desc: "음운의 연결이 유연하고 조화로운 발음 구조입니다." };
   } else {
-    return { status: "조화 무난", isGood: false, desc: "개성 있고 부르기 쉬운 발음의 조화를 이룹니다." };
+    return { status: "조화 무난", isGood: false, desc: "개성 있고 또렷하게 부르기 좋은 발음 구조입니다." };
   }
 }
 
-// App State
 let savedNames = JSON.parse(localStorage.getItem('bebegram_saved_names') || '[]');
 
-// DOM Elements
 const familyNameInput = document.getElementById('familyName');
 const styleFilterSelect = document.getElementById('styleFilter');
 const generateBtn = document.getElementById('generateBtn');
@@ -1016,7 +1068,6 @@ const closeSavedBtn = document.getElementById('closeSavedBtn');
 const savedListContainer = document.getElementById('savedListContainer');
 const toastEl = document.getElementById('toast');
 
-// Toast Notification
 function showToast(msg) {
   toastEl.textContent = msg;
   toastEl.classList.add('show');
@@ -1025,14 +1076,13 @@ function showToast(msg) {
   }, 2200);
 }
 
-// Render Saved Count
 function updateSavedCount() {
   savedCountEl.textContent = savedNames.length;
 }
 
-// Generate & Render Name Cards
 function renderNames() {
   const familyName = familyNameInput.value.trim() || "김";
+  const familyEng = romanizeSurname(familyName);
   const selectedGender = document.querySelector('input[name="gender"]:checked').value;
   const selectedStyle = styleFilterSelect.value;
 
@@ -1049,20 +1099,19 @@ function renderNames() {
   nameGrid.innerHTML = '';
 
   if (filtered.length === 0) {
-    nameGrid.innerHTML = `<div class="empty-state">조건에 맞는 이름 추천 데이터가 없습니다. 필터를 변경해 보세요.</div>`;
+    nameGrid.innerHTML = `<div class="empty-state">선택한 조건에 해당하는 이름 데이터가 없습니다. 필터를 변경해 보세요.</div>`;
     return;
   }
 
   filtered.forEach(item => {
     const fullName = familyName + item.name1 + item.name2;
-    
+    const fullEng = `${item.eng} ${familyEng}`;
     const c1 = getInitialConsonant(item.name1);
     const c2 = getInitialConsonant(item.name2);
-    
+
     const e1 = familyElem;
     const e2 = getFiveElement(c1);
     const e3 = getFiveElement(c2);
-
     const harmony = evaluateHarmony(e1, e2, e3);
 
     const genderText = item.gender === 'M' ? '남아' : item.gender === 'F' ? '여아' : '중성';
@@ -1081,7 +1130,7 @@ function renderNames() {
             <span class="hanja-name">(${item.hanja})</span>
           </div>
           <div class="badge-group">
-            <span class="badge">${genderText}</span>
+            <span class="badge gender">${genderText}</span>
             <span class="badge">${styleText}</span>
           </div>
         </div>
@@ -1095,12 +1144,12 @@ function renderNames() {
         </div>
 
         <p class="meaning-text">${item.meaning}</p>
-        <div class="english-guide">영문 표기: <strong>${familyName.charAt(0).toUpperCase() + familyName.slice(1)} ${item.eng}</strong></div>
+        <div class="english-guide">영문 표기: <strong>${fullEng}</strong></div>
       </div>
 
       <div class="card-actions">
-        <button class="action-btn" onclick="copyName('${fullName}', '${item.hanja}', '${item.meaning}')">복사</button>
-        <button class="action-btn ${isSaved ? 'active' : ''}" onclick="toggleSave('${fullName}', '${item.hanja}', '${item.meaning}', '${item.eng}')">
+        <button type="button" class="action-btn" onclick="copyName('${fullName}', '${item.hanja}', '${item.meaning}')">복사</button>
+        <button type="button" class="action-btn ${isSaved ? 'active' : ''}" onclick="toggleSave('${fullName}', '${item.hanja}', '${item.meaning}', '${fullEng}')">
           ${isSaved ? '찜함' : '찜하기'}
         </button>
       </div>
@@ -1110,22 +1159,20 @@ function renderNames() {
   });
 }
 
-// Action: Copy Name
 window.copyName = function(fullName, hanja, meaning) {
   const text = `${fullName} (${hanja})\n뜻풀이: ${meaning}`;
   navigator.clipboard.writeText(text).then(() => {
     showToast(`'${fullName}' 클립보드에 복사되었습니다.`);
   }).catch(() => {
-    showToast("복사 실패. 다시 시도해주세요.");
+    showToast("복사에 실패했습니다. 다시 시도해 주세요.");
   });
 };
 
-// Action: Toggle Save / Bookmark
 window.toggleSave = function(fullName, hanja, meaning, eng) {
   const index = savedNames.findIndex(s => s.fullName === fullName && s.hanja === hanja);
   if (index >= 0) {
     savedNames.splice(index, 1);
-    showToast(`'${fullName}' 찜 목록에서 삭제되었습니다.`);
+    showToast(`'${fullName}' 찜 목록에서 제외되었습니다.`);
   } else {
     savedNames.push({ fullName, hanja, meaning, eng });
     showToast(`'${fullName}' 찜 목록에 저장되었습니다.`);
@@ -1136,21 +1183,18 @@ window.toggleSave = function(fullName, hanja, meaning, eng) {
   renderSavedModalList();
 };
 
-// Action: Remove from Modal
 window.removeSaved = function(index) {
-  const item = savedNames[index];
   savedNames.splice(index, 1);
   localStorage.setItem('bebegram_saved_names', JSON.stringify(savedNames));
   updateSavedCount();
   renderNames();
   renderSavedModalList();
-  showToast(`삭제되었습니다.`);
+  showToast("목록에서 삭제되었습니다.");
 };
 
-// Render Saved Modal
 function renderSavedModalList() {
   if (savedNames.length === 0) {
-    savedListContainer.innerHTML = `<div class="empty-state">찜한 이름이 없습니다. 마음에 드는 이름의 찜하기 버튼을 눌러보세요.</div>`;
+    savedListContainer.innerHTML = `<div class="empty-state">찜한 이름이 없습니다. 마음에 드는 이름 카드의 찜하기 버튼을 눌러보세요.</div>`;
     return;
   }
 
@@ -1163,23 +1207,17 @@ function renderSavedModalList() {
         <span class="saved-item-name">${item.fullName}</span>
         <span class="saved-item-meta">(${item.hanja}) &middot; ${item.eng}</span>
       </div>
-      <button class="action-btn" style="flex:0; padding:0 0.75rem;" onclick="removeSaved(${idx})">삭제</button>
+      <button type="button" class="action-btn" style="flex:0; padding:0 0.8rem;" onclick="removeSaved(${idx})">삭제</button>
     `;
     savedListContainer.appendChild(div);
   });
 }
 
-// Event Listeners
 generateBtn.addEventListener('click', renderNames);
-
-familyNameInput.addEventListener('input', () => {
-  renderNames();
-});
-
+familyNameInput.addEventListener('input', renderNames);
 document.querySelectorAll('input[name="gender"]').forEach(radio => {
   radio.addEventListener('change', renderNames);
 });
-
 styleFilterSelect.addEventListener('change', renderNames);
 
 resetBtn.addEventListener('click', () => {
@@ -1205,7 +1243,6 @@ savedModal.addEventListener('click', (e) => {
   }
 });
 
-// Initial Setup
 updateSavedCount();
 renderNames();
 </script>
