@@ -1,6 +1,7 @@
 import os
 import re
 import json
+import time
 from datetime import datetime
 from google import genai
 
@@ -34,27 +35,41 @@ def strip_emojis(text: str) -> str:
 
 
 def call_gemini(prompt: str) -> str:
-    for model_name in ["gemini-3.5-flash", "gemini-3.5-flash-lite"]:
-        try:
-            resp = client.models.generate_content(
-                model=model_name,
-                contents=prompt,
-            )
-            print(f"[모델 사용] {model_name}")
-            return resp.text.strip()
-        except Exception as e:
-            print(f"[{model_name} 호출 실패, 다음 모델 시도] {e}")
-    raise RuntimeError("사용 가능한 Gemini 모델 호출에 모두 실패했습니다.")
+    models = ["gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-3.5-pro"]
+    wait_schedule = [15, 30, 45, 60, 90]
+
+    for attempt, wait_sec in enumerate(wait_schedule, start=1):
+        for model_name in models:
+            try:
+                resp = client.models.generate_content(
+                    model=model_name,
+                    contents=prompt,
+                )
+                if resp and resp.text:
+                    print(f"[성공] {model_name} (시도 {attempt}회차)")
+                    return resp.text.strip()
+            except Exception as e:
+                err_msg = str(e)
+                print(f"[{model_name} 실패 - {attempt}회차] {err_msg}")
+                if "404" in err_msg or "NOT_FOUND" in err_msg:
+                    continue
+                time.sleep(5)
+        print(f"[서버 혼잡 대기] {wait_sec}초 후 다시 시도합니다...")
+        time.sleep(wait_sec)
+
+    raise RuntimeError("구글 API 서버 혼잡이 지속되어 호출에 실패했습니다.")
 
 
 STYLE_GUIDE = """
 [절대 준수 브랜드 & 디자인 원칙 - 위반 금지]
-1. 연도 표기 전면 금지: 제목, 본문, 기준표, 푸터, 메타태그 등 페이지 내 어디에도 특정 연도(예: 2024년, 2025년, 2026년 등)를 절대 기재하지 마세요. 대신 '현행 기준', '최신 세율 기준' 등으로 자연스럽게 서술하세요. (단, 사용자가 생년월일이나 입사일 등을 직접 입력하는 날짜 입력 필드는 예외)
-2. 이모티콘/이모지 전면 금지: 제목, 버튼, 배지, 리스트, 결과창, 설명글 어디에도 유니코드 이모티콘이나 장식용 기호를 단 하나도 넣지 마세요. 아이콘이 필요하면 깔끔한 텍스트 라벨이나 극도로 절제된 단색 인라인 SVG 선형 아이콘만 사용하세요.
+1. 연도 표기 전면 금지: 제목, 본문, 기준표, 푸터, 메타태그 등 페이지 내 어디에도 특정 연도(예: 2024년, 2025년, 2026년 등)를 절대 기재하지 마세요. 대신 '현행 기준', '최신 기준' 등으로 자연스럽게 서술하세요. (단, 사용자가 날짜를 직접 선택·입력하는 날짜 입력 필드는 예외)
+2. 이모티콘/이모지 전면 금지: 제목, 버튼, 배지, 리스트, 결과창, 설명글 어디에도 유니코드 이모티콘이나 장식용 기호를 단 하나도 넣지 마세요.
 3. 세련되고 정제된 핀테크 스타일 UI 및 문체 (No-AI Look):
-   - 유치한 무지개색 그라데이션, 과장된 그림자, 느낌표 남발 등 전형적인 AI 생성 웹페이지 느낌을 철저히 배제하세요.
-   - 깨끗한 쿨그레이 배경(`#f8fafc`), 화이트 카드(`#ffffff`), 정갈한 보더(`1px solid #e2e8f0`), 짙은 슬레이트 본문(`#0f172a`)을 베이스로 하되, 주요 실행 버튼·활성 탭·핵심 결과값·배지에는 선명한 로열 인디고 블루(`#2563eb`, 호버 `#1d4ed8`, 소프트 배경 `#eff6ff`)로 확실한 시각적 포인트를 주세요.
-   - 상단 네비게이션 링크 문구는 '← 베베그램 툴박스 홈'(`href="/"`)으로 통일하고, 본문은 간결하고 신뢰감 있는 실무형 문체로 작성하세요.
+   - 원색 그라데이션, 과도한 그림자, 느낌표 남발 등 전형적인 AI 생성 웹페이지 느낌을 철저히 배제하세요.
+   - 깨끗한 쿨그레이 배경(`#f8fafc`), 화이트 카드(`#ffffff`), 정갈한 보더(`1px solid #e2e8f0`), 짙은 슬레이트 본문(`#0f172a`)을 베이스로 하되, 카드 상단 보더(`border-top: 3px solid #2563eb`), 주요 실행 버튼·활성 탭·핵심 결과값·배지에는 선명한 로열 인디고 블루(`#2563eb`, 호버 `#1d4ed8`, 소프트 배경 `#eff6ff`, 소프트 보더 `#bfdbfe`)로 확실한 시각적 포인트를 주세요.
+   - 상단 네비게이션 바 좌측에는 '← 베베그램 툴박스 홈'(`href="/"`) 링크를, 우측에는 'Bebegram Toolbox' 필 배지를 통일감 있게 배치하세요.
+   - 본문은 과장된 홍보 문구 없이 간결하고 신뢰감 있는 실무형 문체로 작성하세요.
+4. 조회/계산 버튼 클릭 전 자동 결과 출력 금지: 페이지 첫 진입 시나 입력 도중에는 결과를 미리 계산해 보여주지 말고, 사용자가 실행(계산하기/조회하기) 버튼을 눌렀을 때만 결과를 산출해 표시하세요.
 """
 
 adsense_script = (
@@ -118,7 +133,7 @@ else:
 
 반드시 아래 키만 가진 순수 JSON으로 응답하세요:
 {{
-  "slug": "영문소문자와-하이픈만-사용한-짧은-url-슬러그 (예: ladder-game, annual-leave-calc)",
+  "slug": "영문소문자와-하이픈만-사용한-짧은-url-슬러그 (예: ladder-game, moving-settlement)",
   "title": "정제되고 명확한 한글 도구 제목 (28자 이내, 연도 및 이모지 금지)",
   "short_desc": "메인 카드에 들어갈 핵심 기능 요약 (45자 이내, 연도 및 이모지 금지)"
 }}
@@ -146,18 +161,17 @@ else:
 
 [기능 및 구조 요구사항]
 1. 외부 유료 API나 서버 의존성 없이 순수 HTML5 + 정제된 CSS3 + Vanilla JavaScript만으로 오류 없이 즉시 작동해야 합니다.
-2. 상단에 미니멀한 헤더 바를 두고 '전체 도구 목록'으로 돌아가는 링크(`href="/"`)를 배치하세요.
-3. 주제가 '복불복·게임'인 경우:
-   - 유치하거나 요란한 색상 대신 모던하고 절제된 그래픽의 Canvas 애니메이션, 선택형 효과음(Web Audio API, 기본 OFF 또는 깔끔한 토글), 참가자/항목 직접 입력, 결과 요약 테이블 및 재설정 기능을 매끄럽게 구현하세요.
-4. 주제가 '계산기·변환기·유틸·작명기'인 경우:
-   - 풍부하고 정확한 내장 데이터 및 현행 대한민국 법령/세율 로직을 반영하고(단, 텍스트에 특정 연도 숫자는 표기하지 말 것), 천 단위 콤마 자동 포맷팅, 예시 데이터 입력 버튼, 정돈된 결과 카드 및 항목별 상세 내역 표, 결과 복사 기능을 제공하세요.
-5. 검색엔진 최적화 및 정보 가치를 위해 도구 하단에 정제된 가이드 섹션(1,500자 이상)을 포함하세요:
-   - 이용 방법 및 입력 기준 안내
-   - 산출 기준 및 참고 데이터 표 (깔끔한 보더 스타일의 HTML `<table>`)
+2. 주제가 '복불복·게임'인 경우:
+   - 모던하고 절제된 그래픽의 애니메이션, 참가자/항목 태그형 추가 및 개별 삭제, 결과 요약 및 재설정 기능을 매끄럽게 구현하세요.
+3. 주제가 '계산기·변환기·유틸'인 경우:
+   - 정확한 수학·실무 로직을 반영하고, 금액 입력 시 천 단위 콤마 자동 포맷팅, 초기화 버튼, 정돈된 결과 카드 및 항목별 상세 내역 표, 결과 텍스트 원클릭 복사 기능을 제공하세요.
+4. 검색엔진 최적화 및 정보 가치를 위해 도구 하단에 정제된 가이드 섹션(1,500자 이상)을 포함하세요:
+   - 이용 방법 및 입력 항목별 기준 안내
+   - 산출 공식 및 참고 기준 데이터 표 (깔끔한 보더 스타일의 HTML `<table>`)
    - 자주 묻는 질문 (실무적인 FAQ 5개)
-6. `<head>` 안에 `<title>`, `<meta name="description">`, `<link rel="canonical" href="{page_url}">`, Open Graph 태그, FAQPage JSON-LD 구조화 데이터를 포함하세요. (JSON-LD와 메타태그에도 연도와 이모지는 절대 넣지 마세요.)
-7. `<head>` 끝나기 직전에 정확히 `<!-- ADSENSE_SLOT -->` 주석을 한 줄 넣어주세요.
-8. 마크다운 코드블록(```html) 없이 순수하게 `<!DOCTYPE html>`로 시작해서 `</html>`로 끝나는 코드만 출력하세요.
+5. `<head>` 안에 `<title>`, `<meta name="description">`, `<link rel="canonical" href="{page_url}">`, Open Graph 태그, FAQPage JSON-LD 구조화 데이터를 포함하세요. (JSON-LD와 메타태그에도 연도와 이모지는 절대 넣지 마세요.)
+6. `<head>` 끝나기 직전에 정확히 `<!-- ADSENSE_SLOT -->` 주석을 한 줄 넣어주세요.
+7. 마크다운 코드블록(```html) 없이 순수하게 `<!DOCTYPE html>`로 시작해서 `</html>`로 끝나는 코드만 출력하세요.
 """
     html_code = call_gemini(html_prompt)
     html_code = re.sub(r"^```html\s*|^```\s*|\s*```$", "", html_code, flags=re.MULTILINE).strip()
