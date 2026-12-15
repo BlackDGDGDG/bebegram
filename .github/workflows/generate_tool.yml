@@ -1,0 +1,58 @@
+name: "웹 계산기 & 게임 생성기"
+
+on:
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "만들 도구 또는 게임 주제 (예: 사다리타기 복불복 게임 / 퇴직금 실수령액 계산기)"
+        required: true
+        type: string
+      category:
+        description: "메인 화면 카테고리 선택"
+        required: true
+        type: choice
+        options:
+          - "복불복·게임"
+          - "금융·직장"
+          - "생활·부동산"
+          - "육아·가족"
+          - "유틸·변환"
+        default: "게임"
+      slug:
+        description: "영문 URL 주소 (비워두면 자동 생성, 예:game)"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 저장소 체크아웃
+        uses: actions/checkout@v4
+
+      - name: Python 세팅
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Gemini SDK 설치
+        run: pip install google-genai
+
+      - name: AI 웹 도구 & 게임 생성 및 사이트맵 갱신
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TOOL_TOPIC: ${{ inputs.topic }}
+          TOOL_CATEGORY: ${{ inputs.category }}
+          TOOL_SLUG: ${{ inputs.slug }}
+        run: python build_tool.py
+
+      - name: GitHub 저장소에 자동 커밋 & 배포
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add .
+          git diff --staged --quiet || git commit -m "feat: add tool - ${{ inputs.topic }}"
+          git push
