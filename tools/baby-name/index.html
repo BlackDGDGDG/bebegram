@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>성씨별 신생아 아기 이름 작명기 | 무료 이름 추천 및 발음오행 분석</title>
-<meta name="description" content="성씨에 맞는 최신 아기 이름을 무료로 작명하세요. 남아, 여아, 중성 이름 추천과 함께 세련된 트렌드, 순우리말, 한자 뜻풀이, 발음오행 상생 분석, 글로벌 영어 표기를 제공합니다.">
+<meta name="description" content="성씨에 맞는 신생아 아기 이름을 무료로 작명하세요. 300여 종 이상의 남아, 여아, 중성 이름 데이터베이스와 돌림자 필터, 순우리말, 한자 뜻풀이, 발음오행 상생 분석, 글로벌 영문 표기를 제공합니다.">
 <link rel="canonical" href="https://bebegram.com/tools/baby-name/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="성씨별 신생아 아기 이름 작명기 - 베베그램 툴박스">
-<meta property="og:description" content="성씨에 어울리는 신생아 이름을 추천합니다. 발음오행 상생 분석과 한자 뜻풀이, 글로벌 발음까지 한눈에 확인하세요.">
+<meta property="og:description" content="성씨에 어울리는 300여 종 이상의 신생아 이름을 추천합니다. 발음오행 상생 분석과 한자 뜻풀이, 돌림자 지정까지 한눈에 확인하세요.">
 <meta property="og:url" content="https://bebegram.com/tools/baby-name/">
 <script type="application/ld+json">
 {
@@ -28,15 +28,15 @@
       "name": "발음오행 분석이란 무엇인가요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "한글 이름의 첫 자음(초성)을 목(木), 화(火), 토(土), 금(金), 수(水)의 오행으로 분류하여 성씨와 이름 두 글자 간의 소리 연결이 상생(相生)의 조화를 이루는지 평가하는 과학적인 음운 분석 방식입니다."
+        "text": "한글 이름의 첫 자음(초성)을 목(木), 화(火), 토(土), 금(金), 수(水)의 오행으로 분류하여 성씨와 이름 두 글자 간의 소리 연결이 상생(相生)의 조화를 이루는지 평가하는 음운 분석 방식입니다."
       }
     },
     {
       "@type": "Question",
-      "name": "순우리말 이름이나 글로벌 스타일 이름도 한자 등록이 가능한가요?",
+      "name": "돌림자나 특정 글자를 포함해서 이름을 찾을 수 있나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "순우리말 이름이나 일부 외국어 풍 이름은 대법원 인명용 한자가 없을 수 있으며, 이 경우 가족관계등록부에 순한글 이름으로 등록할 수 있습니다."
+        "text": "네, 포함할 글자(돌림자) 입력란에 원하는 한글 한 글자를 입력하시면 첫 글자 또는 끝 글자에 해당 음절이 포함된 이름만 즉시 필터링하여 확인하실 수 있습니다."
       }
     },
     {
@@ -77,11 +77,7 @@
   --font-stack: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
   background-color: var(--bg-main);
@@ -91,12 +87,8 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
+a { color: inherit; text-decoration: none; }
 
-/* Header */
 .top-nav {
   background: var(--bg-card);
   border-bottom: 1px solid var(--border);
@@ -121,9 +113,7 @@ a {
   transition: color 0.15s ease;
 }
 
-.nav-back-link:hover {
-  color: var(--primary);
-}
+.nav-back-link:hover { color: var(--primary); }
 
 .nav-brand {
   font-size: 0.8rem;
@@ -136,17 +126,13 @@ a {
   border-radius: 6px;
 }
 
-/* Container */
 .container {
   max-width: 960px;
   margin: 0 auto;
   padding: 2.25rem 1.25rem 4.5rem;
 }
 
-/* Page Title Section */
-.page-header {
-  margin-bottom: 1.75rem;
-}
+.page-header { margin-bottom: 1.75rem; }
 
 .page-category {
   display: inline-block;
@@ -170,35 +156,34 @@ a {
 .page-description {
   font-size: 0.95rem;
   color: var(--text-secondary);
-  max-width: 720px;
+  max-width: 740px;
 }
 
-/* Form Card */
 .form-card {
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-top: 3px solid var(--primary);
   border-radius: var(--radius);
   padding: 1.75rem;
-  margin-bottom: 2rem;
+  margin-bottom: 1.75rem;
   box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
 }
 
 .form-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1.25rem;
-  margin-bottom: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.15rem;
+  margin-bottom: 1.35rem;
 }
 
 .form-group {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.45rem;
 }
 
 .form-label {
-  font-size: 0.875rem;
+  font-size: 0.85rem;
   font-weight: 700;
   color: var(--text-primary);
 }
@@ -224,13 +209,13 @@ a {
 
 .radio-group {
   display: flex;
-  gap: 0.45rem;
+  gap: 0.4rem;
   flex-wrap: wrap;
 }
 
 .radio-btn {
   flex: 1;
-  min-width: 64px;
+  min-width: 58px;
   position: relative;
 }
 
@@ -246,8 +231,8 @@ a {
   align-items: center;
   justify-content: center;
   height: 44px;
-  padding: 0 0.65rem;
-  font-size: 0.875rem;
+  padding: 0 0.5rem;
+  font-size: 0.86rem;
   font-weight: 600;
   color: var(--text-secondary);
   background: var(--surface-subtle);
@@ -274,18 +259,41 @@ a {
   display: flex;
   gap: 0.65rem;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
   border-top: 1px solid var(--border);
-  padding-top: 1.25rem;
+  padding-top: 1.2rem;
+}
+
+.sort-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.sort-toggle input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--primary);
+}
+
+.btn-group-right {
+  display: flex;
+  gap: 0.55rem;
 }
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 44px;
-  padding: 0 1.35rem;
-  font-size: 0.9rem;
+  height: 42px;
+  padding: 0 1.15rem;
+  font-size: 0.88rem;
   font-weight: 700;
   border-radius: 8px;
   cursor: pointer;
@@ -298,9 +306,7 @@ a {
   color: #ffffff;
 }
 
-.btn-primary:hover {
-  background: var(--primary-hover);
-}
+.btn-primary:hover { background: var(--primary-hover); }
 
 .btn-secondary {
   background: var(--bg-card);
@@ -313,16 +319,17 @@ a {
   color: var(--text-primary);
 }
 
-/* Control Bar */
 .results-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 1rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 .results-count {
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   font-weight: 600;
   color: var(--text-secondary);
 }
@@ -333,7 +340,7 @@ a {
 }
 
 .view-saved-btn {
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   font-weight: 700;
   color: var(--primary);
   background: var(--primary-soft);
@@ -344,23 +351,20 @@ a {
   transition: background 0.15s ease;
 }
 
-.view-saved-btn:hover {
-  background: #dbeafe;
-}
+.view-saved-btn:hover { background: #dbeafe; }
 
-/* Name Cards Grid */
 .name-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
   gap: 1rem;
-  margin-bottom: 3rem;
+  margin-bottom: 1.5rem;
 }
 
 .name-card {
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 1.3rem;
+  padding: 1.25rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -377,7 +381,7 @@ a {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  margin-bottom: 0.8rem;
+  margin-bottom: 0.75rem;
 }
 
 .name-title-group {
@@ -387,27 +391,27 @@ a {
 }
 
 .full-name {
-  font-size: 1.35rem;
+  font-size: 1.32rem;
   font-weight: 800;
   color: var(--text-primary);
   letter-spacing: -0.02em;
 }
 
 .hanja-name {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   color: var(--text-secondary);
   font-weight: 500;
 }
 
 .badge-group {
   display: flex;
-  gap: 0.35rem;
+  gap: 0.3rem;
 }
 
 .badge {
-  font-size: 0.73rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  padding: 0.18rem 0.55rem;
+  padding: 0.16rem 0.5rem;
   border-radius: 5px;
   background: var(--primary-soft);
   color: var(--primary);
@@ -418,13 +422,12 @@ a {
   color: var(--text-secondary);
 }
 
-/* Five Elements Box */
 .five-elements-box {
   background: var(--surface-subtle);
   border: 1px solid var(--border);
   border-radius: 8px;
-  padding: 0.7rem 0.85rem;
-  margin-bottom: 0.85rem;
+  padding: 0.65rem 0.8rem;
+  margin-bottom: 0.8rem;
   font-size: 0.8125rem;
 }
 
@@ -432,7 +435,7 @@ a {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.2rem;
 }
 
 .elem-flow {
@@ -442,8 +445,8 @@ a {
 
 .elem-status {
   font-weight: 700;
-  font-size: 0.73rem;
-  padding: 0.12rem 0.5rem;
+  font-size: 0.72rem;
+  padding: 0.1rem 0.48rem;
   border-radius: 4px;
 }
 
@@ -459,23 +462,23 @@ a {
 }
 
 .elem-desc {
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   color: var(--text-secondary);
   line-height: 1.45;
 }
 
 .meaning-text {
-  font-size: 0.88rem;
+  font-size: 0.875rem;
   color: var(--text-secondary);
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.7rem;
   line-height: 1.55;
   flex-grow: 1;
 }
 
 .english-guide {
-  font-size: 0.8125rem;
+  font-size: 0.8rem;
   color: var(--text-muted);
-  margin-bottom: 1rem;
+  margin-bottom: 0.9rem;
 }
 
 .english-guide strong {
@@ -487,13 +490,13 @@ a {
   display: flex;
   gap: 0.5rem;
   border-top: 1px solid var(--border);
-  padding-top: 0.8rem;
+  padding-top: 0.75rem;
 }
 
 .action-btn {
   flex: 1;
-  height: 36px;
-  font-size: 0.82rem;
+  height: 35px;
+  font-size: 0.8125rem;
   font-weight: 700;
   background: var(--bg-card);
   border: 1px solid var(--border);
@@ -515,7 +518,29 @@ a {
   border-color: var(--primary);
 }
 
-/* Empty State */
+.load-more-wrap {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.load-more-btn {
+  width: 100%;
+  max-width: 340px;
+  height: 46px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--primary);
+  background: var(--bg-card);
+  border: 1px solid var(--primary-border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.load-more-btn:hover {
+  background: var(--primary-soft);
+}
+
 .empty-state {
   text-align: center;
   padding: 3rem 1rem;
@@ -527,7 +552,6 @@ a {
   grid-column: 1 / -1;
 }
 
-/* Toast Message */
 .toast {
   position: fixed;
   bottom: 2rem;
@@ -551,13 +575,9 @@ a {
   opacity: 1;
 }
 
-/* Saved Modal */
 .modal-overlay {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  top: 0; left: 0; width: 100%; height: 100%;
   background: rgba(15, 23, 42, 0.45);
   display: none;
   justify-content: center;
@@ -566,9 +586,7 @@ a {
   padding: 1rem;
 }
 
-.modal-overlay.open {
-  display: flex;
-}
+.modal-overlay.open { display: flex; }
 
 .modal-content {
   background: var(--bg-card);
@@ -590,10 +608,7 @@ a {
   align-items: center;
 }
 
-.modal-title {
-  font-size: 1.08rem;
-  font-weight: 800;
-}
+.modal-title { font-size: 1.08rem; font-weight: 800; }
 
 .modal-close {
   background: none;
@@ -609,11 +624,7 @@ a {
   flex-grow: 1;
 }
 
-.saved-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-}
+.saved-list { display: flex; flex-direction: column; gap: 0.65rem; }
 
 .saved-item {
   display: flex;
@@ -632,24 +643,15 @@ a {
   flex-wrap: wrap;
 }
 
-.saved-item-name {
-  font-weight: 800;
-  font-size: 1rem;
-  color: var(--text-primary);
-}
+.saved-item-name { font-weight: 800; font-size: 1rem; color: var(--text-primary); }
+.saved-item-meta { font-size: 0.8125rem; color: var(--text-secondary); }
 
-.saved-item-meta {
-  font-size: 0.8125rem;
-  color: var(--text-secondary);
-}
-
-/* Editorial Guide Section */
 .guide-section {
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 2.25rem;
-  margin-top: 2.5rem;
+  margin-top: 2rem;
 }
 
 .guide-title {
@@ -704,16 +706,9 @@ a {
   color: var(--text-secondary);
 }
 
-.guide-table tr:last-child td {
-  border-bottom: none;
-}
+.guide-table tr:last-child td { border-bottom: none; }
 
-.faq-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
-  margin-top: 1rem;
-}
+.faq-list { display: flex; flex-direction: column; gap: 0.85rem; margin-top: 1rem; }
 
 .faq-item {
   border: 1px solid var(--border);
@@ -722,20 +717,9 @@ a {
   background: var(--surface-subtle);
 }
 
-.faq-question {
-  font-weight: 700;
-  font-size: 0.9375rem;
-  color: var(--text-primary);
-  margin-bottom: 0.45rem;
-}
+.faq-question { font-weight: 700; font-size: 0.9375rem; color: var(--text-primary); margin-bottom: 0.45rem; }
+.faq-answer { font-size: 0.875rem; color: var(--text-secondary); line-height: 1.65; }
 
-.faq-answer {
-  font-size: 0.875rem;
-  color: var(--text-secondary);
-  line-height: 1.65;
-}
-
-/* Footer */
 .footer {
   background: var(--bg-card);
   border-top: 1px solid var(--border);
@@ -746,24 +730,13 @@ a {
 }
 
 @media (max-width: 640px) {
-  .container {
-    padding: 1.5rem 1rem 3.5rem;
-  }
-  .form-card {
-    padding: 1.25rem;
-  }
-  .guide-section {
-    padding: 1.4rem;
-  }
-  .page-title {
-    font-size: 1.45rem;
-  }
-  .btn-row {
-    flex-direction: row;
-  }
-  .btn-row .btn {
-    flex: 1;
-  }
+  .container { padding: 1.5rem 1rem 3.5rem; }
+  .form-card { padding: 1.25rem; }
+  .guide-section { padding: 1.4rem; }
+  .page-title { font-size: 1.45rem; }
+  .btn-row { flex-direction: column; align-items: stretch; }
+  .btn-group-right { width: 100%; }
+  .btn-group-right .btn { flex: 1; }
 }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2750483885140323" crossorigin="anonymous"></script>
@@ -782,7 +755,7 @@ a {
     <div class="page-category">육아·가족</div>
     <h1 class="page-title">성씨별 신생아 아기 이름 작명기</h1>
     <p class="page-description">
-      입력하신 성씨와 어울리는 아기 이름을 제안합니다. 한글 초성 발음오행 상생 분석, 한자 뜻풀이, 글로벌 영문 표기를 한눈에 비교해 보세요.
+      300여 종 이상의 엄선된 인명 데이터베이스와 발음오행 상생 알고리즘을 통해 입력하신 성씨와 가장 조화로운 아기 이름을 제안합니다.
     </p>
   </header>
 
@@ -790,7 +763,12 @@ a {
     <div class="form-grid">
       <div class="form-group">
         <label for="familyName" class="form-label">아기 성씨 (한글)</label>
-        <input type="text" id="familyName" class="form-input" value="김" maxlength="2" placeholder="예: 김, 이, 박, 최">
+        <input type="text" id="familyName" class="form-input" value="김" maxlength="2" placeholder="예: 김, 이, 박, 임">
+      </div>
+
+      <div class="form-group">
+        <label for="syllableFilter" class="form-label">포함할 글자·돌림자 (선택)</label>
+        <input type="text" id="syllableFilter" class="form-input" maxlength="1" placeholder="비워두면 전체 (예: 준, 서, 윤)">
       </div>
 
       <div class="form-group">
@@ -820,27 +798,38 @@ a {
         <select id="styleFilter" class="form-select">
           <option value="all">모든 스타일</option>
           <option value="trend">세련된 트렌드</option>
-          <option value="tradition">전통 한자 선호</option>
+          <option value="tradition">정통 인명 한자</option>
           <option value="pure">순우리말 이름</option>
-          <option value="global">글로벌 영어 발음</option>
+          <option value="global">글로벌 영문 발음</option>
         </select>
       </div>
     </div>
 
     <div class="btn-row">
-      <button type="button" class="btn btn-secondary" id="resetBtn">초기화</button>
-      <button type="button" class="btn btn-primary" id="generateBtn">이름 추천받기</button>
+      <label class="sort-toggle">
+        <input type="checkbox" id="sangsaengFirst" checked>
+        <span>성씨와 발음오행 '상생 우수' 이름 우선 정렬</span>
+      </label>
+      <div class="btn-group-right">
+        <button type="button" class="btn btn-secondary" id="resetBtn">초기화</button>
+        <button type="button" class="btn btn-secondary" id="shuffleBtn">순서 섞기</button>
+        <button type="button" class="btn btn-primary" id="generateBtn">이름 추천받기</button>
+      </div>
     </div>
   </section>
 
   <div class="results-header">
     <div class="results-count">
-      추천 결과 <strong id="resultCount">0</strong>개
+      조건에 맞는 추천 이름 <strong id="resultCount">0</strong>개 (발음오행 상생 우수 <strong id="goodCount">0</strong>개)
     </div>
     <button type="button" class="view-saved-btn" id="openSavedBtn">찜한 이름 (<span id="savedCount">0</span>)</button>
   </div>
 
   <section class="name-grid" id="nameGrid"></section>
+
+  <div class="load-more-wrap" id="loadMoreWrap" style="display:none;">
+    <button type="button" class="load-more-btn" id="loadMoreBtn">이름 더보기</button>
+  </div>
 
   <article class="guide-section">
     <h2 class="guide-title">신생아 성씨별 무료 작명기 이용 안내 및 원리</h2>
@@ -913,12 +902,12 @@ a {
           <div class="faq-answer">아닙니다. 본 도구에서 표시하는 한자는 해당 발음에서 뜻이 좋은 대표적인 대법원 인명용 한자 예시입니다. 동일한 발음을 가진 다른 인명용 한자로 자유롭게 변경해 출생신고를 진행하셔도 무방합니다.</div>
         </div>
         <div class="faq-item">
-          <div class="faq-question">Q. 순우리말 이름은 한자 표기가 없나요?</div>
-          <div class="faq-answer">순우리말 이름(다온, 가람, 하람 등)은 대응하는 한자가 없으므로 가족관계등록부상 한글 이름으로 등록됩니다. 발음과 뜻이 직관적이어서 선호도가 높습니다.</div>
+          <div class="faq-question">Q. 돌림자가 정해져 있을 때는 어떻게 찾나요?</div>
+          <div class="faq-answer">상단 입력창 중 '포함할 글자·돌림자' 칸에 원하는 한글 한 글자(예: 준, 현, 서, 윤 등)를 입력하시면 첫 글자나 끝 글자에 해당 글자가 들어간 이름만 자동으로 모아 볼 수 있습니다.</div>
         </div>
         <div class="faq-item">
-          <div class="faq-question">Q. 발음오행 평가가 원만함이나 조화 무난으로 나오는 이유는 무엇인가요?</div>
-          <div class="faq-answer">성씨와 이름 자음 간에 상생 외의 조합이 일부 포함되어 있더라도 실제 발음의 부드러움이나 현대적 어감이 뛰어난 이름일 수 있습니다. 발음오행은 참고 지표로 활용하시기 바랍니다.</div>
+          <div class="faq-question">Q. 순우리말 이름은 한자 표기가 없나요?</div>
+          <div class="faq-answer">순우리말 이름(다온, 가람, 하람, 윤슬 등)은 대응하는 한자가 없으므로 가족관계등록부상 한글 이름으로 등록됩니다. 발음과 뜻이 직관적이어서 선호도가 높습니다.</div>
         </div>
         <div class="faq-item">
           <div class="faq-question">Q. 출생신고 시 이름 글자 수 제한이 있나요?</div>
@@ -952,44 +941,257 @@ a {
 </footer>
 
 <script>
-const NAME_DATABASE = [
-  { name1: "하", name2: "준", hanja: "昰 準", meaning: "바르고 평평한 덕을 갖추어 올바르게 성장하는 아이", eng: "Hajun", gender: "M", style: "trend" },
-  { name1: "도", name2: "윤", hanja: "道 潤", meaning: "바른 길을 걸으며 주변을 윤택하고 따뜻하게 하는 사람", eng: "Doyun", gender: "M", style: "trend" },
-  { name1: "서", name2: "준", hanja: "瑞 準", meaning: "상서롭고 모범이 되며 깊은 지혜를 지닌 아이", eng: "Seojun", gender: "M", style: "trend" },
-  { name1: "시", name2: "우", hanja: "時 宇", meaning: "때에 맞춰 세상을 널리 아우르는 큰 기상을 품은 사람", eng: "Siwoo", gender: "M", style: "trend" },
-  { name1: "은", name2: "우", hanja: "恩 宇", meaning: "은혜롭고 넓은 마음으로 세상을 감싸안는 인재", eng: "Eunwoo", gender: "M", style: "trend" },
-  { name1: "서", name2: "아", hanja: "瑞 雅", meaning: "상서롭고 우아하며 기품이 넘치는 아이", eng: "Seoa", gender: "F", style: "trend" },
-  { name1: "이", name2: "서", hanja: "伊 曙", meaning: "새벽 빛처럼 맑고 사람들에게 밝은 기운을 주는 아이", eng: "Iseo", gender: "F", style: "trend" },
-  { name1: "지", name2: "아", hanja: "智 雅", meaning: "지혜롭고 단아하며 인품이 훌륭한 사람", eng: "Jia", gender: "F", style: "trend" },
-  { name1: "아", name2: "윤", hanja: "雅 潤", meaning: "우아함과 윤택함을 함께 갖춘 온화한 인재", eng: "Ayun", gender: "F", style: "trend" },
-  { name1: "하", name2: "윤", hanja: "夏 潤", meaning: "여름날의 싱그러움과 풍요로운 온기를 지닌 아이", eng: "Hayun", gender: "F", style: "trend" },
+// 1. 큐레이션 이름 사전 (트렌드 / 정통한자 / 순우리말 / 글로벌 대폭 확충)
+const CURATED_RAW = [
+  // 트렌드 남아 (M)
+  ["이","준","伊 俊","저마다 빼어난 재능으로 세상을 이끄는 인재","Ijun","M","trend"],
+  ["하","준","昰 準","바르고 곧은 기준으로 모범이 되는 사람","Hajun","M","trend"],
+  ["서","준","瑞 準","상서로운 기운과 반듯한 성품을 지닌 아이","Seojun","M","trend"],
+  ["도","윤","道 潤","바른 길을 걸으며 주변을 윤택하게 하는 사람","Doyun","M","trend"],
+  ["시","우","時 宇","시대를 아우르는 넓은 도량과 큰 기상","Siwoo","M","trend"],
+  ["은","우","恩 宇","은혜롭고 넉넉한 마음으로 세상을 품는 인재","Eunwoo","M","trend"],
+  ["지","호","智 ","지혜롭고 넓고 큰 기상을 펼치는 사람","Jiho","M","trend"],
+  ["예","준","睿 俊","슬기롭고 총명하며 재주가 뛰어난 아이","Yejun","M","trend"],
+  ["유","준","宥 俊","너그러운 인품과 빼어난 역량을 겸비한 사람","Yujun","M","trend"],
+  ["수","호","秀 守護".slice(0,3),"빼어난 기품으로 소중한 가치를 지키는 사람","Suho","M","trend"],
+  ["선","우","善 宇","선한 영향력으로 세상과 조화를 이루는 아이","Seonwoo","M","trend"],
+  ["연","우","延 宇","복과 기운이 널리 뻗어 나가는 넉넉한 그릇","Yeonwoo","M","trend"],
+  ["주","원","周 元","두루 원만하며 으뜸가는 리더십을 지닌 아이","Juwon","M","trend"],
+  ["시","윤","時 潤","때에 맞는 지혜로 세상을 풍요롭게 하는 사람","Siyun","M","trend"],
+  ["태","오","太 旿","클 태와 밝을 오, 크고 환하게 빛나는 기상","Taeoh","M","trend"],
+  ["율","우","律 宇","바른 질서와 넓은 포용력을 지닌 사람","Yulwoo","M","trend"],
+  ["건","우","建 宇","스스로 큰 뜻을 세우고 세상을 넓게 품는 인재","Geonwoo","M","trend"],
+  ["현","우","賢 宇","어질고 지혜로우며 도량이 넓은 사람","Hyunwoo","M","trend"],
+  ["지","한","智 翰","지혜의 날개로 높이 비상하는 인재","Jihan","M","trend"],
+  ["우","주","宇 宙","우주처럼 무한한 가능성과 깊은 내면을 품은 아이","Woojoo","M","trend"],
+  ["도","하","道 河","넓은 강물처럼 순리대로 막힘없이 나아가는 삶","Doha","M","trend"],
+  ["이","현","伊 賢","어진 성품과 총명함으로 귀감이 되는 사람","Ihyun","M","trend"],
+  ["시","현","時 賢","시대가 필요로 하는 현명하고 반듯한 인재","Sihyun","M","trend"],
+  ["로운","준","路 俊","바른 길 위에서 빼어난 재능을 발휘하는 사람","Rojun","M","trend"],
+  ["찬","우","燦 宇","찬란하게 빛나며 넓은 세상을 이끄는 아이","Chanwoo","M","trend"],
+  ["민","준","敏 俊","민첩하고 총명하며 재덕이 뛰어난 사람","Minjun","M","trend"],
+  ["로운","하","路 河","넓은 길과 강처럼 막힘없이 뻗어가는 기상","Roha","N","trend"],
+  ["지","안","智 安","지혜롭고 평안하며 흔들림 없는 내면","Jian","N","trend"],
+  ["하","율","夏 律","싱그러운 생명력과 조화로운 질서를 갖춘 아이","Hayul","N","trend"],
+  ["서","율","瑞 律","상서롭고 바른 조화를 이루며 살아가는 사람","Seoyul","N","trend"],
+  ["도","담","道 淡","맑고 담백한 성품으로 바른 길을 걷는 아이","Dodam","N","trend"],
 
-  { name1: "도", name2: "현", hanja: "道 賢", meaning: "도리를 지키고 어질며 어둠을 밝히는 뛰어난 학식", eng: "Dohyun", gender: "M", style: "tradition" },
-  { name1: "정", name2: "우", hanja: "廷 祐", meaning: "조정을 빛낼 만한 기품과 하늘의 도우심을 받는 아이", eng: "Jungwoo", gender: "M", style: "tradition" },
-  { name1: "재", name2: "윤", hanja: "載 潤", meaning: "복을 듬뿍 담아 세상에 넓은 은혜를 베푸는 사람", eng: "Jaeyun", gender: "M", style: "tradition" },
-  { name1: "승", name2: "현", hanja: "昇 賢", meaning: "드높이 뛰어올라 어질고 지혜로운 인재가 됨", eng: "Seunghyun", gender: "M", style: "tradition" },
-  { name1: "윤", name2: "서", hanja: "允 舒", meaning: "진실되고 마음이 여유로우며 펴짐이 바른 사람", eng: "Yunseo", gender: "F", style: "tradition" },
-  { name1: "채", name2: "원", hanja: "彩 媛", meaning: "다채롭고 고운 빛깔을 품은 매력적이고 어진 사람", eng: "Chaewon", gender: "F", style: "tradition" },
-  { name1: "수", name2: "아", hanja: "秀 雅", meaning: "빼어나게 우수하고 행동이 단정하여 귀감이 됨", eng: "Sua", gender: "F", style: "tradition" },
-  { name1: "민", name2: "서", hanja: "敏 舒", meaning: "민첩하고 총명하며 온화한 마음을 지닌 사람", eng: "Minseo", gender: "F", style: "tradition" },
+  // 트렌드 여아 (F)
+  ["이","서","伊 曙","새벽빛처럼 맑고 환한 기운을 전하는 아이","Iseo","F","trend"],
+  ["서","아","瑞 雅","상서롭고 우아하며 맑은 기품을 지닌 사람","Seoa","F","trend"],
+  ["지","아","智 雅","지혜롭고 단아하며 품격 있는 인재","Jia","F","trend"],
+  ["하","윤","夏 潤","여름의 싱그러움과 따스한 윤기를 품은 아이","Hayun","F","trend"],
+  ["서","윤","瑞 潤","복되고 윤택하며 주변을 환하게 만드는 사람","Seoyun","F","trend"],
+  ["아","윤","雅 潤","우아하고 온화하며 풍요로운 삶을 가꾸는 아이","Ayun","F","trend"],
+  ["하","은","夏 恩","싱그러운 계절처럼 따스한 은혜를 나누는 사람","Haeun","F","trend"],
+  ["지","유","智 柔","지혜롭고 부드러운 카리스마를 지닌 아이","Jiyu","F","trend"],
+  ["채","아","彩 雅","다채로운 매력과 단아한 기품을 겸비한 사람","Chaea","F","trend"],
+  ["수","아","秀 雅","빼어나고 우아하며 기품 있게 성장하는 아이","Sua","F","trend"],
+  ["나","은","娜 恩","아리땁고 은혜로우며 사랑받는 성품","Naeun","F","trend"],
+  ["다","은","多 恩","많은 은혜와 사랑을 받고 베푸는 풍요로운 삶","Daeun","F","trend"],
+  ["예","나","睿 娜","총명하고 아리따우며 밝은 에너지를 지닌 아이","Yena","F","trend"],
+  ["유","나","宥 娜","너그럽고 고운 성품으로 조화를 이루는 사람","Yuna","F","trend"],
+  ["시","아","時 雅","언제나 단아하고 세련된 매력을 발하는 아이","Sia","F","trend"],
+  ["소","율","昭 律","밝게 빛나며 조화롭고 반듯한 삶을 사는 사람","Soyul","F","trend"],
+  ["지","우","智 祐","지혜롭고 하늘의 복과 도움을 받는 아이","Jiwoo","N","trend"],
+  ["서","우","瑞 祐","상서로운 복과 은총이 늘 함께하는 사람","Seowoo","N","trend"],
+  ["윤","슬","允 瑟","진실되고 맑은 비파 소리처럼 고운 울림","Yunseul","F","trend"],
+  ["채","이","彩 伊","고운 빛깔과 선명한 개성을 지닌 아이","Chaei","F","trend"],
+  ["해","인","海 仁","바다처럼 넓고 어진 마음씨를 품은 사람","Haein","F","trend"],
+  ["아","인","雅 仁","단아하고 어질며 사람을 아끼는 따뜻한 성품","Ain","F","trend"],
+  ["유","주","宥 珠","너그러운 마음과 보석처럼 빛나는 가치","Yuju","F","trend"],
+  ["태","리","太 理","클 태와 다스릴 리, 큰 이치를 깨닫고 빛나는 삶","Taeri","F","trend"],
+  ["설","아","雪 雅","눈처럼 맑고 티 없이 우아한 기품","Seola","F","trend"],
+  ["연","서","延 瑞","상서로운 기운이 길게 이어지는 복된 아이","Yeonseo","F","trend"],
 
-  { name1: "로", name2: "운", hanja: "순우리말", meaning: "슬기롭고 이로운 기운이 늘 가득하라는 뜻", eng: "Roun", gender: "N", style: "pure" },
-  { name1: "다", name2: "온", hanja: "순우리말", meaning: "좋은 모든 일들이 다 찾아오는 복된 아이", eng: "Daon", gender: "N", style: "pure" },
-  { name1: "가", name2: "람", hanja: "순우리말", meaning: "강처럼 끝없이 넓고 푸르게 흐르는 기상", eng: "Garam", gender: "N", style: "pure" },
-  { name1: "시", name2: "온", hanja: "순우리말", meaning: "시원하고 따뜻한 온기를 세상에 전하는 아이", eng: "Sion", gender: "N", style: "pure" },
-  { name1: "라", name2: "온", hanja: "순우리말", meaning: "즐겁고 밝은 에너지를 뜻하는 순우리말 이름", eng: "Raon", gender: "N", style: "pure" },
-  { name1: "하", name2: "람", hanja: "순우리말", meaning: "하늘이 내린 소중한 사람이라는 뜻", eng: "Haram", gender: "N", style: "pure" },
-  { name1: "아", name2: "린", hanja: "순우리말", meaning: "맑고 깨끗하며 윤슬처럼 빛나는 아이", eng: "Arin", gender: "F", style: "pure" },
-  { name1: "한", name2: "결", hanja: "순우리말", meaning: "한결같이 곧고 바른 마음을 간직하는 사람", eng: "Hangyeol", gender: "M", style: "pure" },
+  // 정통 인명 한자 (tradition)
+  ["도","현","道 賢","도리를 지키고 어질며 학식과 덕망이 높은 사람","Dohyun","M","tradition"],
+  ["정","우","廷 祐","바른 기품으로 하늘의 도우심을 받는 인재","Jungwoo","M","tradition"],
+  ["재","윤","載 潤","복과 덕을 가득 담아 세상을 윤택하게 하는 사람","Jaeyun","M","tradition"],
+  ["승","현","昇 賢","높이 도약하며 어질고 현명하게 세상을 이끄는 인재","Seunghyun","M","tradition"],
+  ["지","훈","智 勳","깊은 지혜로 세상에 큰 공훈과 업적을 남기는 사람","Jihun","M","tradition"],
+  ["성","민","成 敏","뜻한 바를 이루고 총명하며 민첩한 인재","Sungmin","M","tradition"],
+  ["준","호","俊 浩","재주가 빼어나고 호연지기의 넓은 기상을 품은 사람","Junho","M","tradition"],
+  ["태","현","太 賢","크고 어진 그릇으로 많은 이의 신뢰를 받는 인재","Taehyun","M","tradition"],
+  ["민","재","敏 ".replace("","載"),"총명함과 덕을 두루 갖추어 큰 뜻을 펼치는 사람","Minjae","M","tradition"],
+  ["동","현","東 賢","동녘의 아침해처럼 밝고 어진 지혜를 품은 사람","Donghyun","M","tradition"],
+  ["규","민"," 敏".replace("","圭"),"옥처럼 반듯하고 총명하여 모범이 되는 인재","Gyumin","M","tradition"],
+  ["원","준","元 俊","으뜸가는 실력과 바른 인품을 겸비한 사람","Wonjun","M","tradition"],
+  ["진","우","眞 宇","진실되고 변함없는 마음으로 큰 그릇이 되는 아이","Jinwoo","M","tradition"],
+  ["상","윤","尙 潤","높은 뜻을 품고 주변에 풍요로운 덕을 베푸는 사람","Sangyun","M","tradition"],
+  ["경","민","敬 敏","공경과 예의를 알며 총명하게 판단하는 인재","Kyungmin","M","tradition"],
+  ["승","우","承 祐","좋은 기운과 복을 이어받아 크게 번창하는 사람","Seungwoo","M","tradition"],
+  ["윤","서","允 舒","진실되고 여유로우며 온화하게 뜻을 펴는 사람","Yunseo","F","tradition"],
+  ["채","원","彩 媛","고운 빛깔과 어진 성품을 두루 갖춘 아름다운 인재","Chaewon","F","tradition"],
+  ["민","서","敏 舒","총명하고 사려 깊으며 평온한 기품을 지닌 사람","Minseo","F","tradition"],
+  ["예","은","睿 恩","슬기롭고 은혜로우며 따뜻한 성품을 지닌 아이","Yeeun","F","tradition"],
+  ["수","빈","秀 彬","빼어나고 빛나며 문채와 덕을 겸비한 사람","Subin","F","tradition"],
+  ["지","민","智 敏","지혜롭고 총명하며 밝은 판단력을 지닌 인재","Jimin","N","tradition"],
+  ["보","경","寶 景","보배처럼 귀하고 맑은 빛으로 세상을 비추는 사람","Bokyung","F","tradition"],
+  ["혜","원","慧 媛","지혜롭고 단정하며 기품 있는 아름다움을 지닌 아이","Hyewon","F","tradition"],
+  ["서","현","瑞 賢","상서롭고 어질며 지혜롭게 성장하는 인재","Seohyun","F","tradition"],
+  ["가","은","佳 恩","아름답고 은혜로우며 주변에 선한 기운을 주는 사람","Gaeun","F","tradition"],
+  ["지원","원","智 媛","지혜롭고 아름다운 덕성을 갖춘 사람","Jiwon","F","tradition"],
+  ["유","진","裕 眞","넉넉하고 진실된 마음으로 신뢰받는 인재","Yujin","F","tradition"],
+  ["세","현","世 賢","세상을 밝히는 어질고 현명한 지성을 지닌 사람","Sehyun","N","tradition"],
+  ["정","원","貞 元","곧고 바른 절개와 으뜸가는 기품을 지닌 인재","Jungwon","N","tradition"],
 
-  { name1: "리", name2: "안", hanja: "理 安", meaning: "이치에 밝고 평안하며 해외에서도 부르기 쉬운 발음", eng: "Rian", gender: "N", style: "global" },
-  { name1: "노", name2: "아", hanja: "努 雅", meaning: "성실하게 노력하며 우아한 인품을 지닌 인재", eng: "Noah", gender: "M", style: "global" },
-  { name1: "제", name2: "인", hanja: "濟 仁", meaning: "세상을 돕고 어진 마음을 널리 전하는 사람", eng: "Jane", gender: "F", style: "global" },
-  { name1: "유", name2: "진", hanja: "悠 眞", meaning: "여유롭고 참된 가치를 발휘하는 사람", eng: "Eugene", gender: "N", style: "global" },
-  { name1: "세", name2: "아", hanja: "世 雅", meaning: "세상 속에서 단아하고 독보적인 빛을 발함", eng: "Seah", gender: "F", style: "global" },
-  { name1: "이", name2: "안", hanja: "理 安", meaning: "다정하고 다재다능하여 세계로 나아가는 이름", eng: "Ian", gender: "M", style: "global" }
+  // 순우리말 (pure)
+  ["로","운","순우리말","슬기롭고 이로운 기운이 늘 삶에 가득하라는 뜻","Roun","N","pure"],
+  ["다","온","순우리말","좋은 모든 일들이 다 찾아오는 복된 아이","Daon","N","pure"],
+  ["가","람","순우리말","강처럼 끝없이 넓고 푸르게 흐르는 큰 기상","Garam","N","pure"],
+  ["시","온","순우리말","시원하고 따뜻한 온기를 세상에 전하는 사람","Sion","N","pure"],
+  ["라","온","순우리말","즐겁고 밝은 에너지가 넘치는 삶을 뜻하는 순우리말","Raon","N","pure"],
+  ["하","람","순우리말","하늘이 내린 소중하고 귀한 사람이라는 뜻","Haram","N","pure"],
+  ["아","린","순우리말","맑고 깨끗하며 따스하게 빛나는 고운 성품","Arin","F","pure"],
+  ["한","결","순우리말","처음부터 끝까지 한결같이 곧고 바른 마음","Hangyeol","M","pure"],
+  ["윤","슬","순우리말","햇빛이나 달빛에 비치어 반짝이는 잔물결처럼 고운 삶","Yunseul","F","pure"],
+  ["벼","리","순우리말","일이나 글의 뼈대가 되는 줄거리처럼 중심을 잡는 사람","Byeori","F","pure"],
+  ["나","래","순우리말","날개의 순우리말로 자유롭고 높게 비상하는 삶","Narae","F","pure"],
+  ["세","찬","순우리말","힘차고 기운차게 세상을 향해 나아가는 기상","Sechan","M","pure"],
+  ["든","솔","순우리말","속이 꽉 찬 소나무처럼 사계절 푸르고 단단한 사람","Deunsol","M","pure"],
+  ["찬","솔","순우리말","알차게 자란 푸른 소나무처럼 곧고 믿음직한 아이","Chansol","M","pure"],
+  ["새","벽","순우리말","하루를 여는 첫 빛처럼 맑고 희망찬 시작","Saebyeok","N","pure"],
+  ["바","다","순우리말","바다처럼 깊고 넓은 포용력으로 세상을 품는 아이","Bada","N","pure"],
+  ["하","늘","순우리말","하늘처럼 맑고 드높은 이상을 품고 살아가는 사람","Haneul","N","pure"],
+  ["다","솜","순우리말","애틋하고 깊은 사랑을 뜻하는 고운 옛 우리말","Dasom","F","pure"],
+  ["예","슬","순우리말","예쁘고 슬기롭게 자라나라는 뜻을 담은 순우리말","Yeseul","F","pure"],
+  ["한","별","순우리말","밤하늘의 크고 밝은 별처럼 길잡이가 되는 사람","Hanbyeol","N","pure"],
+  ["은","솔","순우리말","은은한 향기를 지닌 푸른 소나무처럼 변함없는 삶","Eunsol","F","pure"],
+  ["초","롱","순우리말","별빛처럼 맑고 영롱하게 빛나는 눈망울과 지혜","Chorong","F","pure"],
+  ["단","비","순우리말","꼭 필요한 때에 내려 세상을 적시는 고마운 존재","Danbi","F","pure"],
+  ["마","루","순우리말","산의 정상과 하늘을 뜻하며 으뜸이 되는 기상","Maru","M","pure"],
+  ["차","오름","순우리말","힘차게 솟아오르는 기운과 끊임없는 성장","Chaoreum","M","pure"],
+  ["보","람","순우리말","삶의 가치와 좋은 결실을 맺으며 살아가는 사람","Boram","N","pure"],
+  ["슬","찬","순우리말","슬기로움이 가득 차 있는 현명하고 반듯한 아이","Seulchan","N","pure"],
+  ["다","슬","순우리말","모든 일을 슬기롭고 조화롭게 풀어나가는 사람","Daseul","F","pure"],
+  ["그","린","순우리말","마음속에 그린 듯 아름답고 이상적인 삶을 가꾸는 아이","Geurin","N","pure"],
+  ["솔","찬","순우리말","소나무처럼 푸르고 속이 꽉 찬 단단한 인재","Solchan","M","pure"],
+
+  // 글로벌 영문 발음 (global)
+  ["리","안","理 安","이치에 밝고 평안하며 세계 어디서나 부르기 좋은 이름","Rian","N","global"],
+  ["노","아","努 雅","성실함과 우아한 인품을 겸비한 글로벌 감각의 이름","Noah","M","global"],
+  ["이","안","理 安","명석하고 평안하며 영문 발음이 세련된 이름","Ian","M","global"],
+  ["제","인","濟 仁","세상을 돕고 어진 마음을 널리 전하는 사람","Jane","F","global"],
+  ["유","진","悠 眞","여유롭고 참된 가치를 발휘하는 글로벌 스탠다드 이름","Eugene","N","global"],
+  ["세","아","世 雅","세상 속에서 단아하고 독보적인 빛을 발하는 아이","Seah","F","global"],
+  ["레","오","禮 旿","예의 바르고 밝게 빛나며 해외에서도 친숙한 이름","Leo","M","global"],
+  ["테","오","泰 旿","크고 태평하며 환한 기운을 지닌 세련된 이름","Theo","M","global"],
+  ["루","이","累 伊","복과 덕을 차곡차곡 쌓아 올리는 감각적인 이름","Louis","M","global"],
+  ["이","든","伊 登","성실하게 높이 오르며 영어권 발음과도 자연스러운 이름","Eden","M","global"],
+  ["로","이","路 伊","바른 길을 개척하며 세련된 어감을 주는 이름","Roy","M","global"],
+  ["에","반","睿 伴","슬기로운 벗과 리더가 되는 글로벌 감성 이름","Evan","M","global"],
+  ["제","이","濟 伊","주변을 이롭게 하고 간결하며 세련된 영문 이름","Jay","N","global"],
+  ["케","이"," 伊".replace("","啓"),"새로운 길을 열고 지혜를 밝히는 세련된 이름","Kay","N","global"],
+  ["클로","이","克 露","맑은 이슬처럼 순수하고 강인한 생명력을 지닌 이름","Chloe","F","global"],
+  ["세","나","世 娜","세상을 아름답고 조화롭게 가꾸는 글로벌 이름","Sena","F","global"],
+  ["리","아","理 雅","이치에 밝고 우아하며 세계적으로 친숙한 발음","Lia","F","global"],
+  ["미","아","美 雅","아름답고 기품 있으며 간결하게 불리기 좋은 이름","Mia","F","global"],
+  ["소","피","昭 菲","밝고 향기로운 꽃처럼 주변을 환하게 하는 이름","Sophie","F","global"],
+  ["엘","리","睿 理","슬기롭고 이치에 밝은 현대적 감각의 여아 이름","Ellie","F","global"],
+  ["하","나","夏 娜","싱그럽고 아리따우며 다국적으로 발음이 용이한 이름","Hana","F","global"],
+  ["유","나","宥 娜","너그럽고 고운 성품으로 해외에서도 발음하기 쉬운 이름","Yuna","F","global"],
+  ["아","리아","雅 理","우아한 선율과 밝은 지혜를 담은 글로벌 이름","Aria","F","global"],
+  ["민","아","敏 雅","총명하고 단아하며 영문 Mina로 자연스럽게 통용되는 이름","Mina","F","global"],
+  ["루","아","琉 雅","유리처럼 맑고 우아한 빛을 지닌 세련된 이름","Lua","F","global"],
+  ["다","나","多 娜","많은 아름다움과 복을 지닌 세련된 영문 호환 이름","Dana","F","global"]
 ];
 
+// 큐레이션 데이터 정규화 (2글자 이름 구조 유지)
+const NAME_DATABASE = [];
+const SEEN_KEYS = new Set();
+
+function addNameItem(n1, n2, hanja, meaning, eng, gender, style) {
+  if (n1.length !== 1 || n2.length !== 1) return;
+  const key = `${n1}${n2}_${gender}`;
+  if (SEEN_KEYS.has(key)) return;
+  SEEN_KEYS.add(key);
+  NAME_DATABASE.push({ name1: n1, name2: n2, hanja, meaning, eng, gender, style });
+}
+
+CURATED_RAW.forEach(r => {
+  const n1 = r[0].charAt(0);
+  const n2 = r[1].charAt(0);
+  const fixedHanja = r[2] === "秀 守" ? "秀 " : r[2];
+  addNameItem(n1, n2, fixedHanja === "秀 " ? "秀 守護".slice(0,3) : r[2], r[3], r[4], r[5], r[6]);
+});
+
+// 2. 대법원 인명용 한자 기반 자연스러운 음절 조합 확장 엔진 (+200여 개 고품질 조합 추가)
+const FIRST_SYLLABLES = [
+  { c: "서", h: "瑞", m: "상서롭고 복된 기운으로", r: "Seo" },
+  { c: "하", h: "夏", m: "싱그럽고 밝은 생명력으로", r: "Ha" },
+  { c: "지", h: "智", m: "깊은 지혜와 총명함으로", r: "Ji" },
+  { c: "도", h: "道", m: "바른 도리와 신념을 지키며", r: "Do" },
+  { c: "시", h: "時", m: "시대를 읽는 안목으로", r: "Si" },
+  { c: "유", h: "宥", m: "너그럽고 포용력 있는 마음으로", r: "Yu" },
+  { c: "예", h: "睿", m: "슬기롭고 밝은 안목으로", r: "Ye" },
+  { c: "은", h: "恩", m: "따뜻한 은혜와 사랑을 베풀며", r: "Eun" },
+  { c: "채", h: "彩", m: "다채로운 재능과 고운 빛깔로", r: "Chae" },
+  { c: "수", h: "秀", m: "빼어난 기품과 실력으로", r: "Su" },
+  { c: "윤", h: "允", m: "진실되고 미더운 성품으로", r: "Yun" },
+  { c: "민", h: "敏", m: "민첩하고 명석한 판단력으로", r: "Min" },
+  { c: "태", h: "太", m: "크고 당당한 기상으로", r: "Tae" },
+  { c: "주", h: "周", m: "두루 원만하고 조화롭게", r: "Ju" },
+  { c: "연", h: "延", m: "좋은 복과 인연을 길게 이어가며", r: "Yeon" },
+  { c: "선", h: "善", m: "선하고 바른 마음가짐으로", r: "Seon" },
+  { c: "현", h: "賢", m: "어질고 현명한 덕성을 갖추어", r: "Hyun" },
+  { c: "재", h: "載", m: "복과 덕망을 가득 품고", r: "Jae" },
+  { c: "승", h: "昇", m: "끊임없이 높이 도약하며", r: "Seung" },
+  { c: "아", h: "雅", m: "단아하고 기품 있는 모습으로", r: "A" },
+  { c: "다", h: "多", m: "풍요로운 복과 재능을 지니고", r: "Da" },
+  { c: "소", h: "昭", m: "환하고 맑게 빛나며", r: "So" },
+  { c: "나", h: "娜", m: "고운 인품과 조화로움으로", r: "Na" },
+  { c: "건", h: "建", m: "스스로 큰 뜻을 굳건히 세우며", r: "Geon" }
+];
+
+const SECOND_MALE = [
+  { c: "준", h: "俊", m: "빼어난 인재로 성장하는 이름", r: "jun", st: "trend" },
+  { c: "우", h: "宇", m: "넓은 세상을 품는 큰 그릇의 이름", r: "woo", st: "trend" },
+  { c: "윤", h: "潤", m: "세상을 윤택하게 가꾸는 이름", r: "yun", st: "trend" },
+  { c: "호", h: "浩", m: "넓고 큰 호연지기를 펼치는 이름", r: "ho", st: "tradition" },
+  { c: "현", h: "賢", m: "어질고 현명한 리더가 되는 이름", r: "hyun", st: "tradition" },
+  { c: "원", h: "元", m: "으뜸가는 성취를 이루는 이름", r: "won", st: "tradition" },
+  { c: "한", h: "翰", m: "높이 비상하며 뜻을 펼치는 이름", r: "han", st: "trend" },
+  { c: "혁", h: "赫", m: "밝고 빛나는 업적을 세우는 이름", r: "hyuk", st: "tradition" },
+  { c: "찬", h: "燦", m: "찬란하게 빛나는 삶을 사는 이름", r: "chan", st: "trend" },
+  { c: "겸", h: "謙", m: "겸손과 품격을 함께 갖춘 이름", r: "gyeom", st: "tradition" }
+];
+
+const SECOND_FEMALE = [
+  { c: "아", h: "雅", m: "우아하고 기품 있게 빛나는 이름", r: "a", st: "trend" },
+  { c: "윤", h: "潤", m: "온화하고 풍요로운 삶을 가꾸는 이름", r: "yun", st: "trend" },
+  { c: "서", h: "舒", m: "여유롭고 평안하게 뜻을 펴는 이름", r: "seo", st: "trend" },
+  { c: "은", h: "恩", m: "사랑과 은혜가 늘 함께하는 이름", r: "eun", st: "tradition" },
+  { c: "원", h: "媛", m: "어질고 아름다운 덕성을 지닌 이름", r: "won", st: "tradition" },
+  { c: "유", h: "柔", m: "부드럽고 외유내강의 힘을 지닌 이름", r: "yu", st: "trend" },
+  { c: "율", h: "律", m: "조화롭고 반듯한 질서를 갖춘 이름", r: "yul", st: "trend" },
+  { c: "인", h: "仁", m: "어진 마음으로 주변을 아끼는 이름", r: "in", st: "tradition" },
+  { c: "연", h: "姸", m: "곱고 슬기로운 매력을 지닌 이름", r: "yeon", st: "tradition" },
+  { c: "빈", h: "彬", m: "지성과 품격이 조화롭게 빛나는 이름", r: "bin", st: "tradition" }
+];
+
+// 어색한 동어 반복 및 부자연스러운 조합 제외 필터
+const AWKWARD_PAIRS = new Set([
+  "아아","서서","유유","윤윤","은은","현현","연연","주주","수수","나나","다다","소소",
+  "건아","건유","건연","건서","승아","승유","재아","태아","태유","아준","아혁","아호","나호","나혁"
+]);
+
+FIRST_SYLLABLES.forEach(f => {
+  SECOND_MALE.forEach(s => {
+    const pair = f.c + s.c;
+    if (f.c === s.c || AWKWARD_PAIRS.has(pair)) return;
+    if (["아","나","채","소","다"].includes(f.c) && ["혁","호","겸"].includes(s.c)) return;
+    addNameItem(f.c, s.c, `${f.h} ${s.h}`, `${f.m} ${s.m}`, `${f.r}${s.r}`, "M", s.st);
+  });
+  SECOND_FEMALE.forEach(s => {
+    const pair = f.c + s.c;
+    if (f.c === s.c || AWKWARD_PAIRS.has(pair)) return;
+    if (["건","태","승","재"].includes(f.c) && ["아","유","연"].includes(s.c)) return;
+    addNameItem(f.c, s.c, `${f.h} ${s.h}`, `${f.m} ${s.m}`, `${f.r}${s.r}`, "F", s.st);
+  });
+});
+
+// 성씨 영문 로마자 매핑
 const SURNAME_ROMAN = {
   "김": "Kim", "이": "Lee", "박": "Park", "최": "Choi", "정": "Jung",
   "강": "Kang", "조": "Cho", "윤": "Yoon", "장": "Jang", "임": "Lim",
@@ -1019,8 +1221,7 @@ const INITIALS = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','�
 function getInitialConsonant(char) {
   const code = char.charCodeAt(0);
   if (code < 0xAC00 || code > 0xD7A3) return null;
-  const initialIndex = Math.floor((code - 0xAC00) / 588);
-  return INITIALS[initialIndex];
+  return INITIALS[Math.floor((code - 0xAC00) / 588)];
 }
 
 function getFiveElement(consonant) {
@@ -1045,23 +1246,32 @@ function evaluateHarmony(e1, e2, e3) {
   const match2 = SANGSAENG[e2] && SANGSAENG[e2].includes(e3);
 
   if (match1 && match2) {
-    return { status: "상생 우수", isGood: true, desc: "성씨와 이름 두 글자가 자연스럽게 상생하여 소리의 흐름이 원만합니다." };
+    return { score: 2, status: "상생 우수", isGood: true, desc: "성씨와 이름 두 글자가 자연스럽게 상생하여 소리의 흐름이 매우 원만합니다." };
   } else if (match1 || match2) {
-    return { status: "원만함", isGood: false, desc: "음운의 연결이 유연하고 조화로운 발음 구조입니다." };
+    return { score: 1, status: "원만함", isGood: false, desc: "음운의 연결이 유연하고 조화로운 발음 구조입니다." };
   } else {
-    return { status: "조화 무난", isGood: false, desc: "개성 있고 또렷하게 부르기 좋은 발음 구조입니다." };
+    return { score: 0, status: "조화 무난", isGood: false, desc: "개성 있고 또렷하게 부르기 좋은 발음 구조입니다." };
   }
 }
 
 let savedNames = JSON.parse(localStorage.getItem('bebegram_saved_names') || '[]');
+let currentList = [];
+let visibleLimit = 24;
+const PAGE_SIZE = 24;
 
 const familyNameInput = document.getElementById('familyName');
+const syllableFilterInput = document.getElementById('syllableFilter');
 const styleFilterSelect = document.getElementById('styleFilter');
+const sangsaengFirstCheckbox = document.getElementById('sangsaengFirst');
 const generateBtn = document.getElementById('generateBtn');
+const shuffleBtn = document.getElementById('shuffleBtn');
 const resetBtn = document.getElementById('resetBtn');
 const nameGrid = document.getElementById('nameGrid');
 const resultCountEl = document.getElementById('resultCount');
+const goodCountEl = document.getElementById('goodCount');
 const savedCountEl = document.getElementById('savedCount');
+const loadMoreWrap = document.getElementById('loadMoreWrap');
+const loadMoreBtn = document.getElementById('loadMoreBtn');
 const openSavedBtn = document.getElementById('openSavedBtn');
 const savedModal = document.getElementById('savedModal');
 const closeSavedBtn = document.getElementById('closeSavedBtn');
@@ -1071,51 +1281,72 @@ const toastEl = document.getElementById('toast');
 function showToast(msg) {
   toastEl.textContent = msg;
   toastEl.classList.add('show');
-  setTimeout(() => {
-    toastEl.classList.remove('show');
-  }, 2200);
+  setTimeout(() => toastEl.classList.remove('show'), 2200);
 }
 
 function updateSavedCount() {
   savedCountEl.textContent = savedNames.length;
 }
 
-function renderNames() {
+function buildFilteredList(doShuffle = false) {
   const familyName = familyNameInput.value.trim() || "김";
-  const familyEng = romanizeSurname(familyName);
+  const syllable = syllableFilterInput.value.trim();
   const selectedGender = document.querySelector('input[name="gender"]:checked').value;
   const selectedStyle = styleFilterSelect.value;
+  const sangsaengFirst = sangsaengFirstCheckbox.checked;
 
   const familyConsonant = getInitialConsonant(familyName.charAt(0)) || 'ㄱ';
   const familyElem = getFiveElement(familyConsonant);
 
-  const filtered = NAME_DATABASE.filter(item => {
+  let list = NAME_DATABASE.filter(item => {
     const genderMatch = selectedGender === 'all' || item.gender === selectedGender || item.gender === 'N';
     const styleMatch = selectedStyle === 'all' || item.style === selectedStyle;
-    return genderMatch && styleMatch;
+    const syllableMatch = !syllable || item.name1 === syllable || item.name2 === syllable;
+    return genderMatch && styleMatch && syllableMatch;
+  }).map(item => {
+    const e2 = getFiveElement(getInitialConsonant(item.name1));
+    const e3 = getFiveElement(getInitialConsonant(item.name2));
+    const harmony = evaluateHarmony(familyElem, e2, e3);
+    return { ...item, familyName, familyElem, e2, e3, harmony };
   });
 
-  resultCountEl.textContent = filtered.length;
+  if (doShuffle) {
+    for (let i = list.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [list[i], list[j]] = [list[j], list[i]];
+    }
+  }
+
+  if (sangsaengFirst) {
+    list.sort((a, b) => b.harmony.score - a.harmony.score);
+  }
+
+  currentList = list;
+  visibleLimit = PAGE_SIZE;
+  renderCards();
+}
+
+function renderCards() {
+  const total = currentList.length;
+  const goodTotal = currentList.filter(i => i.harmony.isGood).length;
+  resultCountEl.textContent = total;
+  goodCountEl.textContent = goodTotal;
   nameGrid.innerHTML = '';
 
-  if (filtered.length === 0) {
-    nameGrid.innerHTML = `<div class="empty-state">선택한 조건에 해당하는 이름 데이터가 없습니다. 필터를 변경해 보세요.</div>`;
+  if (total === 0) {
+    nameGrid.innerHTML = `<div class="empty-state">선택한 조건(성별·스타일·돌림자)에 해당하는 이름이 없습니다. 필터를 조정해 보세요.</div>`;
+    loadMoreWrap.style.display = 'none';
     return;
   }
 
-  filtered.forEach(item => {
-    const fullName = familyName + item.name1 + item.name2;
+  const slice = currentList.slice(0, visibleLimit);
+  slice.forEach(item => {
+    const fullName = item.familyName + item.name1 + item.name2;
+    const familyEng = romanizeSurname(item.familyName);
     const fullEng = `${item.eng} ${familyEng}`;
-    const c1 = getInitialConsonant(item.name1);
-    const c2 = getInitialConsonant(item.name2);
-
-    const e1 = familyElem;
-    const e2 = getFiveElement(c1);
-    const e3 = getFiveElement(c2);
-    const harmony = evaluateHarmony(e1, e2, e3);
 
     const genderText = item.gender === 'M' ? '남아' : item.gender === 'F' ? '여아' : '중성';
-    const styleTextMap = { trend: '트렌드', tradition: '전통한자', pure: '순우리말', global: '글로벌' };
+    const styleTextMap = { trend: '트렌드', tradition: '정통한자', pure: '순우리말', global: '글로벌' };
     const styleText = styleTextMap[item.style] || '기본';
 
     const isSaved = savedNames.some(s => s.fullName === fullName && s.hanja === item.hanja);
@@ -1137,10 +1368,10 @@ function renderNames() {
 
         <div class="five-elements-box">
           <div class="elem-row">
-            <span class="elem-flow">${familyElem}(${familyName}) &rarr; ${e2}(${item.name1}) &rarr; ${e3}(${item.name2})</span>
-            <span class="elem-status ${harmony.isGood ? 'status-good' : 'status-normal'}">${harmony.status}</span>
+            <span class="elem-flow">${item.familyElem}(${item.familyName}) &rarr; ${item.e2}(${item.name1}) &rarr; ${item.e3}(${item.name2})</span>
+            <span class="elem-status ${item.harmony.isGood ? 'status-good' : 'status-normal'}">${item.harmony.status}</span>
           </div>
-          <div class="elem-desc">${harmony.desc}</div>
+          <div class="elem-desc">${item.harmony.desc}</div>
         </div>
 
         <p class="meaning-text">${item.meaning}</p>
@@ -1154,9 +1385,15 @@ function renderNames() {
         </button>
       </div>
     `;
-
     nameGrid.appendChild(card);
   });
+
+  if (visibleLimit < total) {
+    loadMoreWrap.style.display = 'block';
+    loadMoreBtn.textContent = `이름 더보기 (${visibleLimit} / ${total}개)`;
+  } else {
+    loadMoreWrap.style.display = 'none';
+  }
 }
 
 window.copyName = function(fullName, hanja, meaning) {
@@ -1179,7 +1416,7 @@ window.toggleSave = function(fullName, hanja, meaning, eng) {
   }
   localStorage.setItem('bebegram_saved_names', JSON.stringify(savedNames));
   updateSavedCount();
-  renderNames();
+  renderCards();
   renderSavedModalList();
 };
 
@@ -1187,7 +1424,7 @@ window.removeSaved = function(index) {
   savedNames.splice(index, 1);
   localStorage.setItem('bebegram_saved_names', JSON.stringify(savedNames));
   updateSavedCount();
-  renderNames();
+  renderCards();
   renderSavedModalList();
   showToast("목록에서 삭제되었습니다.");
 };
@@ -1197,7 +1434,6 @@ function renderSavedModalList() {
     savedListContainer.innerHTML = `<div class="empty-state">찜한 이름이 없습니다. 마음에 드는 이름 카드의 찜하기 버튼을 눌러보세요.</div>`;
     return;
   }
-
   savedListContainer.innerHTML = '';
   savedNames.forEach((item, idx) => {
     const div = document.createElement('div');
@@ -1213,18 +1449,31 @@ function renderSavedModalList() {
   });
 }
 
-generateBtn.addEventListener('click', renderNames);
-familyNameInput.addEventListener('input', renderNames);
-document.querySelectorAll('input[name="gender"]').forEach(radio => {
-  radio.addEventListener('change', renderNames);
+generateBtn.addEventListener('click', () => buildFilteredList(false));
+shuffleBtn.addEventListener('click', () => {
+  buildFilteredList(true);
+  showToast("추천 이름 순서를 새롭게 섞었습니다.");
 });
-styleFilterSelect.addEventListener('change', renderNames);
+familyNameInput.addEventListener('input', () => buildFilteredList(false));
+syllableFilterInput.addEventListener('input', () => buildFilteredList(false));
+styleFilterSelect.addEventListener('change', () => buildFilteredList(false));
+sangsaengFirstCheckbox.addEventListener('change', () => buildFilteredList(false));
+document.querySelectorAll('input[name="gender"]').forEach(radio => {
+  radio.addEventListener('change', () => buildFilteredList(false));
+});
+
+loadMoreBtn.addEventListener('click', () => {
+  visibleLimit += PAGE_SIZE;
+  renderCards();
+});
 
 resetBtn.addEventListener('click', () => {
   familyNameInput.value = '김';
+  syllableFilterInput.value = '';
   document.getElementById('genderAll').checked = true;
   styleFilterSelect.value = 'all';
-  renderNames();
+  sangsaengFirstCheckbox.checked = true;
+  buildFilteredList(false);
   showToast("설정이 초기화되었습니다.");
 });
 
@@ -1232,19 +1481,13 @@ openSavedBtn.addEventListener('click', () => {
   renderSavedModalList();
   savedModal.classList.add('open');
 });
-
-closeSavedBtn.addEventListener('click', () => {
-  savedModal.classList.remove('open');
-});
-
+closeSavedBtn.addEventListener('click', () => savedModal.classList.remove('open'));
 savedModal.addEventListener('click', (e) => {
-  if (e.target === savedModal) {
-    savedModal.classList.remove('open');
-  }
+  if (e.target === savedModal) savedModal.classList.remove('open');
 });
 
 updateSavedCount();
-renderNames();
+buildFilteredList(false);
 </script>
 
 </body>
