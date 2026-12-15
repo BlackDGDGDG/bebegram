@@ -19,6 +19,22 @@ if not TOPIC:
 
 client = genai.Client(api_key=API_KEY)
 
+
+def call_gemini(prompt: str) -> str:
+    # 최신 모델 우선 호출 (3.5-flash -> 3.5-flash-lite 순 자동 폴백)
+    for model_name in ["gemini-3.5-flash", "gemini-3.5-flash-lite"]:
+        try:
+            resp = client.models.generate_content(
+                model=model_name,
+                contents=prompt,
+            )
+            print(f"[모델 사용] {model_name}")
+            return resp.text.strip()
+        except Exception as e:
+            print(f"[{model_name} 호출 실패, 다음 모델 시도] {e}")
+    raise RuntimeError("사용 가능한 Gemini 모델 호출에 모두 실패했습니다.")
+
+
 adsense_script = (
     f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_ID}" '
     f'crossorigin="anonymous"></script>'
@@ -38,11 +54,7 @@ meta_prompt = f"""
 }}
 """
 
-meta_resp = client.models.generate_content(
-    model="gemini-2.5-flash",
-    contents=meta_prompt,
-)
-raw_meta = meta_resp.text.strip()
+raw_meta = call_gemini(meta_prompt)
 raw_meta = re.sub(r"^```json\s*|^```\s*|\s*```$", "", raw_meta, flags=re.MULTILINE).strip()
 meta = json.loads(raw_meta)
 
@@ -68,8 +80,8 @@ html_prompt = f"""
 2. 상단 네비게이션 바에 '← 베베그램 홈으로 모든 도구 보기' 링크(`href="/"`)를 깔끔하게 배치하세요.
 3. 주제가 '복불복·게임'인 경우:
    - Canvas 애니메이션, Web Audio API 효과음(ON/OFF 가능), 진동(지원 시), 참가자/벌칙 직접 입력, 긴장감 넘치는 연출과 다시 하기 버튼을 완벽하게 구현하세요.
-4. 주제가 '계산기·변환기·유틸'인 경우:
-   - 최신 대한민국 법령/세율/기준(2026년 기준)을 정확히 반영하고, 숫자 입력 시 천 단위 콤마, 예시 값 원클릭 버튼, 깔끔한 결과 요약 카드 및 상세 내역 표를 제공하세요.
+4. 주제가 '계산기·변환기·유틸·작명기'인 경우:
+   - 풍부한 내장 데이터베이스/로직과 최신 대한민국 기준(2026년 기준)을 정확히 반영하고, 직관적인 필터/입력창, 예시 값 원클릭 버튼, 깔끔한 결과 카드 및 복사/저장 기능, 상세 기준표를 제공하세요.
 5. 구글 애드센스 승인 및 상위 노출(SEO)을 위해 도구/게임 바로 아래쪽에 풍부한 정보성 콘텐츠(1,500자 이상 분량)를 반드시 포함하세요:
    - 상세 사용 방법 및 실전 활용 팁
    - 관련 계산 공식 / 원리 / 기준표 정리 (HTML `<table>` 활용)
@@ -79,11 +91,7 @@ html_prompt = f"""
 8. 마크다운 코드블록(```html) 없이 순수하게 `<!DOCTYPE html>`로 시작해서 `</html>`로 끝나는 코드만 출력하세요.
 """
 
-html_resp = client.models.generate_content(
-    model="gemini-2.5-flash",
-    contents=html_prompt,
-)
-html_code = html_resp.text.strip()
+html_code = call_gemini(html_prompt)
 html_code = re.sub(r"^```html\s*|^```\s*|\s*```$", "", html_code, flags=re.MULTILINE).strip()
 
 if "<!-- ADSENSE_SLOT -->" in html_code:
@@ -120,7 +128,6 @@ if os.path.exists(index_path):
     with open(index_path, "w", encoding="utf-8") as f:
         f.write(index_html)
 
-# CNAME, ads.txt, sitemap.xml, robots.txt 자동 유지 및 갱신
 with open("CNAME", "w", encoding="utf-8") as f:
     f.write("bebegram.com\n")
 
