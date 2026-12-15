@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>무작위 이름 추첨기 | 모임 당첨자 뽑기 및 순서 정하기 - 베베그램 툴박스</title>
+  <meta name="description" content="설치나 회원가입 없이 이름이나 항목을 입력해 공정하게 당첨자를 뽑고 순서를 배정하는 무료 무작위 추첨기입니다. 다중 당첨자 선정, 기당첨자 제외 연속 추첨, 결과 복사 기능을 지원합니다." />
+  <link rel="canonical" href="https://bebegram.com/tools/random-draw/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="무작위 이름 추첨기 - 베베그램 툴박스" />
+  <meta property="og:description" content="모임 내기, 경품 추첨, 발표 순서 정하기를 공정하고 빠르게 진행하는 스마트 무작위 추첨 도구" />
+  <meta property="og:url" content="https://bebegram.com/tools/random-draw/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "무작위 추첨 결과는 완전히 공정한가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "네, 본 도구는 일반 의사난수보다 예측 불가능성이 높은 웹 표준 암호화 난수 생성기(Web Crypto API)를 우선 적용하여 모든 참가자에게 동일한 당첨 확률을 보장합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "한 번에 여러 명의 당첨자를 뽑거나 전체 순서를 정할 수 있나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "가능합니다. 추첨 인원 설정에서 원하는 당첨자 수를 지정하면 중복 없이 해당 인원만큼 동시 추첨하며, 전체 순서 배정 모드를 선택하면 등록된 모든 항목의 순위를 한 번에 정할 수 있습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "엑셀이나 메신저에 있는 명단을 한 번에 입력할 수 있나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "네, 입력창이나 대량 명단 붙여넣기 칸에 쉼표(,) 또는 줄바꿈으로 구분된 텍스트를 붙여넣으면 여러 명의 참가자가 한 번에 태그 형태로 자동 등록됩니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "이미 당첨된 사람을 제외하고 다음 경품 추첨을 이어갈 수 있나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "네, 추첨 완료 후 결과 카드 하단의 당첨자 목록에서 제외하기 버튼을 누르면 방금 뽑힌 인원만 명단에서 빠지고 나머지 인원으로 즉시 다음 회차 추첨을 진행할 수 있습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "입력한 참가자 명단이 외부 서버에 저장되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "아닙니다. 모든 명단 처리와 난수 연산은 사용자의 브라우저 내부에서만 실행되며 외부 서버로 전송되거나 기록되지 않으므로 안전하게 이용하실 수 있습니다."
+        }
+      }
+    ]
+  }
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2750483885140323" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg-main: #f8fafc;
+      --bg-card: #ffffff;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --primary-border: #bfdbfe;
+      --radius: 12px;
+      --font-stack: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      font-family: var(--font-stack);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .top-nav {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      padding: 0.9rem 1.25rem;
+    }
+
+    .top-nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-back-link {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: color 0.15s ease;
+    }
+
+    .nav-back-link:hover { color: var(--primary); }
+
+    .nav-brand {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2.25rem 1.25rem 4.5rem;
+    }
+
+    .page-header { margin-bottom: 1.75rem; }
+
+    .page-category {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 0.65rem;
+    }
+
+    .page-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.03em;
+      margin-bottom: 0.5rem;
+    }
+
+    .page-description {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      max-width: 740px;
+    }
+
+    .tool-card-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      margin-bottom: 1.75rem;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+
+    .input-row {
+      display: flex;
+      gap: 0.6rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      font-size: 0.94rem;
+      font-family: inherit;
+      color: var(--text-primary);
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      background: var(--bg-card);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .bulk-toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.85rem;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .text-btn {
+      border: none;
+      background: none;
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .text-btn:hover { text-decoration: underline; }
+
+    .bulk-box {
+      display: none;
+      margin-bottom: 1rem;
+      padding: 1rem;
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .bulk-box.open { display: block; }
+
+    .form-textarea {
+      min-height: 90px;
+      resize: vertical;
+      background: var(--bg-card);
+      margin-bottom: 0.6rem;
+    }
+
+    .chip-area {
+      display: none;
+      flex-direction: column;
+      gap: 0.65rem;
+      padding: 1rem;
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 1.25rem;
+    }
+
+    .chip-area.has-items { display: flex; }
+
+    .chip-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.36rem 0.7rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      transition: all 0.12s ease;
+    }
+
+    .chip.highlight {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .chip.winner {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .chip button {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0 2px;
+    }
+
+    .chip.winner button { color: #dbeafe; }
+    .chip button:hover { color: var(--text-primary); }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 1.25rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .btn-outline {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary-border);
+    }
+
+    .btn-outline:hover { background: #dbeafe; }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-main);
+      color: var(--text-primary);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      width: 100%;
+      height: 48px;
+      font-size: 0.96rem;
+    }
+
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+
+    .btn-primary:disabled {
+      background: #e2e8f0;
+      color: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    .result-card {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--primary-border);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      margin-bottom: 1.75rem;
+      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.06);
+    }
+
+    .result-card.show { display: block; }
+
+    .result-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .result-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .result-meta {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .rolling-stage {
+      text-align: center;
+      padding: 1.1rem;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      border-radius: 10px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary-hover);
+      margin-bottom: 1rem;
+    }
+
+    .winner-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 0.65rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .winner-item {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.75rem 0.95rem;
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .winner-rank {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      padding: 2px 8px;
+      border-radius: 5px;
+      flex-shrink: 0;
+    }
+
+    .winner-name {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .result-actions {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .result-actions .btn {
+      flex: 1;
+      min-width: 150px;
+      height: 40px;
+      font-size: 0.86rem;
+    }
+
+    .history-card {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem 1.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .history-card.show { display: block; }
+
+    .history-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.8rem;
+    }
+
+    .history-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .history-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.55rem 0.75rem;
+      background: var(--bg-main);
+      border-radius: 6px;
+    }
+
+    .guide-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.25rem;
+      margin-top: 2rem;
+    }
+
+    .guide-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .guide-content p {
+      color: var(--text-secondary);
+      font-size: 0.9375rem;
+      margin-bottom: 1.25rem;
+      line-height: 1.7;
+    }
+
+    .guide-subtitle {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 1.75rem 0 0.8rem;
+      padding-left: 0.65rem;
+      border-left: 3px solid var(--primary);
+    }
+
+    .guide-table-wrapper {
+      overflow-x: auto;
+      margin: 1.25rem 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .guide-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.875rem;
+    }
+
+    .guide-table th {
+      background: var(--primary-soft);
+      color: var(--primary-hover);
+      font-weight: 700;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--primary-border);
+    }
+
+    .guide-table td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    .guide-table tr:last-child td { border-bottom: none; }
+
+    .faq-list { display: flex; flex-direction: column; gap: 0.85rem; margin-top: 1rem; }
+
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.1rem 1.2rem;
+      background: var(--bg-main);
+    }
+
+    .faq-question { font-weight: 700; font-size: 0.9375rem; color: var(--text-primary); margin-bottom: 0.45rem; }
+    .faq-answer { font-size: 0.875rem; color: var(--text-secondary); line-height: 1.65; }
+
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--text-primary);
+      color: #ffffff;
+      padding: 0.7rem 1.3rem;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      opacity: 0;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 1000;
+      pointer-events: none;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18);
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .footer {
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      padding: 2rem 1.25rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 1.5rem 1rem 3.5rem; }
+      .tool-card-box, .result-card, .guide-section { padding: 1.3rem; }
+      .page-title { font-size: 1.45rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="top-nav">
+    <div class="top-nav-inner">
+      <a href="/" class="nav-back-link">&larr; 베베그램 툴박스 홈</a>
+      <a href="/" class="nav-brand">Bebegram Toolbox</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header class="page-header">
+      <div class="page-category">복불복·게임</div>
+      <h1 class="page-title">무작위 이름 추첨기 (당첨자 뽑기·순서 정하기)</h1>
+      <p class="page-description">
+        참가자 이름이나 항목을 등록하고 버튼 한 번으로 당첨자 선정부터 전체 발표·당번 순서 배정까지 공정하게 추첨합니다.
+      </p>
+    </header>
+
+    <section class="tool-card-box">
+      <div class="input-row">
+        <input type="text" id="nameInput" class="form-input" placeholder="이름 또는 항목 입력 (쉼표로 여러 개 동시 입력 가능)" autocomplete="off" />
+        <button type="button" class="btn btn-outline" id="addBtn">추가</button>
+      </div>
+
+      <div class="bulk-toggle-row">
+        <span>엔터(Enter) 키로 빠르게 연속 등록할 수 있습니다.</span>
+        <button type="button" class="text-btn" id="toggleBulkBtn">명단 여러 줄 붙여넣기</button>
+      </div>
+
+      <div class="bulk-box" id="bulkBox">
+        <textarea id="bulkTextarea" class="form-textarea" placeholder="줄바꿈이나 쉼표(,)로 구분된 명단을 붙여넣으세요.&#10;예:&#10;김민수&#10;이지은&#10;박서준"></textarea>
+        <div style="display:flex; justify-content:flex-end; gap:0.5rem;">
+          <button type="button" class="btn btn-secondary" style="height:36px; font-size:0.84rem;" id="closeBulkBtn">닫기</button>
+          <button type="button" class="btn btn-outline" style="height:36px; font-size:0.84rem;" id="applyBulkBtn">명단 일괄 등록</button>
+        </div>
+      </div>
+
+      <div class="chip-area" id="chipArea">
+        <div class="chip-meta">
+          <span id="chipCount">등록된 항목 0개</span>
+          <button type="button" class="text-btn" id="clearAllBtn">전체 비우기</button>
+        </div>
+        <div class="chip-list" id="chipList"></div>
+      </div>
+
+      <div class="options-grid">
+        <div class="form-group">
+          <label for="drawMode" class="form-label">추첨 방식</label>
+          <select id="drawMode" class="form-select">
+            <option value="pick">당첨자 뽑기 (지정 인원 선정)</option>
+            <option value="order">전체 순서 정하기 (1순위 ~ 끝순위)</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="winnerCountGroup">
+          <label for="winnerCount" class="form-label">선정할 당첨 인원 (명/개)</label>
+          <input type="number" id="winnerCount" class="form-input" value="1" min="1" max="100" />
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-primary" id="drawBtn" disabled>2개 이상 항목을 추가하면 추첨할 수 있습니다</button>
+    </section>
+
+    <section class="result-card" id="resultCard">
+      <div class="result-head">
+        <span class="result-label" id="resultBadge">추첨 결과</span>
+        <span class="result-meta" id="resultMeta"></span>
+      </div>
+
+      <div class="rolling-stage" id="rollingStage">추첨 대기 중</div>
+      <div class="winner-list" id="winnerList"></div>
+
+      <div class="result-actions" id="resultActions" style="display:none;">
+        <button type="button" class="btn btn-outline" id="copyResultBtn">결과 텍스트 복사</button>
+        <button type="button" class="btn btn-secondary" id="excludeWinnerBtn">당첨 항목 제외 후 유지</button>
+        <button type="button" class="btn btn-secondary" id="redrawBtn">동일 명단으로 재추첨</button>
+      </div>
+    </section>
+
+    <section class="history-card" id="historyCard">
+      <div class="history-head">
+        <h2 class="history-title">이번 세션 추첨 기록</h2>
+        <button type="button" class="text-btn" id="clearHistoryBtn">기록 지우기</button>
+      </div>
+      <div class="history-list" id="historyList"></div>
+    </section>
+
+    <article class="guide-section">
+      <h2 class="guide-title">공정한 무작위 이름 추첨기 이용 가이드 및 난수 알고리즘 원리</h2>
+      <div class="guide-content">
+        <p>
+          모임에서 커피 내기나 식사 메뉴를 결정할 때, 사내 이벤트 경품 당첨자를 선정할 때, 혹은 팀 프로젝트의 발표 순서와 당번을 배정할 때 가장 중요한 요소는 누구나 납득할 수 있는 투명성과 공정성입니다. 베베그램 무작위 이름 추첨기는 별도의 앱 설치나 로그인 절차 없이 웹 브라우저에서 즉시 실행되며, 편향 없는 수학적 알고리즘을 통해 완전한 무작위 결과를 도출합니다.
+        </p>
+
+        <h3 class="guide-subtitle">1. 암호화 난수(Web Crypto API)와 피셔-예이츠 셔플 원리</h3>
+        <p>
+          일반적인 단순 스크립트가 사용하는 기본 함수(Math.random)는 내부 시드 상태에 따라 미세한 주기성을 띨 수 있습니다. 본 추첨기는 최신 브라우저의 암호학적 난수 생성 인터페이스인 <strong>window.crypto.getRandomValues</strong>를 결합한 피셔-예이츠(Fisher-Yates) 무편향 셔플 알고리즘을 사용합니다. 배열의 마지막 요소부터 역순으로 암호화 난수 인덱스와 위치를 맞바꾸기 때문에 입력 순서에 따른 유불리가 전혀 발생하지 않습니다.
+        </p>
+
+        <div class="guide-table-wrapper">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th>추첨 모드</th>
+                <th>작동 방식</th>
+                <th>주요 활용 사례</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>단일 당첨자 뽑기 (1명)</strong></td>
+                <td>전체 등록 항목 중 동일한 확률(1/N)로 단 1개의 항목을 최종 선정</td>
+                <td>점심 커피 내기, 술래 정하기, 점심 메뉴 하나 고르기, 대표자 선정</td>
+              </tr>
+              <tr>
+                <td><strong>다중 당첨자 뽑기 (N명)</strong></td>
+                <td>전체 명단을 무편향 셔플한 뒤 중복 없이 상위 N명을 동시 추출</td>
+                <td>사내 행사 경품 추첨, 이벤트 당첨자 다수 발표, 조장·위원 선발</td>
+              </tr>
+              <tr>
+                <td><strong>전체 순서 정하기</strong></td>
+                <td>등록된 모든 참가자에게 1순위부터 마지막 순위까지 무작위 번호 부여</td>
+                <td>회의 및 수업 발표 순서, 휴가·자리 배정 우선순위, 게임 진행 순번</td>
+              </tr>
+              <tr>
+                <td><strong>당첨자 제외 연속 추첨</strong></td>
+                <td>직전 회차 당첨자를 후보군에서 자동 제거하고 남은 인원으로 재추첨</td>
+                <td>3등부터 1등까지 단계별 경품 추첨, 주간 당번 순차 배정</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="guide-subtitle">2. 실무 및 모임 상황별 활용 팁</h3>
+        <p>
+          <strong>대량 명단 일괄 등록:</strong> 참가 인원이 10명 이상으로 많을 때는 '명단 여러 줄 붙여넣기' 기능을 열어 메신저 단톡방이나 스프레드시트 열에 적힌 이름 목록을 그대로 복사해 붙여넣으세요. 줄바꿈과 쉼표를 자동으로 인식하여 개별 태그로 깔끔하게 분리해 줍니다.<br>
+          <strong>메신저 공유용 결과 복사:</strong> 추첨이 끝나면 '결과 텍스트 복사' 버튼을 눌러 총 참가 인원수와 최종 선정된 명단을 깔끔한 텍스트 양식으로 복사한 뒤 단체 대화방에 바로 공유할 수 있습니다.
+        </p>
+
+        <h3 class="guide-subtitle">3. 자주 묻는 질문 (FAQ)</h3>
+        <div class="faq-list">
+          <div class="faq-item">
+            <div class="faq-question">Q. 먼저 입력한 이름이나 나중에 입력한 이름이 당첨에 더 유리한가요?</div>
+            <div class="faq-answer">전혀 그렇지 않습니다. 등록된 순서와 무관하게 추첨 버튼을 누르는 순간 전체 배열이 암호화 난수 기반으로 완전히 재배열되므로 첫 번째 입력자와 마지막 입력자의 당첨 확률은 수학적으로 동일합니다.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">Q. 동일한 이름을 두 번 이상 중복해서 넣어도 되나요?</div>
+            <div class="faq-answer">네, 가능합니다. 경품 응모권 수량에 따라 특정 인원에게 가중치(추첨권 2장 이상)를 부여하고 싶을 때는 해당 이름을 횟수만큼 중복 등록하시면 등록 개수에 비례하여 당첨 확률이 반영됩니다.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">Q. 한 번에 최대 몇 명까지 입력하여 추첨할 수 있나요?</div>
+            <div class="faq-answer">브라우저 메모리 범위 내에서 수백 명 이상의 명단도 지연 없이 즉시 처리할 수 있습니다. 소규모 모임부터 학급, 동호회, 기업 단위 이벤트까지 제약 없이 활용하실 수 있습니다.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">Q. 당첨자 제외 후 유지 기능은 언제 사용하나요?</div>
+            <div class="faq-answer">여러 개의 경품을 한 명씩 호명하며 뽑을 때 유용합니다. 1차 추첨 후 '당첨 항목 제외 후 유지' 버튼을 누르면 방금 뽑힌 사람이 후보 태그에서 자동으로 빠지므로 중복 당첨 없이 곧바로 다음 추첨을 이어갈 수 있습니다.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">Q. 회사 내부 직원 명단을 붙여넣어도 개인정보 유출 위험이 없나요?</div>
+            <div class="faq-answer">안심하셔도 됩니다. 입력하신 모든 텍스트 데이터는 외부 서버로 일절 전송되지 않으며 오직 현재 열려 있는 사용자 기기의 웹 브라우저 내부에서만 처리된 후 창을 닫으면 완전히 소멸합니다.</div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <div class="toast" id="toast">알림</div>
+
+  <footer class="footer">
+    <p>&copy; Bebegram Toolbox (bebegram.com). All rights reserved.</p>
+  </footer>
+
+  <script>
+    let drawItems = [];
+    let currentWinners = [];
+    let winnerIndices = new Set();
+    let activeRollIndex = -1;
+    let isDrawing = false;
+    let drawRound = 0;
+
+    const nameInput = document.getElementById('nameInput');
+    const addBtn = document.getElementById('addBtn');
+    const toggleBulkBtn = document.getElementById('toggleBulkBtn');
+    const bulkBox = document.getElementById('bulkBox');
+    const bulkTextarea = document.getElementById('bulkTextarea');
+    const closeBulkBtn = document.getElementById('closeBulkBtn');
+    const applyBulkBtn = document.getElementById('applyBulkBtn');
+    const chipArea = document.getElementById('chipArea');
+    const chipList = document.getElementById('chipList');
+    const chipCount = document.getElementById('chipCount');
+    const clearAllBtn = document.getElementById('clearAllBtn');
+    const drawMode = document.getElementById('drawMode');
+    const winnerCountGroup = document.getElementById('winnerCountGroup');
+    const winnerCountInput = document.getElementById('winnerCount');
+    const drawBtn = document.getElementById('drawBtn');
+    const resultCard = document.getElementById('resultCard');
+    const resultBadge = document.getElementById('resultBadge');
+    const resultMeta = document.getElementById('resultMeta');
+    const rollingStage = document.getElementById('rollingStage');
+    const winnerList = document.getElementById('winnerList');
+    const resultActions = document.getElementById('resultActions');
+    const copyResultBtn = document.getElementById('copyResultBtn');
+    const excludeWinnerBtn = document.getElementById('excludeWinnerBtn');
+    const redrawBtn = document.getElementById('redrawBtn');
+    const historyCard = document.getElementById('historyCard');
+    const historyList = document.getElementById('historyList');
+    const clearHistoryBtn = document.getElementById('clearHistoryBtn');
+    const toastEl = document.getElementById('toast');
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      setTimeout(() => toastEl.classList.remove('show'), 2200);
+    }
+
+    function secureRandomInt(max) {
+      if (window.crypto && window.crypto.getRandomValues) {
+        const arr = new Uint32Array(1);
+        window.crypto.getRandomValues(arr);
+        return arr[0] % max;
+      }
+      return Math.floor(Math.random() * max);
+    }
+
+    function updateDrawButtonLabel() {
+      const n = drawItems.length;
+      if (n < 2) {
+        drawBtn.disabled = true;
+        drawBtn.textContent = '2개 이상 항목을 추가하면 추첨할 수 있습니다';
+        return;
+      }
+      drawBtn.disabled = false;
+      if (drawMode.value === 'order') {
+        drawBtn.textContent = `전체 순서 추첨하기 (총 ${n}개 순위 배정)`;
+      } else {
+        let k = parseInt(winnerCountInput.value, 10) || 1;
+        if (k < 1) k = 1;
+        if (k > n) k = n;
+        drawBtn.textContent = `무작위 추첨하기 (${n}개 중 ${k}개 선정)`;
+      }
+    }
+
+    function renderChips() {
+      chipList.innerHTML = '';
+      if (drawItems.length === 0) {
+        chipArea.classList.remove('has-items');
+      } else {
+        chipArea.classList.add('has-items');
+        chipCount.textContent = `등록된 항목 ${drawItems.length}개`;
+        drawItems.forEach((item, idx) => {
+          const chip = document.createElement('span');
+          let cls = 'chip';
+          if (winnerIndices.has(idx)) cls += ' winner';
+          else if (idx === activeRollIndex) cls += ' highlight';
+          chip.className = cls;
+
+          const textNode = document.createElement('span');
+          textNode.textContent = item;
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.setAttribute('aria-label', '삭제');
+          delBtn.textContent = '×';
+          delBtn.onclick = () => removeItem(idx);
+
+          chip.appendChild(textNode);
+          chip.appendChild(delBtn);
+          chipList.appendChild(chip);
+        });
+      }
+      updateDrawButtonLabel();
+    }
+
+    function parseAndAdd(rawText) {
+      const parts = rawText.split(/[\n,]+/).map(s => s.trim()).filter(Boolean);
+      if (parts.length === 0) return 0;
+      parts.forEach(p => drawItems.push(p));
+      winnerIndices.clear();
+      activeRollIndex = -1;
+      renderChips();
+      return parts.length;
+    }
+
+    function addSingleItem() {
+      if (isDrawing) return;
+      const raw = nameInput.value.trim();
+      if (!raw) {
+        nameInput.focus();
+        return;
+      }
+      parseAndAdd(raw);
+      nameInput.value = '';
+      nameInput.focus();
+    }
+
+    function removeItem(idx) {
+      if (isDrawing) return;
+      drawItems.splice(idx, 1);
+      winnerIndices.clear();
+      activeRollIndex = -1;
+      renderChips();
+    }
+
+    addBtn.addEventListener('click', addSingleItem);
+    nameInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        addSingleItem();
+      }
+    });
+
+    toggleBulkBtn.addEventListener('click', () => {
+      bulkBox.classList.toggle('open');
+      if (bulkBox.classList.contains('open')) bulkTextarea.focus();
+    });
+
+    closeBulkBtn.addEventListener('click', () => bulkBox.classList.remove('open'));
+
+    applyBulkBtn.addEventListener('click', () => {
+      if (isDrawing) return;
+      const count = parseAndAdd(bulkTextarea.value);
+      if (count > 0) {
+        bulkTextarea.value = '';
+        bulkBox.classList.remove('open');
+        showToast(`${count}개 항목이 일괄 등록되었습니다.`);
+      } else {
+        showToast('등록할 명단을 입력해 주세요.');
+      }
+    });
+
+    clearAllBtn.addEventListener('click', () => {
+      if (isDrawing) return;
+      drawItems = [];
+      currentWinners = [];
+      winnerIndices.clear();
+      activeRollIndex = -1;
+      resultCard.classList.remove('show');
+      renderChips();
+      nameInput.focus();
+    });
+
+    drawMode.addEventListener('change', () => {
+      winnerCountGroup.style.display = drawMode.value === 'order' ? 'none' : 'flex';
+      updateDrawButtonLabel();
+    });
+
+    winnerCountInput.addEventListener('input', updateDrawButtonLabel);
+
+    function startDraw() {
+      if (isDrawing) return;
+      if (nameInput.value.trim()) {
+        parseAndAdd(nameInput.value);
+        nameInput.value = '';
+      }
+      if (drawItems.length < 2) {
+        showToast('최소 2개 이상의 항목을 등록해 주세요.');
+        return;
+      }
+
+      const mode = drawMode.value;
+      let pickCount = mode === 'order' ? drawItems.length : (parseInt(winnerCountInput.value, 10) || 1);
+      if (pickCount < 1) pickCount = 1;
+      if (pickCount > drawItems.length) {
+        pickCount = drawItems.length;
+        winnerCountInput.value = pickCount;
+      }
+
+      isDrawing = true;
+      drawBtn.disabled = true;
+      winnerIndices.clear();
+      winnerList.innerHTML = '';
+      resultActions.style.display = 'none';
+      resultCard.classList.add('show');
+      rollingStage.style.display = 'block';
+      resultBadge.textContent = mode === 'order' ? '순서 배정 진행 중' : '무작위 추첨 진행 중';
+      resultMeta.textContent = `대상 ${drawItems.length}개`;
+
+      let step = 0;
+      const totalSteps = 16;
+      const timer = setInterval(() => {
+        const tempIdx = secureRandomInt(drawItems.length);
+        activeRollIndex = tempIdx;
+        renderChips();
+        rollingStage.textContent = `추첨 중: ${drawItems[tempIdx]}`;
+        step++;
+
+        if (step >= totalSteps) {
+          clearInterval(timer);
+          finalizeDraw(mode, pickCount);
+        }
+      }, 60);
+    }
+
+    function finalizeDraw(mode, pickCount) {
+      const indexedPool = drawItems.map((name, idx) => ({ name, idx }));
+      for (let i = indexedPool.length - 1; i > 0; i--) {
+        const j = secureRandomInt(i + 1);
+        [indexedPool[i], indexedPool[j]] = [indexedPool[j], indexedPool[i]];
+      }
+
+      const selected = indexedPool.slice(0, pickCount);
+      currentWinners = selected;
+      winnerIndices = new Set(selected.map(s => s.idx));
+      activeRollIndex = -1;
+      isDrawing = false;
+      renderChips();
+
+      drawRound++;
+      resultBadge.textContent = mode === 'order' ? '전체 순서 배정 완료' : '최종 당첨 결과';
+      resultMeta.textContent = `총 ${drawItems.length}개 중 ${pickCount}개 선정`;
+
+      if (mode === 'pick' && pickCount === 1) {
+        rollingStage.textContent = `당첨: ${selected[0].name}`;
+        winnerList.innerHTML = '';
+      } else {
+        rollingStage.style.display = 'none';
+        winnerList.innerHTML = '';
+        selected.forEach((item, orderIdx) => {
+          const div = document.createElement('div');
+          div.className = 'winner-item';
+          const badgeLabel = mode === 'order' ? `${orderIdx + 1}순위` : `당첨 ${orderIdx + 1}`;
+          div.innerHTML = `
+            <span class="winner-rank">${badgeLabel}</span>
+            <span class="winner-name">${item.name}</span>
+          `;
+          winnerList.appendChild(div);
+        });
+      }
+
+      excludeWinnerBtn.style.display = (mode === 'pick' && pickCount < drawItems.length) ? 'inline-flex' : 'none';
+      resultActions.style.display = 'flex';
+
+      const summaryNames = selected.map((s, i) => mode === 'order' ? `${i + 1}순위 ${s.name}` : s.name).join(', ');
+      const row = document.createElement('div');
+      row.className = 'history-row';
+      row.innerHTML = `<strong>${drawRound}회차 (${mode === 'order' ? '순서' : '당첨'})</strong><span>${summaryNames}</span>`;
+      historyList.prepend(row);
+      historyCard.classList.add('show');
+    }
+
+    drawBtn.addEventListener('click', startDraw);
+    redrawBtn.addEventListener('click', startDraw);
+
+    excludeWinnerBtn.addEventListener('click', () => {
+      if (isDrawing || currentWinners.length === 0) return;
+      const toRemove = new Set(currentWinners.map(w => w.idx));
+      drawItems = drawItems.filter((_, idx) => !toRemove.has(idx));
+      currentWinners = [];
+      winnerIndices.clear();
+      resultCard.classList.remove('show');
+      renderChips();
+      showToast('당첨 항목을 제외했습니다. 남은 인원으로 다음 추첨이 가능합니다.');
+    });
+
+    copyResultBtn.addEventListener('click', () => {
+      if (currentWinners.length === 0) return;
+      const mode = drawMode.value;
+      let lines = [];
+      if (mode === 'order') {
+        lines.push(`[무작위 순서 배정 결과 - 총 ${drawItems.length}명]`);
+        currentWinners.forEach((w, i) => lines.push(`${i + 1}순위: ${w.name}`));
+      } else {
+        lines.push(`[무작위 추첨 결과 - 총 ${drawItems.length}명 중 ${currentWinners.length}명 선정]`);
+        lines.push(`당첨: ${currentWinners.map(w => w.name).join(', ')}`);
+      }
+      navigator.clipboard.writeText(lines.join('\n')).then(() => {
+        showToast('추첨 결과가 클립보드에 복사되었습니다.');
+      }).catch(() => {
+        showToast('복사에 실패했습니다. 다시 시도해 주세요.');
+      });
+    });
+
+    clearHistoryBtn.addEventListener('click', () => {
+      historyList.innerHTML = '';
+      drawRound = 0;
+      historyCard.classList.remove('show');
+    });
+
+    renderChips();
+  </script>
+</body>
+</html>
