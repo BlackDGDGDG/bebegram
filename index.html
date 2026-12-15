@@ -3,177 +3,271 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>베베그램 툴즈 (Bebegram Tools) - 만능 생활 계산기 & 복불복 게임 포털</title>
-  <meta name="description" content="연봉·세금·부동산·육아 계산기부터 회식·모임 복불복 미니게임, 단위 변환기까지 설치 없이 1초 만에 바로 쓰는 무료 웹 도구 모음입니다." />
+  <title>베베그램 툴즈 - 생활 계산기 및 웹 유틸리티 포털</title>
+  <meta name="description" content="금융, 직장, 부동산, 육아 계산기부터 모임용 추첨 도구와 단위 변환기까지 설치 없이 바로 사용하는 웹 유틸리티 모음입니다." />
   <link rel="canonical" href="https://bebegram.com/" />
-  <meta property="og:title" content="베베그램 툴즈 - 만능 생활 계산기 & 복불복 게임" />
-  <meta property="og:description" content="설치 없이 바로 쓰는 생활·금융·육아 계산기 & 복불복 미니게임 모음" />
+  <meta property="og:title" content="베베그램 툴즈 - 생활 계산기 및 웹 유틸리티" />
+  <meta property="og:description" content="설치 없이 바로 사용하는 생활·금융·육아 계산기 및 추첨 유틸리티 모음" />
   <meta property="og:url" content="https://bebegram.com/" />
   <meta property="og:type" content="website" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2750483885140323" crossorigin="anonymous"></script>
   <style>
     :root {
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --primary: #2563eb;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --text: #111827;
+      --text-sub: #4b5563;
+      --muted: #9ca3af;
+      --border: #e5e7eb;
+      --accent: #111827;
+      --accent-soft: #f3f4f6;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
     header {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
-      color: #fff;
-      padding: 40px 20px 32px;
-      text-align: center;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 44px 20px 36px;
     }
-    header h1 { font-size: 1.75rem; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.5px; }
-    header p { color: #cbd5e1; font-size: 0.95rem; max-width: 540px; margin: 0 auto 20px; }
-    .search-box { max-width: 480px; margin: 0 auto; }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .brand-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    header h1 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    header p {
+      color: var(--text-sub);
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+    .search-box {
+      max-width: 460px;
+    }
     .search-box input {
       width: 100%;
-      padding: 14px 18px;
-      border-radius: 999px;
-      border: none;
-      font-size: 1rem;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+      padding: 12px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 0.95rem;
+      color: var(--text);
       outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
-    .container { max-width: 980px; margin: 0 auto; padding: 24px 16px 60px; }
+    .search-box input:focus {
+      background: var(--surface);
+      border-color: var(--accent);
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 20px 72px;
+    }
     .tabs {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       overflow-x: auto;
       padding-bottom: 12px;
-      margin-bottom: 20px;
+      margin-bottom: 24px;
       scrollbar-width: none;
     }
     .tabs::-webkit-scrollbar { display: none; }
     .tab-btn {
       flex-shrink: 0;
-      padding: 8px 16px;
-      border-radius: 999px;
+      padding: 7px 14px;
+      border-radius: 6px;
       border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      font-size: 0.9rem;
-      font-weight: 600;
+      background: var(--surface);
+      color: var(--text-sub);
+      font-size: 0.88rem;
+      font-weight: 500;
       cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover {
+      border-color: #d1d5db;
+      color: var(--text);
     }
     .tab-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
     }
-    .quick-game {
-      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
-      border: 1px solid #fde68a;
-      border-radius: 18px;
-      padding: 20px;
-      margin-bottom: 28px;
+    .quick-tool {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 32px;
     }
-    .quick-game h2 { font-size: 1.15rem; margin-bottom: 6px; }
-    .quick-game p { font-size: 0.88rem; color: #78350f; margin-bottom: 12px; }
-    .quick-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .quick-tool-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+    .quick-tool h2 {
+      font-size: 1.02rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .quick-tool span.tag {
+      font-size: 0.75rem;
+      color: var(--text-sub);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 500;
+    }
+    .quick-tool p {
+      font-size: 0.88rem;
+      color: var(--text-sub);
+      margin-bottom: 14px;
+    }
+    .quick-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
     .quick-row input {
       flex: 1;
       min-width: 200px;
       padding: 11px 14px;
-      border: 1px solid #fcd34d;
-      border-radius: 10px;
-      font-size: 0.95rem;
-      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      background: var(--bg);
+      outline: none;
+    }
+    .quick-row input:focus {
+      background: var(--surface);
+      border-color: var(--accent);
     }
     .quick-row button {
       padding: 11px 18px;
       border: none;
-      border-radius: 10px;
-      background: #d97706;
-      color: #fff;
-      font-weight: 700;
-      font-size: 0.95rem;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.9rem;
       cursor: pointer;
     }
     #quickResult {
       margin-top: 12px;
-      font-weight: 800;
-      font-size: 1.1rem;
-      color: #b45309;
-      min-height: 24px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text);
+      min-height: 22px;
     }
-    .section-title { font-size: 1.15rem; font-weight: 800; margin-bottom: 14px; }
+    .section-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-sub);
+      margin-bottom: 14px;
+      letter-spacing: -0.01em;
+    }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
     }
     .tool-card {
       display: block;
       text-decoration: none;
       color: inherit;
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 10px;
       padding: 20px;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
     .tool-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
-      border-color: #cbd5e1;
+      border-color: #9ca3af;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
     }
     .badge {
       display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: #eff6ff;
-      color: var(--primary);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: var(--accent-soft);
+      color: var(--text-sub);
       margin-bottom: 10px;
     }
-    .tool-card h3 { font-size: 1.08rem; margin-bottom: 6px; font-weight: 700; }
-    .tool-card p { font-size: 0.88rem; color: var(--muted); }
+    .tool-card h3 {
+      font-size: 1.02rem;
+      margin-bottom: 6px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .tool-card p {
+      font-size: 0.87rem;
+      color: var(--text-sub);
+      line-height: 1.5;
+    }
     footer {
       text-align: center;
-      padding: 28px 16px;
+      padding: 32px 16px;
       color: var(--muted);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       border-top: 1px solid var(--border);
+      background: var(--surface);
     }
   </style>
 </head>
 <body>
   <header>
-    <h1>베베그램 만능 도구함</h1>
-    <p>생활·금융·육아 계산기부터 간단한 게임까지 설치 없이 바로 쓰세요</p>
-    <div class="search-box">
-      <input type="text" id="searchInput" placeholder="검색해 보세요 (예: 연봉, 복불복, 출산)" />
+    <div class="header-inner">
+      <div class="brand-label">Bebegram Tools</div>
+      <h1>생활 계산기 및 웹 유틸리티</h1>
+      <p>금융·부동산·육아 계산부터 모임 추첨까지 설치 없이 바로 사용할 수 있는 실용 도구 모음</p>
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="도구 검색 (예: 연봉, 중개보수, 사다리, 작명)" />
+      </div>
     </div>
   </header>
 
   <main class="container">
     <div class="tabs" id="categoryTabs">
       <button class="tab-btn active" data-cat="all">전체</button>
-      <button class="tab-btn" data-cat="복불복·게임">🎲 복불복·게임</button>
-      <button class="tab-btn" data-cat="금융·직장">💰 금융·직장</button>
-      <button class="tab-btn" data-cat="생활·부동산">🏠 생활·부동산</button>
-      <button class="tab-btn" data-cat="육아·가족">👶 육아·가족</button>
-      <button class="tab-btn" data-cat="유틸·변환">🛠️ 유틸·변환</button>
+      <button class="tab-btn" data-cat="복불복·게임">복불복·게임</button>
+      <button class="tab-btn" data-cat="금융·직장">금융·직장</button>
+      <button class="tab-btn" data-cat="생활·부동산">생활·부동산</button>
+      <button class="tab-btn" data-cat="육아·가족">육아·가족</button>
+      <button class="tab-btn" data-cat="유틸·변환">유틸·변환</button>
     </div>
 
-    <section class="quick-game">
-      <h2>🎲 3초 즉석 복불복 당첨 뽑기 (커피·회식·벌칙)</h2>
-      <p>참가자 이름이나 메뉴를 쉼표(,)로 구분해 입력하고 뽑기를 누르세요!</p>
+    <section class="quick-tool">
+      <div class="quick-tool-head">
+        <h2>빠른 무작위 추첨</h2>
+        <span class="tag">Quick Draw</span>
+      </div>
+      <p>항목이나 이름을 쉼표(,)로 구분하여 입력하면 무작위로 한 항목을 선정합니다.</p>
       <div class="quick-row">
-        <input type="text" id="namesInput" placeholder="예: 김대리, 박과장, 이팀장, 최사원" />
-        <button type="button" onclick="pickRandom()">오늘의 당첨자 뽑기!</button>
+        <input type="text" id="namesInput" placeholder="항목 입력 (예: 김대리, 박과장, 이팀장, 최사원)" />
+        <button type="button" onclick="pickRandom()">추첨하기</button>
       </div>
       <div id="quickResult"></div>
     </section>
@@ -181,14 +275,9 @@
     <h2 class="section-title">전체 도구 목록</h2>
     <div class="grid" id="toolsGrid">
       <!-- TOOLS_LIST_START -->
-      <a class="tool-card" href="/tools/baby-name/" data-cat="육아·가족">
-        <span class="badge">육아·가족</span>
-        <h3>👶 무료 아기 이름 작명기 - 성씨별 예쁜 신생아 이름 추천</h3>
-        <p>트렌디한 스타일부터 한자, 순우리말까지 맞춤 작명하세요</p>
-      </a>
       <!-- TOOLS_LIST_END -->
     </div>
-    <p id="emptyMsg" style="color:#64748b; font-size:0.92rem; margin-top:12px; display:none;">검색 결과가 없습니다. 새로운 도구가 계속 업데이트됩니다!</p>
+    <p id="emptyMsg" style="color:#6b7280; font-size:0.9rem; margin-top:12px; display:none;">조건에 맞는 도구가 없습니다.</p>
   </main>
 
   <footer>
@@ -201,21 +290,20 @@
       const items = raw.split(',').map(s => s.trim()).filter(Boolean);
       const out = document.getElementById('quickResult');
       if (items.length < 2) {
-        out.textContent = '⚠️ 쉼표(,)로 구분해서 2개 이상 입력해 주세요!';
+        out.textContent = '쉼표(,)로 구분하여 2개 이상의 항목을 입력해 주세요.';
         return;
       }
-      out.textContent = '두구두구 추첨 중... 🥁';
       let count = 0;
       const timer = setInterval(() => {
         const temp = items[Math.floor(Math.random() * items.length)];
-        out.textContent = '🎲 ' + temp;
+        out.textContent = '추첨 중: ' + temp;
         count++;
         if (count > 12) {
           clearInterval(timer);
           const winner = items[Math.floor(Math.random() * items.length)];
-          out.textContent = '🎉 당첨: [' + winner + '] 축하합니다!';
+          out.textContent = '선정 결과: ' + winner;
         }
-      }, 70);
+      }, 65);
     }
 
     const searchInput = document.getElementById('searchInput');
