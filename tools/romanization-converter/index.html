@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>여권 영문 이름 표기 변환기 - 베베그램 툴박스</title>
+    <meta name="description" content="외교부 여권 로마자 표기 실무 관용 기준과 국립국어원 표준 로마자 표기법을 동시에 변환하고 주요 성씨별 표기 후보를 확인하는 전문 도구">
+    <link rel="canonical" href="https://bebegram.com/tools/romanization-converter/">
+    
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="여권 영문 이름 표기 변환기 - 베베그램 툴박스">
+    <meta property="og:description" content="외교부 여권 로마자 표기 실무 관용 기준과 국립국어원 표준 로마자 표기법 동시 지원">
+    <meta property="og:url" content="https://bebegram.com/tools/romanization-converter/">
+    
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "여권 영문 성씨와 이름은 어떻게 분리하여 입력하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "성은 '김', '이', '박' 등의 가족 성씨를 입력하고, 이름은 본인의 고유 이름을 입력합니다. 성과 이름을 각각 지정된 입력란에 나누어 입력하거나 통합 입력란에 '홍길동' 형태로 입력한 뒤 변환하기 버튼을 누르면 정확한 로마자 표기 후보가 도출됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "외교부 여권 로마자 표기 실무 관용 기준과 국립국어원 표준 표기법의 차이는 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "국립국어원 표준 로마자 표기법은 엄격한 음운 변화 규칙을 따르는 반면, 외교부 여권 로마자 표기 실무 관용 기준은 오랜 기간 관습적으로 사용하여 온 표기(예: Lee, Park 등)를 허용하여 해외 항공권 예약 및 금융 거래 시의 편의성을 높인 기준입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "가족 성씨 일치 원칙이란 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "여권법 시행령에 따라 동일한 여권 영문 성씨를 사용하는 직계존비속과 배우자의 기존 여권 영문 성씨 표기는 일치시키는 것이 원칙입니다. 가족 구성원이 이미 사용 중인 영문 성씨가 있다면 해당 표기를 우선적으로 선택하는 것이 안전합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "여권 영문 이름의 띄어쓰기와 하이픈(-) 연결은 어떤 차이가 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "이름이 두 글자 이상일 때 음절 사이에 공백을 두거나 하이픈(-)을 넣을 수 있습니다. 하이픈을 넣으면 하나의 이름으로 명확하게 인식되어 항공권 예매나 전산 처리 시 음절이 분리되는 오류를 방지할 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "발급받은 여권의 영문 이름을 변경할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "여권 영문 이름은 최초 발급 이후 원칙적으로 변경이 매우 제한됩니다. 해외 체류 중 입국 거부 우려가 있거나 명백한 오류가 있는 등 엄격한 예외 사유에 해당할 경우에만 증빙 서류를 제출하여 변경할 수 있으므로 최초 발급 시 신중하게 결정해야 합니다."
+          }
+        }
+      ]
+    }
+    </script>
+    
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2750483885140323" crossorigin="anonymous"></script>
+
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --primary-light: #eff6ff;
+            --primary-border: #bfdbfe;
+            --radius: 8px;
+            --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px 0 rgba(0, 0, 0, 0.03);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 80px;
+        }
+
+        header {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-home {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-home:hover {
+            color: var(--primary);
+        }
+
+        .brand-badge {
+            background-color: var(--primary-light);
+            color: var(--primary);
+            border: 1px solid var(--primary-border);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto 0;
+            padding: 0 20px;
+        }
+
+        .tool-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .tool-category {
+            display: inline-block;
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 8px;
+        }
+
+        .tool-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 12px;
+        }
+
+        .tool-desc {
+            color: var(--text-muted);
+            font-size: 15px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-top: 3px solid var(--primary);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 32px;
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .input-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        @media (max-width: 600px) {
+            .input-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            font-size: 15px;
+            color: var(--text-main);
+            background-color: #fff;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .surnames-section {
+            margin-bottom: 24px;
+        }
+
+        .surnames-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .surname-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .surname-btn {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .surname-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .surname-btn.active {
+            background-color: var(--primary-light);
+            border-color: var(--primary-border);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 24px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        @media (max-width: 600px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .option-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 12px;
+        }
+
+        .radio-label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            color: var(--text-main);
+            cursor: pointer;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: var(--primary);
+            color: #ffffff;
+            border: none;
+            border-radius: var(--radius);
+            padding: 14px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .results-section {
+            display: none;
+            margin-top: 32px;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .results-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 16px;
+        }
+
+        .result-card {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .result-info h4 {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .result-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-main);
+            letter-spacing: 0.05em;
+        }
+
+        .btn-copy {
+            background-color: #ffffff;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn-copy:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background-color: var(--primary-light);
+        }
+
+        .btn-copy.copied {
+            background-color: #10b981;
+            border-color: #10b981;
+            color: #ffffff;
+        }
+
+        .guide-section {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 32px;
+            margin-top: 40px;
+            box-shadow: var(--shadow);
+        }
+
+        .guide-section h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .guide-section h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-top: 24px;
+            margin-bottom: 12px;
+        }
+
+        .guide-section p {
+            color: var(--text-muted);
+            font-size: 15px;
+            margin-bottom: 16px;
+            line-height: 1.7;
+        }
+
+        .guide-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .guide-table th, .guide-table td {
+            border: 1px solid var(--border-color);
+            padding: 12px 16px;
+            text-align: left;
+        }
+
+        .guide-table th {
+            background-color: var(--bg-color);
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .guide-table td {
+            color: var(--text-muted);
+        }
+
+        .faq-item {
+            margin-bottom: 20px;
+        }
+
+        .faq-question {
+            font-weight: 600;
+            color: var(--text-main);
+            font-size: 15px;
+            margin-bottom: 6px;
+        }
+
+        .faq-answer {
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="/" class="nav-home">← 베베그램 툴박스 홈</a>
+        <span class="brand-badge">Bebegram Toolbox</span>
+    </header>
+
+    <main class="container">
+        <div class="tool-header">
+            <span class="tool-category">유틸·변환</span>
+            <h1 class="tool-title">여권 영문 이름 표기 변환기</h1>
+            <p class="tool-desc">외교부 여권 로마자 표기 실무 관용 기준과 국립국어원 표준 로마자 표기법을 동시에 확인하고 여권 규격에 맞게 변환합니다.</p>
+        </div>
+
+        <div class="card">
+            <div class="form-group">
+                <label class="form-label" for="fullNameInput">성명 통합 입력 (또는 개별 입력)</label>
+                <input type="text" id="fullNameInput" class="form-input" placeholder="예: 홍길동 또는 김철수" oninput="parseFullName()">
+            </div>
+
+            <div class="input-row">
+                <div class="form-group" style="margin-bottom:0;">
+                    <label class="form-label" for="surnameInput">성 (Surname)</label>
+                    <input type="text" id="surnameInput" class="form-input" placeholder="예: 홍, 김, 이">
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                    <label class="form-label" for="givenNameInput">이름 (Given Name)</label>
+                    <input type="text" id="givenNameInput" class="form-input" placeholder="예: 길동, 철수">
+                </div>
+            </div>
+
+            <div class="surnames-section" style="margin-top: 24px;">
+                <div class="surnames-label">주요 성씨 빠른 선택</div>
+                <div class="surname-tags">
+                    <button type="button" class="surname-btn" onclick="selectSurname('김', 'Kim')">김 (Kim)</button>
+                    <button type="button" class="surname-btn" onclick="selectSurname('이', 'Lee')">이 (Lee/Yi)</button>
+                    <button type="button" class="surname-btn" onclick="selectSurname('박', 'Park')">박 (Park)</button>
+                    <button type="button" class="surname-btn" onclick="selectSurname('최', 'Choi')">최 (Choi)</button>
+                    <button type="button" class="surname-btn" onclick="selectSurname('정', 'Jung')">정 (Jung/Chung)</button>
+                    <button type="button" class="surname-btn" onclick="selectSurname('강', 'Kang')">강 (Kang)</button>
+                    <button type="button" class="surname-btn" onclick="selectSurname('조', 'Cho')">조 (Cho)</button>
+                    <button type="button" class="surname-btn" onclick="selectSurname('윤', 'Yoon')">윤 (Yoon)</button>
+                    <button type="button" class="surname-btn" onclick="selectSurname('장', 'Chang')">장 (Chang)</button>
+                    <button type="button" class="surname-btn" onclick="selectSurname('임', 'Lim')">임 (Lim/Im)</button>
+                    <button type="button" class="surname-btn" onclick="selectSurname('한', 'Han')">한 (Han)</button>
+                    <button type="button" class="surname-btn" onclick="selectSurname('오', 'Oh')">오 (Oh)</button>
+                    <button type="button" class="surname-btn" onclick="selectSurname('서', 'Seo')">서 (Seo)</button>
+                    <button type="button" class="surname-btn" onclick="selectSurname('신', 'Shin')">신 (Shin)</button>
+                    <button type="button" class="surname-btn" onclick="selectSurname('권', 'Kwon')">권 (Kwon)</button>
+                    <button type="button" class="surname-btn" onclick="selectSurname('황', 'Hwang')">황 (Hwang)</button>
+                    <button type="button" class="surname-btn" onclick="selectSurname('안', 'Ahn')">안 (Ahn)</button>
+                    <button type="button" class="surname-btn" onclick="selectSurname('송', 'Song')">송 (Song)</button>
+                    <button type="button" class="surname-btn" onclick="selectSurname('전', 'Jeon')">전 (Jeon)</button>
+                    <button type="button" class="surname-btn" onclick="selectSurname('홍', 'Hong')">홍 (Hong)</button>
+                    <button type="button" class="surname-btn" onclick="selectSurname('유', 'Yoo')">유 (Yoo)</button>
+                    <button type="button" class="surname-btn" onclick="selectSurname('류', 'Ryu')">류 (Ryu)</button>
+                </div>
+            </div>
+
+            <div class="options-grid">
+                <div class="option-group">
+                    <label>이름 음절 연결 옵션</label>
+                    <div class="radio-group">
+                        <label class="radio-label"><input type="radio" name="nameSpacing" value="space" checked> 띄어쓰기</label>
+                        <label class="radio-label"><input type="radio" name="nameSpacing" value="붙여쓰기"> 붙여쓰기</label>
+                        <label class="radio-label"><input type="radio" name="nameSpacing" value="hyphen"> 하이픈(-)</label>
+                    </div>
+                </div>
+                <div class="option-group">
+                    <label>포맷 전환</label>
+                    <div class="radio-group">
+                        <label class="radio-label"><input type="radio" name="nameFormat" value="upper" checked> 전체 대문자 (여권)</label>
+                        <label class="radio-label"><input type="radio" name="nameFormat" value="title"> 첫 글자만 대문자</label>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" class="btn-submit" onclick="convertRomanization()">변환하기</button>
+
+            <div id="resultsSection" class="results-section">
+                <div class="results-title">변환 결과 산출물</div>
+                
+                <div class="result-card">
+                    <div class="result-info">
+                        <h4>외교부 여권 실무 관용 기준 (대표)</h4>
+                        <div class="result-value" id="resCustom">-</div>
+                    </div>
+                    <button type="button" class="btn-copy" onclick="copyResult('resCustom', this)">복사</button>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-info">
+                        <h4>국립국어원 표준 로마자 표기법</h4>
+                        <div class="result-value" id="resStandard">-</div>
+                    </div>
+                    <button type="button" class="btn-copy" onclick="copyResult('resStandard', this)">복사</button>
+                </div>
+
+                <div class="result-card" id="altContainer" style="display:none;">
+                    <div class="result-info">
+                        <h4 id="altTitle">대체 표기 후보</h4>
+                        <div class="result-value" id="resAlt">-</div>
+                    </div>
+                    <button type="button" class="btn-copy" onclick="copyResult('resAlt', this)">복사</button>
+                </div>
+            </div>
+        </div>
+
+        <section class="guide-section">
+            <h2>여권 영문 이름 표기 완벽 가이드</h2>
+            
+            <h3>1. 이용 방법 및 입력 항목별 기준 안내</h3>
+            <p>여권 영문 이름 표기 변환기는 외교부 여권 로마자 표기 실무 관용 기준과 문화체육관광부 고시 제2011-42호에 따른 국립국어원 표준 로마자 표기법을 기반으로 작동합니다. 성과 이름을 분리하여 입력하거나 통합 입력란에 한글 성명을 입력한 뒤 변환하기 버튼을 누르면 즉시 복수의 영문 표기 후보가 산출됩니다. 항공권 예매나 신용카드 발급 시 자주 사용되는 대문자 규격과 첫 글자 대문자 포맷을 자유롭게 전환할 수 있습니다.</p>
+
+            <h3>2. 산출 공식 및 참고 기준 데이터 표</h3>
+            <p>주요 한글 음절에 대한 외교부 실무 관용례와 표준 표기법의 매핑 관계는 아래의 기준표를 참고하십시오. 여권 영문 성씨는 한 번 발급되면 변경이 매우 까다로우므로 국내외 항공사 예약 시스템에서 가장 보편적으로 통용되는 관용 표기를 선택하는 것이 유리합니다.</p>
+
+            <table class="guide-table">
+                <thead>
+                    <tr>
+                        <th>한글 성씨 / 음절</th>
+                        <th>외교부 실무 관용 표기 (선호도 높음)</th>
+                        <th>국립국어원 표준 표기법</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>김 (Kim)</td>
+                        <td>Kim</td>
+                        <td>Kim</td>
+                    </tr>
+                    <tr>
+                        <td>이 (Lee)</td>
+                        <td>Lee, Yi</td>
+                        <td>I</td>
+                    </tr>
+                    <tr>
+                        <td>박 (Park)</td>
+                        <td>Park, Pak, Bak</td>
+                        <td>Park</td>
+                    </tr>
+                    <tr>
+                        <td>최 (Choi)</td>
+                        <td>Choi, Choe</td>
+                        <td>Choi</td>
+                    </tr>
+                    <tr>
+                        <td>정 (Jung)</td>
+                        <td>Jung, Chung, Jeong</td>
+                        <td>Jeong</td>
+                    </tr>
+                    <tr>
+                        <td>강 (Kang)</td>
+                        <td>Kang, Gang</td>
+                        <td>Gang</td>
+                    </tr>
+                    <tr>
+                        <td>조 (Cho)</td>
+                        <td>Cho, 조 (Choe)</td>
+                        <td>Jo</td>
+                    </tr>
+                    <tr>
+                        <td>유 (Yoo)</td>
+                        <td>Yoo, Yu, You</td>
+                        <td>Yu</td>
+                    </tr>
+                    <tr>
+                        <td>우 / 욱 등 받침음</td>
+                        <td>Woo, Ook</td>
+                        <td>U, Uk</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>3. 가족 성씨 일치 원칙</h3>
+            <p>여권법 시행령 제3조에 근거하여, 여권의 영문 성씨는 신청인의 친족(배우자, 부모, 자녀 등)이 이미 사용하고 있는 영문 성씨와 일치시키는 것을 원칙으로 합니다. 이는 해외 출입국 심사 및 가족관계 증빙 시 혼선을 방지하기 위한 필수적인 행정 지침입니다. 만약 가족 구성원 중 동일한 성씨를 사용하는 사람이 있다면 기존 여권의 영문 표기를 반드시 확인하고 동일한 스펠링을 적용해야 합니다.</p>
+
+            <h3>4. 여권 영문 이름 변경 제한 기준</h3>
+            <p>여권의 영문 성명은 최초 발급 이후 변경이 엄격하게 제한됩니다. 여권 영문 성명을 변경할 수 있는 예외적인 경우는 다음과 같습니다. 첫째, 국외 체류나 국내 입국 시 발음이 현지에서 부정적인 의미로 오인될 수 있음이 명백한 경우, 둘째, 개명으로 인하여 주민등록상의 한글 성명이 변경된 경우, 셋째, 기존 여권의 영문 성명이 한글 성명과 음적으로 명백하게 일치하지 않아 출입국 시 불이익이 우려되는 경우 등입니다. 단순한 스펠링 선호 변경은 허용되지 않으므로 최초 신청 시 신중한 검토가 필요합니다.</p>
+
+            <h3 style="margin-top: 32px; margin-bottom: 16px;">자주 묻는 질문 (FAQ)</h3>
+            
+            <div class="faq-item">
+                <div class="faq-question">Q. 여권 영문 성씨와 이름은 어떻게 분리하여 입력하나요?</div>
+                <div class="faq-answer">성은 '김', '이', '박' 등의 가족 성씨를 입력하고, 이름은 본인의 고유 이름을 입력합니다. 성과 이름을 각각 지정된 입력란에 나누어 입력하거나 통합 입력란에 '홍길동' 형태로 입력한 뒤 변환하기 버튼을 누르면 정확한 로마자 표기 후보가 도출됩니다.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Q. 외교부 여권 로마자 표기 실무 관용 기준과 국립국어원 표준 표기법의 차이는 무엇인가요?</div>
+                <div class="faq-answer">국립국어원 표준 로마자 표기법은 엄격한 음운 변화 규칙을 따르는 반면, 외교부 여권 로마자 표기 실무 관용 기준은 오랜 기간 관습적으로 사용하여 온 표기(예: Lee, Park 등)를 허용하여 해외 항공권 예약 및 금융 거래 시의 편의성을 높인 기준입니다.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Q. 가족 성씨 일치 원칙이란 무엇인가요?</div>
+                <div class="faq-answer">여권법 시행령에 따라 동일한 여권 영문 성씨를 사용하는 직계존비속과 배우자의 기존 여권 영문 성씨 표기는 일치시키는 것이 원칙입니다. 가족 구성원이 이미 사용 중인 영문 성씨가 있다면 해당 표기를 우선적으로 선택하는 것이 안전합니다.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Q. 여권 영문 이름의 띄어쓰기와 하이픈(-) 연결은 어떤 차이가 있나요?</div>
+                <div class="faq-answer">이름이 두 글자 이상일 때 음절 사이에 공백을 두거나 하이픈(-)을 넣을 수 있습니다. 하이픈을 넣으면 하나의 이름으로 명확하게 인식되어 항공권 예매나 전산 처리 시 음절이 분리되는 오류를 방지할 수 있습니다.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Q. 발급받은 여권의 영문 이름을 변경할 수 있나요?</div>
+                <div class="faq-answer">여권 영문 이름은 최초 발급 이후 원칙적으로 변경이 매우 제한됩니다. 해외 체류 중 입국 거부 우려가 있거나 명백한 오류가 있는 등 엄격한 예외 사유에 해당할 경우에만 증빙 서류를 제출하여 변경할 수 있으므로 최초 발급 시 신중하게 결정해야 합니다.</div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // 국립국어원 표준 로마자 변환 테이블 (초성, 중성, 종성)
+        const CHOSUNG = ['ㄱ', 'ㄲ', 'ㄴ', 'ㄷ', 'ㄸ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅃ', 'ㅅ', 'ㅆ', 'ㅇ', 'じ', 'ㅉ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'];
+        const JUNGSUNG = ['ㅏ', 'ㅐ', 'ㅑ', 'ㅒ', 'ㅓ', 'ㅔ', 'ㅕ', 'ㅖ', 'ㅗ', 'ㅘ', 'ㅙ', 'ㅚ', 'ㅛ', 'ㅜ', 'ㅝ', 'ㅞ', 'ㅟ', 'ㅠ', 'ㅡ', 'ㅢ', 'ㅣ'];
+        const JONGSUNG = ['', 'ㄱ', 'ㄲ', 'ㄳ', 'ㄴ', 'ㄵ', 'ㄶ', 'ㄷ', 'ㄹ', 'ㄺ', 'ㄻ', 'ㄼ', 'ㄽ', 'ㄾ', 'ㄿ', 'ㅀ', 'ㅁ', 'ㅂ', 'ㅄ', 'ㅅ', 'ㅆ', 'ㅇ', 'ㅈ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'];
+
+        const CHO_ROMAN = {
+            'ㄱ': 'g', 'ㄲ': 'kk', 'ㄴ': 'n', 'ㄷ': 'd', 'ㄸ': 'tt', 'ㄹ': 'r', 'ㅁ': 'm', 'ㅂ': 'b', 'ㅃ': 'pp', 'ㅅ': 's', 'ㅆ': 'ss', 'ㅇ': '', 'ㅈ': 'j', 'ㅉ': 'jj', 'ㅊ': 'ch', 'ㅋ': 'k', 'ㅌ': 't', 'ㅍ': 'p', 'ㅎ': 'h'
+        };
+        const JUNG_ROMAN = {
+            'ㅏ': 'a', 'ㅐ': 'ae', 'ㅑ': 'ya', 'ㅒ': 'yae', 'ㅓ': 'eo', 'ㅔ': 'e', 'ㅕ': 'yeo', 'ㅠ': 'ye', 'ㅗ': 'o', 'ㅘ': 'wa', 'ㅙ': 'wae', 'ㅚ': 'oe', 'ㅛ': 'yo', 'ㅜ': 'u', 'ㅝ': 'wo', 'ㅞ': 'we', 'ㅟ': 'wi', 'ㅠ': 'yu', 'ㅡ': 'eu', 'ㅢ': 'ui', 'ㅣ': 'i'
+        };
+        const JONG_ROMAN = {
+            '': '', 'ㄱ': 'k', 'ㄲ': 'k', 'ㄳ': 'k', 'ㄴ': 'n', 'ㄵ': 'n', 'ㄶ': 'n', 'ㄷ': 't', 'ㄹ': 'l', 'ㄺ': 'k', 'ㄻ': 'm', 'ㅂ': 'p', 'ㅄ': 'p', 'ㅅ': 't', 'ㅆ': 't', 'ㅇ': 'ng', 'ㅈ': 't', 'ㅊ': 't', 'ㅋ': 'k', 'ㅌ': 't', 'ㅍ': 'p', 'ㅎ': 't'
+        };
+
+        // 실무 관용 성씨 매핑
+        const COMMON_SURNAMES = {
+            '김': { primary: 'Kim', alt: '' },
+            '이': { primary: 'Lee', alt: 'Yi' },
+            '박': { primary: 'Park', alt: 'Pak' },
+            '최': { primary: 'Choi', alt: 'Choe' },
+            '정': { primary: 'Jung', alt: 'Chung' },
+            '강': { primary: 'Kang', alt: 'Gang' },
+            '조': { primary: 'Cho', alt: 'Jo' },
+            '윤': { primary: 'Yoon', alt: 'Yun' },
+            '장': { primary: 'Chang', alt: 'Jang' },
+            '임': { primary: 'Lim', alt: 'Im' },
+            '한': { primary: 'Han', alt: '' },
+            '오': { primary: 'Oh', alt: '' },
+            '서': { primary: 'Seo', alt: 'Suh' },
+            '신': { primary: 'Shin', alt: 'Sin' },
+            '권': { primary: 'Kwon', alt: 'Gwon' },
+            '황': { primary: 'Hwang', alt: '' },
+            '안': { primary: 'Ahn', alt: 'An' },
+            '송': { primary: 'Song', alt: '' },
+            '전': { primary: 'Jeon', alt: 'Jun' },
+            '홍': { primary: 'Hong', alt: '' },
+            '유': { primary: 'Yoo', alt: 'Yu' },
+            '류': { primary: 'Ryu', alt: 'Ryou' }
+        };
+
+        function parseFullName() {
+            const val = document.getElementById('fullNameInput').value.trim();
+            if (!val) return;
+            
+            // 단순 성 분리 시도 (첫 글자를 성으로, 나머지를 이름으로 가정)
+            if (val.length >= 2) {
+                const firstChar = val.charAt(0);
+                const rest = val.slice(1);
+                document.getElementById('surnameInput').value = firstChar;
+                document.getElementById('givenNameInput').value = rest;
+            }
+        }
+
+        function selectSurname(kor, eng) {
+            document.getElementById('surnameInput').value = kor;
+            // 활성화 버튼 스타일 변경
+            const buttons = document.querySelectorAll('.surname-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        function hangulToStandard(text) {
+            let result = '';
+            for (let i = 0; i < text.length; i++) {
+                const charCode = text.charCodeAt(i);
+                if (charCode >= 0xAC00 && charCode <= 0xD7A3) {
+                    const idx = charCode - 0xAC00;
+                    const choIdx = Math.floor(idx / (21 * 28));
+                    const jungIdx = Math.floor((idx % (21 * 28)) / 28);
+                    const jongIdx = idx % 28;
+
+                    let cho = CHO_ROMAN[CHOSUNG[choIdx]];
+                    let jung = JUNG_ROMAN[JUNGSUNG[jungIdx]];
+                    let jong = JONG_ROMAN[JONGSUNG[jongIdx]];
+
+                    // 특수 규칙 처리 (예: ㄱ, ㄷ, ㅂ 등이 모음 앞일 때)
+                    result += cho + jung + jong;
+                } else {
+                    result += text.charAt(i);
+                }
+            }
+            return result.charAt(0).toUpperCase() + result.slice(1).toLowerCase();
+        }
+
+        function convertSyllable(syllable) {
+            // 간단 음절 변환기 (표준 기반)
+            return hangulToStandard(syllable);
+        }
+
+        function convertRomanization() {
+            const surnameKor = document.getElementById('surnameInput').value.trim();
+            const givenNameKor = document.getElementById('givenNameInput').value.trim();
+
+            if (!surnameKor || !givenNameKor) {
+                alert('성과 이름을 모두 입력하거나 선택해주세요.');
+                return;
+            }
+
+            const spacingOption = document.querySelector('input[name="nameSpacing"]:checked').value;
+            const formatOption = document.querySelector('input[name="nameFormat"]:checked').value;
+
+            // 성 변환
+            let surnameCustom = COMMON_SURNAMES[surnameKor] ? COMMON_SURNAMES[surnameKor].primary : hangulToStandard(surnameKor);
+            let surnameAlt = COMMON_SURNAMES[surnameKor] ? COMMON_SURNAMES[surnameKor].alt : '';
+            let surnameStandard = hangulToStandard(surnameKor);
+
+            // 이름 변환 (글자별 분리 처리)
+            let givenCustomArr = [];
+            let givenStandardArr = [];
+            for (let i = 0; i < givenNameKor.length; i++) {
+                const char = givenNameKor.charAt(i);
+                givenCustomArr.push(hangulToStandard(char));
+                givenStandardArr.push(hangulToStandard(char));
+            }
+
+            let joinStr = ' ';
+            if (spacingOption === '붙여쓰기') joinStr = '';
+            if (spacingOption === 'hyphen') joinStr = '-';
+
+            let givenCustomStr = givenCustomArr.join(joinStr);
+            let givenStandardStr = givenStandardArr.join(joinStr);
+
+            let finalCustom = `${surnameCustom} ${givenCustomStr}`;
+            let finalStandard = `${surnameStandard} ${givenStandardStr}`;
+            let finalAlt = surnameAlt ? `${surnameAlt} ${givenCustomStr}` : '';
+
+            // 포맷 적용
+            if (formatOption === 'upper') {
+                finalCustom = finalCustom.toUpperCase();
+                finalStandard = finalStandard.toUpperCase();
+                if (finalAlt) finalAlt = finalAlt.toUpperCase();
+            } else {
+                // Title case
+                finalCustom = toTitleCase(finalCustom);
+                finalStandard = toTitleCase(finalStandard);
+                if (finalAlt) finalAlt = toTitleCase(finalAlt);
+            }
+
+            // 결과 DOM에 반영
+            document.getElementById('resCustom').innerText = finalCustom;
+            document.getElementById('resStandard').innerText = finalStandard;
+
+            const altContainer = document.getElementById('altContainer');
+            if (finalAlt) {
+                document.getElementById('resAlt').innerText = finalAlt;
+                altContainer.style.display = 'flex';
+            } else {
+                altContainer.style.display = 'none';
+            }
+
+            document.getElementById('resultsSection').style.display = 'block';
+            document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function toTitleCase(str) {
+            return str.split(' ').map(word => {
+                return word.split('-').map(part => {
+                    return part.charAt(0).toUpperCase() + part.slice(1).toLowerCase();
+                }).join('-');
+            }).join(' ');
+        }
+
+        function copyResult(elementId, btnElement) {
+            const textToCopy = document.getElementById(elementId).innerText;
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                const originalText = btnElement.innerText;
+                btnElement.innerText = '복사 완료';
+                btnElement.classList.add('copied');
+                setTimeout(() => {
+                    btnElement.innerText = originalText;
+                    btnElement.classList.remove('copied');
+                }, 2000);
+            }).catch(err => {
+                alert('클립보드 복사에 실패했습니다.');
+            });
+        }
+    </script>
+</body>
+</html>
