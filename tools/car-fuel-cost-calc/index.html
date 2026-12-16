@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>자동차 주유비 및 카풀 정산 계산기</title>
+    <meta name="description" content="주행거리, 평균연비, 유가, 톨게이트, 주차비를 반영한 정확한 자동차 주유비 및 카풀 동승 유류비 정산 계산기. 운전자 포함 여부 및 단위 절사 옵션 제공.">
+    <link rel="canonical" href="https://bebegram.com/tools/car-fuel-cost-calc/">
+    <link rel="icon" type="image/jpeg" href="/favicon.jpg">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="자동차 주유비 및 카풀 정산 계산기">
+    <meta property="og:description" content="주행거리, 연비, 유가, 부대비용을 종합하여 공정하게 카풀 정산 금액을 계산하고 복사하세요.">
+    <meta property="og:url" content="https://bebegram.com/tools/car-fuel-cost-calc/">
+
+    <!-- FAQ Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "운전자 포함 여부에 따라 정산 금액이 어떻게 달라지나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "운전자 포함을 선택하면 총비용을 운전자를 포함한 전체 탑승 인원으로 나누어 계산합니다. 운전자 제외를 선택할 경우 운전자를 제외한 순수 동승자 인원수로만 총비용을 나누어 각 동승자가 부담할 금액을 산출합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "주유비 외에 톨게이트 비용과 주차비도 함께 계산할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네, 가능합니다. 총 주행거리와 연비, 리터당 유가를 통한 기본 유류비 산출 외에도 톨게이트 통행료와 주차비를 입력 항목에 함께 더하여 총 정산 금액을 정확하게 산출할 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "금액 절사 단위 기능은 어떻게 작동하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "100원 단위 또는 1000원 단위 절사를 선택하면 최종 인당 정산 금액에서 해당 단위 미만을 절사하여 동승자들이 잔돈 계산 없이 간편하게 송금할 수 있도록 정리해 줍니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "정산 내역을 단톡방에 공유하려면 어떻게 해야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "계산하기 버튼을 눌러 결과를 산출한 뒤, 결과 영역 하단의 '정산 내역 텍스트 복사' 버튼을 클릭하면 카카오톡이나 문자 메시지에 즉시 붙여넣을 수 있는 깔끔한 텍스트 형태로 클립보드에 복사됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "평균 연비와 리터당 유가는 어떻게 입력하는 것이 좋나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "차량 트립 컴퓨터에 표시되는 공인 연비 또는 실연비 평균값을 입력하시고, 리터당 유가는 주유소에서 결제한 최근 휘발유 또는 경유의 실거래가를 입력하시면 가장 정확한 정산이 가능합니다."
+          }
+        }
+      ]
+    }
+    </script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2750483885140323" crossorigin="anonymous"></script>
+
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --primary-light: #eff6ff;
+            --primary-border: #bfdbfe;
+            --radius: 8px;
+            --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 80px;
+        }
+
+        /* 네비게이션 바 */
+        header {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-home {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-home:hover {
+            color: var(--primary);
+        }
+
+        .nav-badge {
+            background-color: var(--primary-light);
+            color: var(--primary);
+            border: 1px solid var(--primary-border);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* 메인 컨테이너 */
+        .container {
+            max-width: 800px;
+            margin: 32px auto 0 auto;
+            padding: 0 16px;
+        }
+
+        .page-title {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .page-desc {
+            color: var(--text-muted);
+            font-size: 15px;
+            margin-bottom: 24px;
+        }
+
+        /* 카드 컴포넌트 */
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-top: 3px solid var(--primary);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        /* 폼 스타일 */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 640px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 15px;
+            color: var(--text-main);
+            background-color: #fff;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .unit {
+            position: absolute;
+            right: 14px;
+            color: var(--text-muted);
+            font-size: 14px;
+            pointer-events: none;
+        }
+
+        /* 라디오 및 체크박스 커스텀 */
+        .radio-group {
+            display: flex;
+            gap: 16px;
+            margin-top: 4px;
+        }
+
+        .radio-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 400;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        /* 버튼 */
+        .btn-container {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: background-color 0.2s;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-secondary {
+            background-color: #e2e8f0;
+            color: var(--text-main);
+        }
+
+        .btn-secondary:hover {
+            background-color: #cbd5e1;
+        }
+
+        /* 결과 영역 (초기 숨김) */
+        .result-section {
+            display: none;
+        }
+
+        .result-card {
+            background-color: var(--primary-light);
+            border: 1px solid var(--primary-border);
+            border-radius: var(--radius);
+            padding: 24px;
+            margin-top: 24px;
+        }
+
+        .result-main-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 8px 0 16px 0;
+        }
+
+        .result-detail-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            background: #fff;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .result-detail-table th,
+        .result-detail-table td {
+            padding: 12px 16px;
+            text-align: left;
+            font-size: 14px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .result-detail-table th {
+            background-color: #f1f5f9;
+            color: var(--text-muted);
+            font-weight: 600;
+            width: 40%;
+        }
+
+        .result-detail-table td {
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        .result-detail-table tr:last-child th,
+        .result-detail-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .copy-btn {
+            width: 100%;
+            background-color: var(--primary);
+            color: white;
+            padding: 12px;
+            border-radius: 6px;
+            border: none;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .copy-btn:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background-color: #0f172a;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 500;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* 가이드 및 FAQ 섹션 */
+        .guide-section {
+            margin-top: 48px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 32px;
+            box-shadow: var(--shadow);
+        }
+
+        .guide-section h2 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--text-main);
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 8px;
+        }
+
+        .guide-section h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 24px;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        .guide-section p {
+            font-size: 15px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            line-height: 1.7;
+        }
+
+        .guide-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 14px;
+        }
+
+        .guide-table th, .guide-table td {
+            border: 1px solid var(--border-color);
+            padding: 12px 16px;
+            text-align: left;
+        }
+
+        .guide-table th {
+            background-color: #f1f5f9;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .guide-table td {
+            color: var(--text-muted);
+        }
+
+        .faq-item {
+            margin-bottom: 20px;
+        }
+
+        .faq-question {
+            font-weight: 600;
+            font-size: 15px;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+
+        .faq-answer {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* 푸터 */
+        footer {
+            text-align: center;
+            margin-top: 48px;
+            color: var(--text-muted);
+            font-size: 13px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 24px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="/" class="nav-home">&larr; 베베그램 툴박스 홈</a>
+        <span class="nav-badge">Bebegram Toolbox</span>
+    </header>
+
+    <main class="container">
+        <h1 class="page-title">자동차 주유비 및 카풀 정산 계산기</h1>
+        <p class="page-desc">주행거리, 연비, 유가, 부대비용을 종합하여 투명하고 공정하게 동승 유류비를 정산하세요.</p>
+
+        <div class="card">
+            <h2 class="card-title">정산 조건 입력</h2>
+            
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="distance">총 주행거리</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="distance" placeholder="예: 150" inputmode="decimal">
+                        <span class="unit">km</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="efficiency">차량 평균 연비</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="efficiency" placeholder="예: 12.5" inputmode="decimal">
+                        <span class="unit">km/L</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="oilPrice">리터당 유가</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="oilPrice" placeholder="예: 1,650" inputmode="numeric">
+                        <span class="unit">원</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="tollFee">톨게이트 통행료 (선택)</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="tollFee" placeholder="예: 8,500" inputmode="numeric" value="0">
+                        <span class="unit">원</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="parkingFee">주차비 및 기타비용 (선택)</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="parkingFee" placeholder="예: 5,000" inputmode="numeric" value="0">
+                        <span class="unit">원</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="passengers">정산 대상 총 탑승 인원 (운전자 포함)</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="passengers" placeholder="예: 4" min="1" value="4">
+                        <span class="unit">명</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>운전자 정산 포함 여부</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="includeDriver" value="yes" checked> 포함 (전체 1/N)
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="includeDriver" value="no"> 제외 (동승자끼리만 1/N)
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="roundUnit">금액 절사 단위</label>
+                    <select id="roundUnit">
+                        <option value="1">절사 없음 (원 단위)</option>
+                        <option value="100" selected>100원 단위 절사</option>
+                        <option value="1000">1,000원 단위 절사</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="btn-container">
+                <button type="button" class="btn btn-secondary" id="resetBtn">초기화</button>
+                <button type="button" class="btn btn-primary" id="calcBtn">정산 금액 계산하기</button>
+            </div>
+        </div>
+
+        <!-- 결과 영역 -->
+        <div class="result-section" id="resultSection">
+            <div class="card result-card">
+                <h2 class="card-title" style="border-bottom-color: var(--primary-border);">카풀 정산 결과 요약</h2>
+                
+                <div style="font-size: 14px; color: var(--text-muted); margin-bottom: 4px;">동승자 1인당 부담 금액</div>
+                <div class="result-main-value" id="perPersonResult">0 원</div>
+
+                <table class="result-detail-table">
+                    <tr>
+                        <th>총 소모 유류량</th>
+                        <td id="resFuelAmount">0 L</td>
+                    </tr>
+                    <tr>
+                        <th>순수 예상 유류비</th>
+                        <td id="resFuelCost">0 원</td>
+                    </tr>
+                    <tr>
+                        <th>톨게이트 및 주차비 합계</th>
+                        <td id="resExtraCost">0 원</td>
+                    </tr>
+                    <tr>
+                        <th>총 정산 대상 비용</th>
+                        <td id="resTotalCost">0 원</td>
+                    </tr>
+                    <tr>
+                        <th>정산 인원 기준</th>
+                        <td id="resPeopleCount">-</td>
+                    </tr>
+                </table>
+
+                <button type="button" class="copy-btn" id="copyBtn">정산 내역 텍스트 원클릭 복사</button>
+            </div>
+        </div>
+
+        <!-- 가이드 및 FAQ 섹션 -->
+        <section class="guide-section">
+            <h2>자동차 주유비 및 카풀 정산 가이드</h2>
+            <p>장거리 여행, 출퇴근 카풀, 골프 모임 등 여러 명이 차량을 함께 이용할 때 공정하게 비용을 분담하는 것은 원만한 관계 유지를 위해 중요합니다. 본 계산기는 주행거리와 연비에 따른 소모 유류비 산출을 기본으로 하여 톨게이트 통행료, 주차비 등의 부대비용을 합산하고, 운전자의 차량 감가상각 및 수고를 고려한 옵션 설정을 지원합니다.</p>
+            
+            <h3>입력 항목별 기준 안내</h3>
+            <table class="guide-table">
+                <tr>
+                    <th>항목명</th>
+                    <th>설명 및 입력 기준</th>
+                </tr>
+                <tr>
+                    <td>총 주행거리</td>
+                    <td>출발지부터 목적지까지 왕복 또는 편도 전체 주행 거리를 km 단위로 입력합니다. 차량 내비게이션이나 트립 미터기를 참고하세요.</td>
+                </tr>
+                <tr>
+                    <td>차량 평균 연비</td>
+                    <td>공인 연비보다 실제 주행 환경(고속도로 vs 시내 주행)을 반영한 실연비 평균값을 입력할 때 가장 정확한 계산이 가능합니다.</td>
+                </tr>
+                <tr>
+                    <td>리터당 유가</td>
+                    <td>주유 당시 영수증이나 내비게이션에 표시되는 휘발유 또는 경유의 실거래 리터당 단가를 원 단위로 입력합니다.</td>
+                </tr>
+                <tr>
+                    <td>톨게이트 및 주차비</td>
+                    <td>운행 중 발생한 고속도로 통행료와 목적지 주차 요금을 각각 입력하여 총비용에 반영합니다.</td>
+                </tr>
+            </table>
+
+            <h3>산출 공식 안내</h3>
+            <p>기본 유류비는 <strong>(총 주행거리 &divide; 평균 연비) &times; 리터당 유가</strong> 공식을 통해 산출됩니다. 여기에 입력된 통행료와 주차비를 합산한 뒤, 선택된 인원수와 운전자 포함 여부(전체 인원 또는 동승자 인원)에 따라 1인당 금액을 나누어 계산합니다. 송금이 편리하도록 100원 또는 1,000원 단위 절사 옵션을 제공합니다.</p>
+
+            <h3 style="margin-top: 32px;">자주 묻는 질문 (FAQ)</h3>
+            
+            <div class="faq-item">
+                <div class="faq-question">Q. 운전자 포함 여부에 따라 정산 금액이 어떻게 달라지나요?</div>
+                <div class="faq-answer">운전자 포함을 선택하면 총비용을 운전자를 포함한 전체 탑승 인원으로 나누어 계산합니다. 운전자 제외를 선택할 경우 운전자를 제외한 순수 동승자 인원수로만 총비용을 나누어 각 동승자가 부담할 금액을 산출합니다.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Q. 주유비 외에 톨게이트 비용과 주차비도 함께 계산할 수 있나요?</div>
+                <div class="faq-answer">네, 가능합니다. 총 주행거리와 연비, 리터당 유가를 통한 기본 유류비 산출 외에도 톨게이트 통행료와 주차비를 입력 항목에 함께 더하여 총 정산 금액을 정확하게 산출할 수 있습니다.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Q. 금액 절사 단위 기능은 어떻게 작동하나요?</div>
+                <div class="faq-answer">100원 단위 또는 1000원 단위 절사를 선택하면 최종 인당 정산 금액에서 해당 단위 미만을 절사하여 동승자들이 잔돈 계산 없이 간편하게 송금할 수 있도록 정리해 줍니다.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Q. 정산 내역을 단톡방에 공유하려면 어떻게 해야 하나요?</div>
+                <div class="faq-answer">계산하기 버튼을 눌러 결과를 산출한 뒤, 결과 영역 하단의 '정산 내역 텍스트 복사' 버튼을 클릭하면 카카오톡이나 문자 메시지에 즉시 붙여넣을 수 있는 깔끔한 텍스트 형태로 클립보드에 복사됩니다.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Q. 평균 연비와 리터당 유가는 어떻게 입력하는 것이 좋나요?</div>
+                <div class="faq-answer">차량 트립 컴퓨터에 표시되는 공인 연비 또는 실연비 평균값을 입력하시고, 리터당 유가는 주유소에서 결제한 최근 휘발유 또는 경유의 실거래가를 입력하시면 가장 정확한 정산이 가능합니다.</div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; Bebegram Toolbox. All rights reserved.</p>
+    </footer>
+
+    <div class="toast" id="toastMessage">클립보드에 정산 내역이 복사되었습니다.</div>
+
+    <script>
+        // 숫자 콤마 포맷팅 함수
+        function formatNumber(num) {
+            if (isNaN(num)) return "0";
+            return num.toLocaleString('ko-KR');
+        }
+
+        // 입력값에서 콤마 제거 후 숫자로 변환
+        function parseNum(str) {
+            if (!str) return 0;
+            const cleaned = String(str).replace(/,/g, '');
+            const val = parseFloat(cleaned);
+            return isNaN(val) ? 0 : val;
+        }
+
+        // 실시간 콤마 입력 처리
+        const commaInputs = ['distance', 'efficiency', 'oilPrice', 'tollFee', 'parkingFee'];
+        commaInputs.forEach(id => {
+            const input = document.getElementById(id);
+            input.addEventListener('input', function(e) {
+                let val = this.value.replace(/[^0-9.]/g, '');
+                // 소수점 여러 개 방지
+                const parts = val.split('.');
+                if (parts.length > 2) {
+                    val = parts[0] + '.' + parts.slice(1).join('');
+                }
+                if (parts[0]) {
+                    parts[0] = parseInt(parts[0], 10).toLocaleString('ko-KR');
+                    val = parts.join('.');
+                }
+                this.value = val;
+            });
+        });
+
+        // 계산하기 버튼 이벤트
+        document.getElementById('calcBtn').addEventListener('click', function() {
+            const distance = parseNum(document.getElementById('distance').value);
+            const efficiency = parseNum(document.getElementById('efficiency').value);
+            const oilPrice = parseNum(document.getElementById('oilPrice').value);
+            const tollFee = parseNum(document.getElementById('tollFee').value);
+            const parkingFee = parseNum(document.getElementById('parkingFee').value);
+            let totalPassengers = parseInt(document.getElementById('passengers').value, 10);
+
+            if (distance <= 0 || efficiency <= 0 || oilPrice <= 0) {
+                alert('주행거리, 평균연비, 리터당 유가를 올바르게 입력해주세요.');
+                return;
+            }
+
+            if (isNaN(totalPassengers) || totalPassengers < 1) {
+                totalPassengers = 1;
+                document.getElementById('passengers').value = 1;
+            }
+
+            const includeDriver = document.querySelector('input[name="includeDriver"]:checked').value;
+            const roundUnit = parseInt(document.getElementById('roundUnit').value, 10);
+
+            // 유류량 산출 (주행거리 / 연비)
+            const fuelAmount = distance / efficiency;
+            // 순수 유류비 산출
+            const fuelCost = fuelAmount * oilPrice;
+            // 부대비용 합계
+            const extraCost = tollFee + parkingFee;
+            // 총 비용
+            const totalCost = fuelCost + extraCost;
+
+            // 정산 인원 산정
+            // 포함: 총 인원
+            // 제외: 동승자 수 = 총 인원 - 1 (최소 1명 보정)
+            let splitCount = totalPassengers;
+            let targetText = `전체 ${totalPassengers명}`;
+            if (includeDriver === 'no') {
+                splitCount = Math.max(1, totalPassengers - 1);
+                targetText = `동승자 ${splitCount}명 (운전자 제외)`;
+            }
+
+            let perPerson = totalCost / splitCount;
+
+            // 절사 적용
+            if (roundUnit > 1) {
+                perPerson = Math.floor(perPerson / roundUnit) * roundUnit;
+            } else {
+                perPerson = Math.round(perPerson);
+            }
+
+            // 결과 DOM 반영
+            document.getElementById('perPersonResult').innerText = formatNumber(perPerson) + ' 원';
+            document.getElementById('resFuelAmount').innerText = fuelAmount.toFixed(2) + ' L';
+            document.getElementById('resFuelCost').innerText = formatNumber(Math.round(fuelCost)) + ' 원';
+            document.getElementById('resExtraCost').innerText = formatNumber(Math.round(extraCost)) + ' 원';
+            document.getElementById('resTotalCost').innerText = formatNumber(Math.round(totalCost)) + ' 원';
+            document.getElementById('resPeopleCount').innerText = targetText;
+
+            // 결과 영역 노출
+            const resultSection = document.getElementById('resultSection');
+            resultSection.style.display = 'block';
+            resultSection.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // 초기화 버튼 이벤트
+        document.getElementById('resetBtn').addEventListener('click', function() {
+            document.getElementById('distance').value = '';
+            document.getElementById('efficiency').value = '';
+            document.getElementById('oilPrice').value = '';
+            document.getElementById('tollFee').value = '0';
+            document.getElementById('parkingFee').value = '0';
+            document.getElementById('passengers').value = '4';
+            document.querySelector('input[name="includeDriver"][value="yes"]').checked = true;
+            document.getElementById('roundUnit').value = '100';
+            document.getElementById('resultSection').style.display = 'none';
+        });
+
+        // 복사 버튼 이벤트
+        document.getElementById('copyBtn').addEventListener('click', function() {
+            const perPerson = document.getElementById('perPersonResult').innerText;
+            const distance = document.getElementById('distance').value;
+            const totalCost = document.getElementById('resTotalCost').innerText;
+            const peopleCount = document.getElementById('resPeopleCount').innerText;
+
+            const textToCopy = `[자동차 주유비 및 카풀 정산 내역]
+- 총 주행거리: ${distance} km
+- 총 정산 비용: ${totalCost}
+- 정산 기준: ${peopleCount}
+- 1인당 부담금: ${perPerson}
+- 정산 일시: 현행 기준`;
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(textToCopy).then(() => {
+                    showToast();
+                }).catch(() => {
+                    fallbackCopyText(textToCopy);
+                });
+            } else {
+                fallbackCopyText(textToCopy);
+            }
+        });
+
+        function fallbackCopyText(text) {
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            textArea.style.position = "fixed";
+            textArea.style.top = "0";
+            textArea.style.left = "0";
+            textArea.style.opacity = "0";
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                showToast();
+            } catch (err) {
+                alert('텍스트 복사에 실패했습니다.');
+            }
+            document.body.removeChild(textArea);
+        }
+
+        function showToast() {
+            const toast = document.getElementById('toastMessage');
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
