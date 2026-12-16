@@ -2,6 +2,7 @@ import os
 import re
 import json
 import time
+from pathlib import Path
 from datetime import datetime
 from google import genai
 
@@ -13,6 +14,11 @@ CATEGORY = os.environ.get("TOOL_CATEGORY", "생활·부동산").strip()
 CUSTOM_SLUG = os.environ.get("TOOL_SLUG", "").strip()
 EDIT_INSTRUCTION = os.environ.get("EDIT_INSTRUCTION", "").strip()
 SITE_URL = "https://bebegram.com"
+
+FAVICON_TAGS = (
+    '  <link rel="icon" type="image/jpeg" href="/favicon.jpg">\n'
+    '  <link rel="apple-touch-icon" href="/favicon.jpg">'
+)
 
 if not API_KEY:
     raise ValueError("GEMINI_API_KEY 시크릿이 설정되지 않았습니다.")
@@ -32,6 +38,41 @@ EMOJI_PATTERN = re.compile(
 
 def strip_emojis(text: str) -> str:
     return EMOJI_PATTERN.sub("", text)
+
+
+def inject_favicon_to_html(html_text: str) -> str:
+    """단일 HTML 문자열에 파비콘 태그가 없으면 </head> 직전에 자동 삽입"""
+    if '/favicon.' in html_text or 'rel="icon"' in html_text or "rel='icon'" in html_text:
+        return html_text
+    if re.search(r'</head>', html_text, flags=re.IGNORECASE):
+        return re.sub(
+            r'(</head>)',
+            f'{FAVICON_TAGS}\n\\1',
+            html_text,
+            count=1,
+            flags=re.IGNORECASE,
+        )
+    return html_text
+
+
+def sync_favicon_all_existing_files(root_dir: str = "."):
+    """레포지토리 내 기존 모든 HTML 파일을 검사해 파비콘 일괄 삽입"""
+    updated_files = []
+    for html_path in Path(root_dir).rglob("*.html"):
+        if any(part.startswith(".") for part in html_path.parts):
+            continue
+
+        original = html_path.read_text(encoding="utf-8")
+        updated = inject_favicon_to_html(original)
+
+        if updated != original:
+            html_path.write_text(updated, encoding="utf-8")
+            updated_files.append(str(html_path))
+
+    if updated_files:
+        print(f"[Favicon 적용 완료] 총 {len(updated_files)}개 파일 업데이트: {updated_files}")
+    else:
+        print("[Favicon 확인] 모든 HTML 파일에 이미 파비콘이 적용되어 있습니다.")
 
 
 def call_gemini(prompt: str) -> str:
@@ -112,15 +153,14 @@ if is_edit_mode:
     if ADSENSE_ID not in html_code:
         html_code = html_code.replace("</head>", f"  {adsense_script}\n</head>")
 
+    html_code = inject_favicon_to_html(html_code)
+
     with open(existing_file, "w", encoding="utf-8") as f:
         f.write(html_code)
 
     print(f"[부분 수정 완료] {page_url} 업데이트 성공")
 
-else:
-    if not TOPIC:
-        raise ValueError("생성할 도구/게임 주제를 입력해 주세요.")
-
+elif TOPIC:
     meta_prompt = f"""
 다음 웹 유틸리티 주제에 맞는 SEO 메타 정보를 JSON 형식으로만 반환하세요.
 주제: {TOPIC}
@@ -169,7 +209,7 @@ else:
    - 이용 방법 및 입력 항목별 기준 안내
    - 산출 공식 및 참고 기준 데이터 표 (깔끔한 보더 스타일의 HTML `<table>`)
    - 자주 묻는 질문 (실무적인 FAQ 5개)
-5. `<head>` 안에 `<title>`, `<meta name="description">`, `<link rel="canonical" href="{page_url}">`, Open Graph 태그, FAQPage JSON-LD 구조화 데이터를 포함하세요. (JSON-LD와 메타태그에도 연도와 이모지는 절대 넣지 마세요.)
+5. `<head>` 안에 `<title>`, `<meta name="description">`, `<link rel="canonical" href="{page_url}">`, `<link rel="icon" type="image/jpeg" href="/favicon.jpg">`, Open Graph 태그, FAQPage JSON-LD 구조화 데이터를 포함하세요. (JSON-LD와 메타태그에도 연도와 이모지는 절대 넣지 마세요.)
 6. `<head>` 끝나기 직전에 정확히 `<!-- ADSENSE_SLOT -->` 주석을 한 줄 넣어주세요.
 7. 마크다운 코드블록(```html) 없이 순수하게 `<!DOCTYPE html>`로 시작해서 `</html>`로 끝나는 코드만 출력하세요.
 """
@@ -181,6 +221,8 @@ else:
         html_code = html_code.replace("<!-- ADSENSE_SLOT -->", adsense_script)
     else:
         html_code = html_code.replace("</head>", f"  {adsense_script}\n</head>")
+
+    html_code = inject_favicon_to_html(html_code)
 
     out_dir = os.path.join("tools", slug)
     os.makedirs(out_dir, exist_ok=True)
@@ -211,6 +253,12 @@ else:
         with open(index_path, "w", encoding="utf-8") as f:
             f.write(index_html)
 
+else:
+    print("[동기화 전용 모드] 새 도구 생성 없이 기존 HTML 파비콘 및 사이트맵만 일괄 갱신합니다.")
+
+# 기존 모든 HTML 파일에 파비콘 일괄 동기화
+sync_favicon_all_existing_files(".")
+
 with open("CNAME", "w", encoding="utf-8") as f:
     f.write("bebegram.com\n")
 
@@ -218,6 +266,10 @@ with open("ads.txt", "w", encoding="utf-8") as f:
     f.write(f"google.com, {PUB_RAW}, DIRECT, f08c47fec0942fa0\n")
 
 urls = [f"{SITE_URL}/"]
+for policy_page in ["privacy.html", "terms.html"]:
+    if os.path.exists(policy_page):
+        urls.append(f"{SITE_URL}/{policy_page}")
+
 if os.path.exists("tools"):
     for name in sorted(os.listdir("tools")):
         if os.path.exists(os.path.join("tools", name, "index.html")):
@@ -228,11 +280,12 @@ sitemap_items = "\n".join([
     f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{today}</lastmod>\n  </url>"
     for u in urls
 ])
-sitemap_xml = f"""<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="[http://www.sitemaps.org/schemas/sitemap/0.9](http://www.sitemaps.org/schemas/sitemap/0.9)">
-{sitemap_items}
-</urlset>
-"""
+sitemap_xml = (
+    '<?xml version="1.0" encoding="UTF-8"?>\n'
+    '<urlset xmlns="[http://www.sitemaps.org/schemas/sitemap/0.9](http://www.sitemaps.org/schemas/sitemap/0.9)">\n'
+    f'{sitemap_items}\n'
+    '</urlset>\n'
+)
 with open("sitemap.xml", "w", encoding="utf-8") as f:
     f.write(sitemap_xml)
 
