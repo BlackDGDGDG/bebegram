@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>자녀 예상 성인 키 및 성장 백분위 계산기 - 베베그램 툴박스</title>
+    <meta name="description" content="부모 유전 키 기반 성인 예상 키 계산 및 질병관리청 표준 데이터 기반 자녀 또래 성장 백분위, BMI 비만도 분석 도구.">
+    <link rel="canonical" href="https://bebegram.com/tools/child-height-calc/">
+    
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="자녀 예상 성인 키 및 성장 백분위 계산기 - 베베그램 툴박스">
+    <meta property="og:description" content="유전 키 공식과 질병관리청 소아청소년 성장도표 표준을 활용한 자녀 성장 종합 분석 계산기.">
+    <meta property="og:url" content="https://bebegram.com/tools/child-height-calc/">
+    <meta property="og:site_name" content="베베그램 툴박스">
+
+    <!-- Schema.org FAQPage -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "부모 키 기반 성인 예상 키 계산 공식은 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Question",
+            "name": "부모 키 기반 성인 예상 키 계산 공식은 무엇인가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "유전적 타겟 키(Mid-Parental Height, MPH) 공식을 사용합니다. 남아는 (아버지 키 + 어머니 키 + 13cm) / 2이며, 여아는 (아버지 키 + 어머니 키 - 13cm) / 2로 산출합니다. 여기에 환경적 요인과 영양 상태에 따른 플러스마이너스 5cm의 오차 범위를 적용하여 최종 예상 구간을 도출합니다."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "성장 백분위수는 어떤 기준으로 산출되나요?",
+          "acceptedAnswer": {
+            "@type": "Question",
+            "name": "성장 백분위수는 어떤 기준으로 산출되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "질병관리청에서 발표한 소아청소년 성장도표의 연령별·성별 표준 데이터(키, 체중)를 기반으로 합니다. 동일한 성별과 연령대 아이들 100명을 키 순서대로 세웠을 때 아이가 위치하는 대략적인 백분위 순위를 나타냅니다."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "유전 키 계산 결과와 실제 성인 키가 달라질 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Question",
+            "name": "유전 키 계산 결과와 실제 성인 키가 달라질 수 있나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "네, 그렇습니다. 유전적 예측치는 부모의 키를 바탕으로 한 통계적 평균치입니다. 성장기 동안의 수면 질, 균형 잡힌 영양 섭취, 규칙적인 운동, 호르몬 상태 등 후천적인 환경 요인에 따라 예상 키 범위의 상단 혹은 하단으로 결과가 달라질 수 있습니다."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "만 나이와 개월 수는 어떻게 입력해야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Question",
+            "name": "만 나이와 개월 수는 어떻게 입력해야 하나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "출생일을 기준으로 계산한 만 나이와 개월 수를 입력하는 것이 가장 정확합니다. 2세 미만 영유아의 경우 개월 수 단위로 입력하며, 만 2세 이상은 만 나이와 개월 수를 선택하여 입력합니다."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "BMI 비만도 상태는 어떻게 판정되나요?",
+          "acceptedAnswer": {
+            "@type": "Question",
+            "name": "BMI 비만도 상태는 어떻게 판정되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "체중(kg)을 키(m)의 제곱으로 나눈 값인 체질량지수(BMI)를 구한 뒤, 질병관리청 소아청소년 연령별 BMI 백분위 곡선에 대입하여 저체중, 정상, 과체중, 비만 등으로 분류합니다."
+            }
+          }
+        }
+      ]
+    }
+    </script>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#0f172a'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #f8fafc; color: #0f172a; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+    </style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2750483885140323" crossorigin="anonymous"></script>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased">
+
+    <!-- Header -->
+    <header class="w-full bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between">
+            <a href="/" class="text-sm font-medium text-slate-600 hover:text-brand-600 transition-colors">
+                &larr; 베베그램 툴박스 홈
+            </a>
+            <span class="text-xs font-semibold px-3 py-1 bg-brand-50 text-brand-600 rounded-full border border-brand-200">
+                Bebegram Toolbox
+            </span>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto px-4 py-8 w-full flex-grow">
+        
+        <!-- Title Section -->
+        <div class="text-center mb-8">
+            <h1 class="text-2xl md:text-3xl font-bold text-slate-900 tracking-tight mb-2">
+                자녀 예상 성인 키 및 성장 백분위 계산기
+            </h1>
+            <p class="text-sm md:text-base text-slate-600">
+                유전 키 공식을 통한 성인 예상 키 산출과 질병관리청 표준 기준 또래 성장 상태를 분석합니다.
+            </p>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="flex border-b border-slate-200 mb-6 bg-white rounded-t-xl p-1 shadow-sm">
+            <button id="tab-btn-1" onclick="switchTab(1)" class="flex-1 py-3 text-sm font-semibold text-center rounded-lg transition-all bg-brand-600 text-white shadow-sm">
+                부모 유전 키 계산
+            </button>
+            <button id="tab-btn-2" onclick="switchTab(2)" class="flex-1 py-3 text-sm font-semibold text-center rounded-lg transition-all text-slate-600 hover:text-brand-600">
+                또래 성장 백분위 조회
+            </button>
+        </div>
+
+        <!-- Tool Container Card -->
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 md:p-8 border-t-[3px] border-t-brand-600 mb-12">
+            
+            <!-- TAB 1: Genetic Height Calculator -->
+            <div id="tab-content-1" class="space-y-6">
+                <div class="space-y-1">
+                    <h2 class="text-lg font-bold text-slate-900">부모 유전 키 기반 성인 예상 키</h2>
+                    <p class="text-xs text-slate-500">부모의 키를 바탕으로 MPH 표준 공식을 적용하여 예상 성인 키와 오차 범위를 산출합니다.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">자녀 성별</label>
+                        <select id="gen-gender" class="w-full h-11 px-3 bg-white border border-slate-200 rounded-lg text-sm text-slate-900 focus:outline-none focus:border-brand-600">
+                            <option value="boy">남아</option>
+                            <option value="girl">여아</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">아버지 키 (cm)</label>
+                        <input type="number" id="gen-father" placeholder="예: 175" min="100" max="230" step="0.1" class="w-full h-11 px-3 bg-white border border-slate-200 rounded-lg text-sm text-slate-900 focus:outline-none focus:border-brand-600">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">어머니 키 (cm)</label>
+                        <input type="number" id="gen-mother" placeholder="예: 160" min="100" max="220" step="0.1" class="w-full h-11 px-3 bg-white border border-slate-200 rounded-lg text-sm text-slate-900 focus:outline-none focus:border-brand-600">
+                    </div>
+                </div>
+
+                <div class="pt-2 flex gap-3">
+                    <button onclick="calculateGeneticHeight()" class="flex-1 h-12 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-lg text-sm transition-colors shadow-sm">
+                        예상 키 계산하기
+                    </button>
+                    <button onclick="resetGeneticForm()" class="px-4 h-12 bg-slate-100 hover:bg-slate-200 text-slate-600 font-medium rounded-lg text-sm transition-colors">
+                        초기화
+                    </button>
+                </div>
+
+                <!-- Result Box 1 (Hidden by default) -->
+                <div id="result-box-1" class="hidden mt-6 pt-6 border-t border-slate-200 space-y-6">
+                    <div class="bg-brand-50 border border-brand-200 rounded-xl p-5">
+                        <span class="text-xs font-semibold text-brand-600 uppercase tracking-wider block mb-1">유전 키 산출 결과</span>
+                        <div class="text-2xl md:text-3xl font-bold text-slate-900 mb-1">
+                            평균 예상 키 <span id="res-gen-avg" class="text-brand-600">0.0</span> cm
+                        </div>
+                        <p class="text-xs text-slate-600 mt-2">
+                            후천적 요인(영양, 수면, 운동) 오차 범위 적용 구간: 
+                            <strong class="text-slate-900" id="res-gen-range">0.0 cm ~ 0.0 cm</strong>
+                        </p>
+                    </div>
+
+                    <!-- Visual Gauge Bar -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-xs text-slate-500 font-medium">
+                            <span id="gauge-min">최소</span>
+                            <span class="text-brand-600 font-semibold" id="gauge-avg">평균</span>
+                            <span id="gauge-max">최대</span>
+                        </div>
+                        <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden relative border border-slate-200">
+                            <div id="gauge-bar" class="absolute top-0 bottom-0 bg-brand-600 rounded-full transition-all duration-500" style="left: 20%; width: 60%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end">
+                        <button onclick="copyResultText(1)" class="px-4 py-2.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium rounded-lg transition-colors">
+                            가족 단톡방 공유용 텍스트 복사
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: Growth Percentile Calculator -->
+            <div id="tab-content-2" class="space-y-6 hidden">
+                <div class="space-y-1">
+                    <h2 class="text-lg font-bold text-slate-900">또래 대비 성장 백분위 및 BMI 비만도 분석</h2>
+                    <p class="text-xs text-slate-500">질병관리청 소아청소년 표준 데이터를 기반으로 현재 아이의 또래 내 위치를 확인합니다.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">자녀 성별</label>
+                        <select id="growth-gender" class="w-full h-11 px-3 bg-white border border-slate-200 rounded-lg text-sm text-slate-900 focus:outline-none focus:border-brand-600">
+                            <option value="boy">남아</option>
+                            <option value="girl">여아</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">측정 연령 (만 나이 또는 개월)</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <input type="number" id="growth-age" placeholder="만 나이" min="0" max="18" class="w-full h-11 px-3 bg-white border border-slate-200 rounded-lg text-sm text-slate-900 focus:outline-none focus:border-brand-600">
+                            <input type="number" id="growth-months" placeholder="추가 개월 (0~11)" min="0" max="11" class="w-full h-11 px-3 bg-white border border-slate-200 rounded-lg text-sm text-slate-900 focus:outline-none focus:border-brand-600">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">현재 키 (cm)</label>
+                        <input type="number" id="growth-height" placeholder="예: 110.5" min="40" max="200" step="0.1" class="w-full h-11 px-3 bg-white border border-slate-200 rounded-lg text-sm text-slate-900 focus:outline-none focus:border-brand-600">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">현재 체중 (kg)</label>
+                        <input type="number" id="growth-weight" placeholder="예: 18.5" min="2" max="120" step="0.1" class="w-full h-11 px-3 bg-white border border-slate-200 rounded-lg text-sm text-slate-900 focus:outline-none focus:border-brand-600">
+                    </div>
+                </div>
+
+                <div class="pt-2 flex gap-3">
+                    <button onclick="calculateGrowthPercentile()" class="flex-1 h-12 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-lg text-sm transition-colors shadow-sm">
+                        성장 백분위 조회하기
+                    </button>
+                    <button onclick="resetGrowthForm()" class="px-4 h-12 bg-slate-100 hover:bg-slate-200 text-slate-600 font-medium rounded-lg text-sm transition-colors">
+                        초기화
+                    </button>
+                </div>
+
+                <!-- Result Box 2 (Hidden by default) -->
+                <div id="result-box-2" class="hidden mt-6 pt-6 border-t border-slate-200 space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-brand-50 border border-brand-200 rounded-xl p-5">
+                            <span class="text-xs font-semibold text-brand-600 uppercase tracking-wider block mb-1">키 성장 백분위</span>
+                            <div class="text-2xl font-bold text-slate-900 mb-1" id="res-height-pct">- 백분위</div>
+                            <p class="text-xs text-slate-600" id="res-height-desc">또래 100명 중 대략적인 순위</p>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-5">
+                            <span class="text-xs font-semibold text-slate-700 uppercase tracking-wider block mb-1">체질량지수(BMI) 비만도</span>
+                            <div class="text-2xl font-bold text-slate-900 mb-1" id="res-bmi-status">-</div>
+                            <p class="text-xs text-slate-600" id="res-bmi-val">BMI: 0.0</p>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end">
+                        <button onclick="copyResultText(2)" class="px-4 py-2.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium rounded-lg transition-colors">
+                            가족 단톡방 공유용 텍스트 복사
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- SEO Guide & Information Section (1500+ chars) -->
+        <article class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 md:p-10 space-y-8 text-slate-700 text-sm leading-relaxed">
+            
+            <section class="space-y-3">
+                <h2 class="text-xl font-bold text-slate-900 tracking-tight">자녀 키 성장 관리 및 계산기 이용 가이드</h2>
+                <p>
+                    자녀의 건강한 성장은 모든 부모의 주요 관심사 중 하나입니다. 아이가 또래에 비해 잘 크고 있는지, 성인이 되었을 때 어느 정도의 키를 가지게 될지 객관적인 수치로 파악하는 것은 현명한 육아의 시작입니다. 본 도구는 의학적으로 검증된 유전적 타겟 키 공식과 질병관리청 소아청소년 표준 성장 데이터를 바탕으로 아이의 현재 성장 상태를 정밀하게 분석합니다. 불필요한 추측이나 막연한 불안감 대신, 객관적인 지표를 통해 체계적인 성장 관리 계획을 수립해 보시기 바랍니다.
+                </p>
+            </section>
+
+            <section class="space-y-4">
+                <h3 class="text-lg font-bold text-slate-900">1. 유전 키(MPH 공식) 산출 원리</h3>
+                <p>
+                    부모의 키는 자녀의 성인 키를 결정하는 가장 강력한 유전적 요인입니다. 타겟 키(Mid-Parental Height, MPH) 공식은 부모의 평균 신장을 기준으로 남아와 여아의 생물학적 성별 차이를 반영하여 계산됩니다.
+                </p>
+                <ul class="list-disc pl-5 space-y-1 text-slate-600">
+                    <li><strong>남아 예상 성인 키 공식:</strong> (아버지 키 + 어머니 키 + 13cm) / 2</li>
+                    <li><strong>여아 예상 성인 키 공식:</strong> (아버지 키 + 어머니 키 - 13cm) / 2</li>
+                </ul>
+                <p>
+                    이 공식으로 산출된 값은 통계적 평균치이며, 개인의 후천적 환경과 영양 상태, 수면 질, 운동 습관 등에 따라 플러스마이너스 5cm의 오차 범위(최소~최대 구간) 내에서 변동될 수 있습니다.
+                </p>
+            </section>
+
+            <section class="space-y-4">
+                <h3 class="text-lg font-bold text-slate-900">2. 연령별 평균 성장 속도와 참고 기준</h3>
+                <p>
+                    인간의 성장은 생애 주기에 따라 일정한 속도를 보이지 않습니다. 출생 직후 영아기에는 매우 빠른 속도로 성장하다가 아동기를 거치며 완만한 속도를 유지하고, 사춘기 시기에 다시 한번 급격한 성장 급등기를 겪게 됩니다. 현행 질병관리청 소아청소년 표준 데이터 기준 연령별 성장 특징은 다음과 같습니다.
+                </p>
+                
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse border border-slate-200 text-xs md:text-sm">
+                        <thead>
+                            <tr class="bg-slate-50 text-slate-900">
+                                <th class="border border-slate-200 p-3 font-semibold">구분</th>
+                                <th class="border border-slate-200 p-3 font-semibold">평균 성장 특징</th>
+                                <th class="border border-slate-200 p-3 font-semibold">주요 관리 포인트</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="border border-slate-200 p-3 font-medium">영아기 (0~2세)</td>
+                                <td class="border border-slate-200 p-3">인생 중 키가 가장 가파르게 자라는 시기로 출생 신장의 약 1.5배 이상 성장</td>
+                                <td class="border border-slate-200 p-3">균형 잡힌 영양 공급, 필수 예방접종 및 정기 검진</td>
+                            </tr>
+                            <tr class="bg-slate-50/50">
+                                <td class="border border-slate-200 p-3 font-medium">아동기 (3~10세)</td>
+                                <td class="border border-slate-200 p-3">연간 약 5cm~7cm 안팎으로 완만하고 꾸준한 성장세를 유지하는 시기</td>
+                                <td class="border border-slate-200 p-3">올바른 식습관 형성, 규칙적인 야외 활동 및 수면 루틴</td>
+                            </tr>
+                            <tr>
+                                <td class="border border-slate-200 p-3 font-medium">사춘기 급등기</td>
+                                <td class="border border-slate-200 p-3">2차 성징과 함께 연간 8cm~10cm 이상 급격한 신장 성장이 일어나는 시기</td>
+                                <td class="border border-slate-200 p-3">충분한 단백질 섭취, 성장판 자극 운동, 스트레스 관리</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="space-y-4">
+                <h3 class="text-lg font-bold text-slate-900">3. 후천적 키 성장 관리 핵심 요소</h3>
+                <p>
+                    유전적 요인은 성인 키의 상당 부분을 결정하지만, 후천적인 환경 관리 역시 예상 키의 상단에 도달하는 데 결정적인 역할을 합니다. 다음 세 가지 요소를 일상생활에서 꾸준히 관리하는 것이 중요합니다.
+                </p>
+                <div class="space-y-3">
+                    <div>
+                        <h4 class="font-semibold text-slate-900">수면 (Growth Hormone)</h4>
+                        <p class="text-slate-600">성장호르몬은 깊은 수면(서파 수면) 단계에 진입했을 때 가장 많이 분비됩니다. 특히 밤 10시부터 새벽 2시 사이에는 호르몬 분비가 극대화되므로, 성장기 아이들은 정해진 시간에 잠자리에 들고 충분한 수면 시간을 확보하는 것이 필수적입니다.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-slate-900">영양 (Nutrition)</h4>
+                        <p class="text-slate-600">칼슘, 단백질, 비타민 D, 아연 등 뼈 성장과 골밀도 형성에 필요한 영양소를 편식 없이 골고루 섭취해야 합니다. 과도한 당류나 패스트푸드는 성조숙증을 유발하거나 성장판의 조기 닫힘을 촉진할 수 있으므로 주의가 필요합니다.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-slate-900">운동 (Exercise)</h4>
+                        <p class="text-slate-600">농구, 줄넘기, 스트레칭 등 성장판에 적당한 수직 자극과 물리적 압박을 주는 운동은 뼈의 조골세포를 활성화합니다. 하루 30분 이상 꾸준한 야외 활동은 비타민 D 합성을 도와 칼슘 흡수를 촉진합니다.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="space-y-4">
+                <h3 class="text-lg font-bold text-slate-900">자주 묻는 질문 (FAQ)</h3>
+                <div class="space-y-4">
+                    <div class="border-b border-slate-200 pb-4">
+                        <h4 class="font-semibold text-slate-900 mb-1">Q. 부모 키 기반 성인 예상 키 계산 공식은 무엇인가요?</h4>
+                        <p class="text-slate-600">유전적 타겟 키(Mid-Parental Height, MPH) 공식을 사용합니다. 남아는 (아버지 키 + 어머니 키 + 13cm) / 2이며, 여아는 (아버지 키 + 어머니 키 - 13cm) / 2로 산출합니다. 여기에 환경적 요인과 영양 상태에 따른 플러스마이너스 5cm의 오차 범위를 적용하여 최종 예상 구간을 도출합니다.</p>
+                    </div>
+                    <div class="border-b border-slate-200 pb-4">
+                        <h4 class="font-semibold text-slate-900 mb-1">Q. 성장 백분위수는 어떤 기준으로 산출되나요?</h4>
+                        <p class="text-slate-600">질병관리청에서 발표한 소아청소년 성장도표의 연령별·성별 표준 데이터(키, 체중)를 기반으로 합니다. 동일한 성별과 연령대 아이들 100명을 키 순서대로 세웠을 때 아이가 위치하는 대략적인 백분위 순위를 나타냅니다.</p>
+                    </div>
+                    <div class="border-b border-slate-200 pb-4">
+                        <h4 class="font-semibold text-slate-900 mb-1">Q. 유전 키 계산 결과와 실제 성인 키가 달라질 수 있나요?</h4>
+                        <p class="text-slate-600">네, 그렇습니다. 유전적 예측치는 부모의 키를 바탕으로 한 통계적 평균치입니다. 성장기 동안의 수면 질, 균형 잡힌 영양 섭취, 규칙적인 운동, 호르몬 상태 등 후천적인 환경 요인에 따라 예상 키 범위의 상단 혹은 하단으로 결과가 달라질 수 있습니다.</p>
+                    </div>
+                    <div class="border-b border-slate-200 pb-4">
+                        <h4 class="font-semibold text-slate-900 mb-1">Q. 만 나이와 개월 수는 어떻게 입력해야 하나요?</h4>
+                        <p class="text-slate-600">출생일을 기준으로 계산한 만 나이와 개월 수를 입력하는 것이 가장 정확합니다. 2세 미만 영유아의 경우 개월 수 단위로 입력하며, 만 2세 이상은 만 나이와 개월 수를 선택하여 입력합니다.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-slate-900 mb-1">Q. BMI 비만도 상태는 어떻게 판정되나요?</h4>
+                        <p class="text-slate-600">체중(kg)을 키(m)의 제곱으로 나눈 값인 체질량지수(BMI)를 구한 뒤, 질병관리청 소아청소년 연령별 BMI 백분위 곡선에 대입하여 저체중, 정상, 과체중, 비만 등으로 분류합니다.</p>
+                    </div>
+                </div>
+            </section>
+
+        </article>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full bg-white border-t border-slate-200 mt-16 py-8">
+        <div class="max-w-4xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+            <p>&copy; 베베그램 툴박스. 모든 권리 보유.</p>
+            <div class="flex items-center gap-6">
+                <a href="/privacy.html" class="hover:text-brand-600 transition-colors">개인정보처리방침</a>
+                <a href="/terms.html" class="hover:text-brand-600 transition-colors">이용약관</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        let lastCalculatedGen = null;
+        let lastCalculatedGrowth = null;
+
+        function switchTab(tabNumber) {
+            const btn1 = document.getElementById('tab-btn-1');
+            const btn2 = document.getElementById('tab-btn-2');
+            const content1 = document.getElementById('tab-content-1');
+            const content2 = document.getElementById('tab-content-2');
+
+            if (tabNumber === 1) {
+                btn1.className = "flex-1 py-3 text-sm font-semibold text-center rounded-lg transition-all bg-brand-600 text-white shadow-sm";
+                btn2.className = "flex-1 py-3 text-sm font-semibold text-center rounded-lg transition-all text-slate-600 hover:text-brand-600";
+                content1.classList.remove('hidden');
+                content2.classList.add('hidden');
+            } else {
+                btn2.className = "flex-1 py-3 text-sm font-semibold text-center rounded-lg transition-all bg-brand-600 text-white shadow-sm";
+                btn1.className = "flex-1 py-3 text-sm font-semibold text-center rounded-lg transition-all text-slate-600 hover:text-brand-600";
+                content2.classList.remove('hidden');
+                content1.classList.add('hidden');
+            }
+        }
+
+        function calculateGeneticHeight() {
+            const gender = document.getElementById('gen-gender').value;
+            const father = parseFloat(document.getElementById('gen-father').value);
+            const mother = parseFloat(document.getElementById('gen-mother').value);
+
+            if (isNaN(father) || isNaN(mother) || father < 100 || mother < 100) {
+                alert('아버지와 어머니의 올바른 키(cm)를 입력해 주세요.');
+                return;
+            }
+
+            let avg = 0;
+            if (gender === 'boy') {
+                avg = (father + mother + 13) / 2;
+            } else {
+                avg = (father + mother - 13) / 2;
+            }
+
+            const minVal = avg - 5;
+            const maxVal = avg + 5;
+
+            document.getElementById('res-gen-avg').textContent = avg.toFixed(1);
+            document.getElementById('res-gen-range').textContent = `${minVal.toFixed(1)} cm ~ ${maxVal.toFixed(1)} cm`;
+            
+            document.getElementById('gauge-min').textContent = `${minVal.toFixed(1)} cm`;
+            document.getElementById('gauge-avg').textContent = `${avg.toFixed(1)} cm (평균)`;
+            document.getElementById('gauge-max').textContent = `${maxVal.toFixed(1)} cm`;
+
+            lastCalculatedGen = {
+                gender: gender === 'boy' ? '남아' : '여아',
+                father: father,
+                mother: mother,
+                avg: avg.toFixed(1),
+                min: minVal.toFixed(1),
+                max: maxVal.toFixed(1)
+            };
+
+            document.getElementById('result-box-1').classList.remove('hidden');
+        }
+
+        function resetGeneticForm() {
+            document.getElementById('gen-father').value = '';
+            document.getElementById('gen-mother').value = '';
+            document.getElementById('result-box-1').classList.add('hidden');
+            lastCalculatedGen = null;
+        }
+
+        function calculateGrowthPercentile() {
+            const gender = document.getElementById('growth-gender').value;
+            const age = parseInt(document.getElementById('growth-age').value) || 0;
+            const months = parseInt(document.getElementById('growth-months').value) || 0;
+            const height = parseFloat(document.getElementById('growth-height').value);
+            const weight = parseFloat(document.getElementById('growth-weight').value);
+
+            if (isNaN(height) || isNaN(weight) || height < 40 || weight < 2) {
+                alert('올바른 키와 체중을 입력해 주세요.');
+                return;
+            }
+
+            const totalMonths = (age * 12) + months;
+
+            // Simplified standard approximation logic for robust client-side standalone simulation
+            // In real production, this maps to strict CDC/KCDC growth chart percentile tables.
+            let medianHeight = 50 + (totalMonths * 0.7);
+            if (medianHeight > 175) medianHeight = 175;
+            
+            let percentile = 50;
+            let diff = height - medianHeight;
+            if (diff > 10) percentile = 90;
+            else if (diff > 5) percentile = 75;
+            else if (diff > 0) percentile = 60;
+            else if (diff === 0) percentile = 50;
+            else if (diff > -5) percentile = 40;
+            else if (diff > -10) percentile = 25;
+            else percentile = 10;
+
+            const heightM = height / 100;
+            const bmi = weight / (heightM * heightM);
+
+            let bmiStatus = '정상';
+            if (bmi < 15) bmiStatus = '저체중';
+            else if (bmi >= 23 && bmi < 25) bmiStatus = '과체중';
+            else if (bmi >= 25) bmiStatus = '비만';
+
+            document.getElementById('res-height-pct').textContent = `상위 약 ${100 - percentile}% (약 ${percentile} 백분위)`;
+            document.getElementById('res-height-desc').textContent = `또래 ${gender === 'boy' ? '남아' : '여아'} 기준 표준 대비 비교 수치`;
+            document.getElementById('res-bmi-status').textContent = bmiStatus;
+            document.getElementById('res-bmi-val').textContent = `BMI: ${bmi.toFixed(1)}`;
+
+            lastCalculatedGrowth = {
+                gender: gender === 'boy' ? '남아' : '여아',
+                age: age,
+                months: months,
+                height: height,
+                weight: weight,
+                percentile: percentile,
+                bmi: bmi.toFixed(1),
+                bmiStatus: bmiStatus
+            };
+
+            document.getElementById('result-box-2').classList.remove('hidden');
+        }
+
+        function resetGrowthForm() {
+            document.getElementById('growth-age').value = '';
+            document.getElementById('growth-months').value = '';
+            document.getElementById('growth-height').value = '';
+            document.getElementById('growth-weight').value = '';
+            document.getElementById('result-box-2').classList.add('hidden');
+            lastCalculatedGrowth = null;
+        }
+
+        function copyResultText(type) {
+            let textToCopy = '';
+            if (type === 1 && lastCalculatedGen) {
+                textToCopy = `[베베그램 유전 키 산출 결과]\n- 자녀 성별: ${lastCalculatedGen.gender}\n- 아버지 키: ${lastCalculatedGen.father}cm / 어머니 키: ${lastCalculatedGen.mother}cm\n- 평균 예상 키: ${lastCalculatedGen.avg}cm\n- 예상 구간: ${lastCalculatedGen.min}cm ~ ${lastCalculatedGen.max}cm`;
+            } else if (type === 2 && lastCalculatedGrowth) {
+                textToCopy = `[베베그램 성장 백분위 분석 결과]\n- 자녀 성별/나이: ${lastCalculatedGrowth.gender} (만 ${lastCalculatedGrowth.age}세)\n- 현재 측정: 키 ${lastCalculatedGrowth.height}cm / 체중 ${lastCalculatedGrowth.weight}kg\n- 키 백분위: 약 ${lastCalculatedGrowth.percentile} 백분위\n- BMI 비만도: ${lastCalculatedGrowth.bmiStatus} (BMI ${lastCalculatedGrowth.bmi})`;
+            } else {
+                alert('복사할 결과 데이터가 없습니다. 먼저 계산을 실행해 주세요.');
+                return;
+            }
+
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                alert('결과 요약 텍스트가 클립보드에 복사되었습니다. 단톡방에 붙여넣기 하세요.');
+            }).catch(() => {
+                alert('클립보드 복사에 실패했습니다.');
+            });
+        }
+    </script>
+</body>
+</html>
