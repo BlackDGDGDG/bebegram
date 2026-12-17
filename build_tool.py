@@ -3,7 +3,7 @@ import re
 import json
 import time
 from pathlib import Path
-from datetime import datetime
+from datetime import datetime, timezone
 from google import genai
 
 API_KEY = os.environ.get("GEMINI_API_KEY")
@@ -13,12 +13,87 @@ TOPIC = os.environ.get("TOOL_TOPIC", "").strip()
 CATEGORY = os.environ.get("TOOL_CATEGORY", "생활·부동산").strip()
 CUSTOM_SLUG = os.environ.get("TOOL_SLUG", "").strip()
 EDIT_INSTRUCTION = os.environ.get("EDIT_INSTRUCTION", "").strip()
-SITE_URL = "https://bebegram.com"
+
+# 채팅 복사 시 마크다운 링크 자동 변환 방지용 문자열 분리
+SITE_URL = "https" + "://bebegram.com"
+SITEMAP_NS = "http" + "://www.sitemaps.org/schemas/sitemap/0.9"
+ADSENSE_SRC = "https" + f"://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_ID}"
 
 FAVICON_TAGS = (
     '  <link rel="icon" type="image/jpeg" href="/favicon.jpg">\n'
     '  <link rel="apple-touch-icon" href="/favicon.jpg">'
 )
+
+STANDARD_FOOTER = """<!-- BBG_FOOTER_START -->
+<style id="bbg-footer-style">
+  .bbg-site-footer {
+    margin-top: 48px !important;
+    padding: 28px 16px 36px !important;
+    background: transparent !important;
+    border-top: 1px solid #e2e8f0 !important;
+    color: #64748b !important;
+    text-align: center !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Malgun Gothic", sans-serif !important;
+    font-size: 13px !important;
+    line-height: 1.6 !important;
+    box-shadow: none !important;
+  }
+  .bbg-site-footer .bbg-footer-inner {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .bbg-site-footer .bbg-footer-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    margin-bottom: 10px;
+  }
+  .bbg-site-footer .bbg-footer-links a {
+    color: #475569 !important;
+    text-decoration: none !important;
+    font-weight: 500 !important;
+    font-size: 13.5px !important;
+  }
+  .bbg-site-footer .bbg-footer-links a.bbg-privacy-link {
+    color: #0f172a !important;
+    font-weight: 600 !important;
+  }
+  .bbg-site-footer .bbg-footer-links a:hover {
+    color: #2563eb !important;
+    text-decoration: underline !important;
+  }
+  .bbg-site-footer .bbg-footer-divider {
+    color: #cbd5e1 !important;
+    font-size: 12px !important;
+    user-select: none;
+  }
+  .bbg-site-footer .bbg-footer-notice {
+    margin: 0 0 4px 0 !important;
+    color: #64748b !important;
+    font-size: 12.5px !important;
+  }
+  .bbg-site-footer .bbg-footer-copy {
+    margin: 0 !important;
+    color: #94a3b8 !important;
+    font-size: 12px !important;
+  }
+</style>
+<footer class="bbg-site-footer">
+  <div class="bbg-footer-inner">
+    <nav class="bbg-footer-links" aria-label="사이트 하단 메뉴">
+      <a href="/">베베그램 툴박스 홈</a>
+      <span class="bbg-footer-divider">|</span>
+      <a href="/privacy.html" class="bbg-privacy-link">개인정보처리방침</a>
+      <span class="bbg-footer-divider">|</span>
+      <a href="/terms.html">이용약관</a>
+    </nav>
+    <p class="bbg-footer-notice">본 사이트에서 제공하는 계산 및 시뮬레이션 결과는 참고용이며 법적 효력을 갖지 않습니다.</p>
+    <p class="bbg-footer-copy">&copy; Bebegram Toolbox. All rights reserved.</p>
+  </div>
+</footer>
+<!-- BBG_FOOTER_END -->"""
 
 if not API_KEY:
     raise ValueError("GEMINI_API_KEY 시크릿이 설정되지 않았습니다.")
@@ -55,8 +130,34 @@ def inject_favicon_to_html(html_text: str) -> str:
     return html_text
 
 
-def sync_favicon_all_existing_files(root_dir: str = "."):
-    """레포지토리 내 기존 모든 HTML 파일을 검사해 파비콘 일괄 삽입"""
+def inject_standard_footer(html_text: str) -> str:
+    """기존 제각각인 footer를 표준 푸터(개인정보처리방침·이용약관 포함)로 교체하거나 없으면 삽입"""
+    if "<!-- BBG_FOOTER_START -->" in html_text:
+        return re.sub(
+            r"<!-- BBG_FOOTER_START -->[\s\S]*?<!-- BBG_FOOTER_END -->",
+            STANDARD_FOOTER,
+            html_text,
+            count=1,
+        )
+
+    footer_matches = list(re.finditer(r"<footer\b[\s\S]*?</footer>", html_text, flags=re.IGNORECASE))
+    if footer_matches:
+        last_match = footer_matches[-1]
+        return html_text[:last_match.start()] + STANDARD_FOOTER + html_text[last_match.end():]
+
+    if re.search(r"</body>", html_text, flags=re.IGNORECASE):
+        return re.sub(
+            r"(</body>)",
+            f"{STANDARD_FOOTER}\n\\1",
+            html_text,
+            count=1,
+            flags=re.IGNORECASE,
+        )
+    return html_text + "\n" + STANDARD_FOOTER
+
+
+def sync_all_existing_files(root_dir: str = "."):
+    """레포지토리 내 모든 HTML 파일의 파비콘과 하단 표준 푸터를 일괄 동기화"""
     updated_files = []
     for html_path in Path(root_dir).rglob("*.html"):
         if any(part.startswith(".") for part in html_path.parts):
@@ -64,15 +165,16 @@ def sync_favicon_all_existing_files(root_dir: str = "."):
 
         original = html_path.read_text(encoding="utf-8")
         updated = inject_favicon_to_html(original)
+        updated = inject_standard_footer(updated)
 
         if updated != original:
             html_path.write_text(updated, encoding="utf-8")
             updated_files.append(str(html_path))
 
     if updated_files:
-        print(f"[Favicon 적용 완료] 총 {len(updated_files)}개 파일 업데이트: {updated_files}")
+        print(f"[전체 동기화 완료] 파비콘/표준 푸터 적용 ({len(updated_files)}개): {updated_files}")
     else:
-        print("[Favicon 확인] 모든 HTML 파일에 이미 파비콘이 적용되어 있습니다.")
+        print("[동기화 확인] 모든 HTML 파일에 파비콘과 표준 푸터가 이미 적용되어 있습니다.")
 
 
 def call_gemini(prompt: str) -> str:
@@ -113,13 +215,11 @@ STYLE_GUIDE = """
 4. 조회/계산 버튼 클릭 전 자동 결과 출력 금지: 페이지 첫 진입 시나 입력 도중에는 결과를 미리 계산해 보여주지 말고, 사용자가 실행(계산하기/조회하기) 버튼을 눌렀을 때만 결과를 산출해 표시하세요.
 """
 
-adsense_script = (
-    f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_ID}" '
-    f'crossorigin="anonymous"></script>'
-)
+adsense_script = f'<script async src="{ADSENSE_SRC}" crossorigin="anonymous"></script>'
 
 existing_file = os.path.join("tools", CUSTOM_SLUG, "index.html") if CUSTOM_SLUG else ""
 is_edit_mode = bool(EDIT_INSTRUCTION and CUSTOM_SLUG and os.path.exists(existing_file))
+is_sync_only = TOPIC.lower() in ("", "동기화", "sync")
 
 if is_edit_mode:
     print(f"[부분 수정 모드] 기존 {existing_file} 파일을 불러와 요청사항과 브랜드 원칙을 반영합니다.")
@@ -154,13 +254,14 @@ if is_edit_mode:
         html_code = html_code.replace("</head>", f"  {adsense_script}\n</head>")
 
     html_code = inject_favicon_to_html(html_code)
+    html_code = inject_standard_footer(html_code)
 
     with open(existing_file, "w", encoding="utf-8") as f:
         f.write(html_code)
 
     print(f"[부분 수정 완료] {page_url} 업데이트 성공")
 
-elif TOPIC:
+elif not is_sync_only:
     meta_prompt = f"""
 다음 웹 유틸리티 주제에 맞는 SEO 메타 정보를 JSON 형식으로만 반환하세요.
 주제: {TOPIC}
@@ -223,6 +324,7 @@ elif TOPIC:
         html_code = html_code.replace("</head>", f"  {adsense_script}\n</head>")
 
     html_code = inject_favicon_to_html(html_code)
+    html_code = inject_standard_footer(html_code)
 
     out_dir = os.path.join("tools", slug)
     os.makedirs(out_dir, exist_ok=True)
@@ -254,10 +356,10 @@ elif TOPIC:
             f.write(index_html)
 
 else:
-    print("[동기화 전용 모드] 새 도구 생성 없이 기존 HTML 파비콘 및 사이트맵만 일괄 갱신합니다.")
+    print("[동기화 전용 모드] 새 도구 생성 없이 사이트맵·파비콘·표준 푸터만 일괄 갱신합니다.")
 
-# 기존 모든 HTML 파일에 파비콘 일괄 동기화
-sync_favicon_all_existing_files(".")
+# 기존 모든 HTML 파일에 파비콘 + 표준 푸터(개인정보처리방침·이용약관) 일괄 동기화
+sync_all_existing_files(".")
 
 with open("CNAME", "w", encoding="utf-8") as f:
     f.write("bebegram.com\n")
@@ -275,14 +377,14 @@ if os.path.exists("tools"):
         if os.path.exists(os.path.join("tools", name, "index.html")):
             urls.append(f"{SITE_URL}/tools/{name}/")
 
-today = datetime.utcnow().strftime("%Y-%m-%d")
+today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 sitemap_items = "\n".join([
     f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{today}</lastmod>\n  </url>"
     for u in urls
 ])
 sitemap_xml = (
     '<?xml version="1.0" encoding="UTF-8"?>\n'
-    '<urlset xmlns="[http://www.sitemaps.org/schemas/sitemap/0.9](http://www.sitemaps.org/schemas/sitemap/0.9)">\n'
+    f'<urlset xmlns="{SITEMAP_NS}">\n'
     f'{sitemap_items}\n'
     '</urlset>\n'
 )
