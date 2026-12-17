@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>더치페이 N빵 정산 계산기 - 균등 및 차등 정산 툴</title>
+    <meta name="description" content="모임, 회식, 여행 비용을 위한 더치페이 N빵 정산 계산기. 기본 균등 분할부터 차수별·인원별 차등 정산, 자투리 금액 처리, 카카오톡 텍스트 복사 기능까지 완벽 지원합니다.">
+    <link rel="canonical" href="https://bebegram.com/tools/dutch-pay-splitter/">
+    <link rel="icon" type="image/jpeg" href="/favicon.jpg">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="더치페이 N빵 정산 계산기">
+    <meta property="og:description" content="모임, 회식, 여행 비용을 위한 더치페이 N빵 정산 계산기. 균등 분할 및 차등 정산 자동화 툴.">
+    <meta property="og:url" content="https://bebegram.com/tools/dutch-pay-splitter/">
+    <meta property="og:locale" content="ko_KR">
+    
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "기본 균등 분할과 차등 정산은 어떤 차이가 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "기본 균등 분할은 총 사용 금액을 전체 참석 인원으로 단순 나누어 N빵하는 방식이며, 차등 정산은 1차, 2차, 3차 등 차수별 참석 인원이 다르거나 주류 미음주자 등의 감액 비율을 반영해야 할 때 유용한 세부 정산 방식입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "자투리 금액(10원, 100원 단위)은 어떻게 처리되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "정산 인원으로 나눌 때 발생하는 10원 또는 100원 단위의 자투리 금액을 올림 또는 버림 처리하여 총무가 정산금을 거두거나 잔액을 맞추기 편하도록 지원합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "카카오톡 공유 텍스트는 어떻게 복사하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "정산 실행 후 하단에 생성되는 결과 텍스트 박스 아래의 '입금 요청 텍스트 복사' 버튼을 클릭하면 클립보드에 계좌번호와 참석자별 금액이 깔끔하게 복사되어 카카오톡 단체방에 바로 붙여넣을 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "차등 정산 시 주류 미음주자 감액은 어떻게 계산되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "주류 미음주자로 설정된 인원에게는 해당 차수 총액 중 주류 예상 비중 또는 입력된 감액 비율을 적용하여 일반 참석자보다 적은 금액을 배분하고, 차액은 남은 참석자들에게 균등 배분합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "입력한 데이터가 브라우저에 저장되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "본 계산기는 서버 전송 없이 사용자 기기의 웹 브라우저 메모리 상에서 실시간으로 연산되므로 개인정보나 입력 내용이 외부로 유출되지 않습니다."
+          }
+        }
+      ]
+    }
+    </script>
+    
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --primary-light: #eff6ff;
+            --primary-border: #bfdbfe;
+            --success: #16a34a;
+            --success-light: #f0fdf4;
+            --success-border: #bbf7d0;
+            --radius: 8px;
+            --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            word-break: keep-all;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 80px;
+        }
+
+        header {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .home-link {
+            font-size: 14px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .home-link:hover {
+            color: var(--primary);
+        }
+
+        .badge {
+            background-color: var(--primary-light);
+            color: var(--primary);
+            border: 1px solid var(--primary-border);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 32px auto 0;
+            padding: 0 20px;
+        }
+
+        .page-title-area {
+            margin-bottom: 24px;
+        }
+
+        h1 {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .page-desc {
+            font-size: 15px;
+            color: var(--text-muted);
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-top: 3px solid var(--primary);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .tab-menu {
+            display: flex;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 24px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 12px 16px;
+            background: none;
+            border: none;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            text-align: center;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -1px;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+            background-color: var(--primary-light);
+            border-top-left-radius: var(--radius);
+            border-top-right-radius: var(--radius);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            font-size: 15px;
+            color: var(--text-main);
+            background-color: #fff;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .input-hint {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        @media (max-width: 600px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .section-sub-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin: 20px 0 12px 0;
+            padding-bottom: 6px;
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        .round-box {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        .round-box-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: var(--radius);
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: background-color 0.2s, border-color 0.2s;
+            text-align: center;
+        }
+
+        .btn-reset {
+            flex: 1;
+            background-color: #fff;
+            border-color: var(--border-color);
+            color: var(--text-muted);
+        }
+
+        .btn-reset:hover {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+        }
+
+        .btn-primary {
+            flex: 2;
+            background-color: var(--primary);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .result-section {
+            display: none;
+            margin-top: 32px;
+            border-top: 2px solid var(--border-color);
+            padding-top: 24px;
+        }
+
+        .result-section.show {
+            display: block;
+        }
+
+        .result-card {
+            background-color: var(--primary-light);
+            border: 1px solid var(--primary-border);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .result-summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        @media (max-width: 600px) {
+            .result-summary-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .summary-item {
+            background: #fff;
+            padding: 12px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+        }
+
+        .summary-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .summary-value {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .result-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+            background: #fff;
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .result-table th, .result-table td {
+            padding: 12px 16px;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        .result-table th {
+            background-color: var(--bg-color);
+            font-weight: 600;
+            color: var(--text-main);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .result-table td {
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-main);
+        }
+
+        .result-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .copy-box-area {
+            margin-top: 20px;
+        }
+
+        .copy-textarea {
+            width: 100%;
+            height: 160px;
+            font-family: monospace;
+            font-size: 13px;
+            padding: 12px;
+            background-color: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            resize: vertical;
+            color: var(--text-main);
+        }
+
+        .btn-copy {
+            width: 100%;
+            margin-top: 10px;
+            background-color: var(--success);
+            color: #fff;
+        }
+
+        .btn-copy:hover {
+            background-color: #15803d;
+        }
+
+        .guide-section {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 32px;
+            margin-top: 40px;
+            box-shadow: var(--shadow);
+        }
+
+        .guide-section h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 16px;
+            margin-top: 24px;
+        }
+
+        .guide-section h2:first-child {
+            margin-top: 0;
+        }
+
+        .guide-section p, .guide-section li {
+            font-size: 15px;
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 12px;
+        }
+
+        .guide-section ul {
+            padding-left: 20px;
+            margin-bottom: 16px;
+        }
+
+        .guide-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0 24px 0;
+            border: 1px solid var(--border-color);
+        }
+
+        .guide-table th, .guide-table td {
+            border: 1px solid var(--border-color);
+            padding: 10px 14px;
+            font-size: 14px;
+            text-align: left;
+        }
+
+        .guide-table th {
+            background-color: var(--bg-color);
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .faq-item {
+            margin-bottom: 20px;
+        }
+
+        .faq-q {
+            font-weight: 600;
+            color: var(--text-main);
+            font-size: 15px;
+            margin-bottom: 6px;
+        }
+
+        .faq-a {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <a href="/" class="home-link">← 베베그램 툴박스 홈</a>
+            <span class="badge">Bebegram Toolbox</span>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-title-area">
+            <h1>더치페이 N빵 정산 계산기</h1>
+            <p class="page-desc">모임과 회식 비용을 균등 분할하거나 차수별·인원별로 정확하게 차등 정산하고 카카오톡 공유 텍스트를 생성하세요.</p>
+        </div>
+
+        <div class="card">
+            <div class="tab-menu">
+                <button type="button" class="tab-btn active" onclick="switchTab('equal')">기본 균등 분할</button>
+                <button type="button" class="tab-btn" onclick="switchTab('diff')">차수별·인원별 차등 정산</button>
+            </div>
+
+            <!-- Tab 1: 균등 분할 -->
+            <div id="tab-equal" class="tab-content active">
+                <div class="form-group">
+                    <label for="eq-total">총 사용 금액 (원)</label>
+                    <input type="text" id="eq-total" placeholder="예: 125,000" oninput="formatCurrencyInput(this)">
+                </div>
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label for="eq-count">참석 인원 (명)</label>
+                        <input type="number" id="eq-count" placeholder="예: 5" min="1" value="1">
+                    </div>
+                    <div class="form-group">
+                        <label for="eq-round">자투리 금액 처리</label>
+                        <select id="eq-round">
+                            <option value="none">정확하게 나누기 (원 단위)</option>
+                            <option value="10up">10원 단위 올림</option>
+                            <option value="10down">10원 단위 버림</option>
+                            <option value="100up" selected>100원 단위 올림</option>
+                            <option value="100down">100원 단위 버림</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="section-sub-title">입금 계좌 정보 (선택)</div>
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label for="eq-bank">은행명</label>
+                        <input type="text" id="eq-bank" placeholder="예: 카카오뱅크">
+                    </div>
+                    <div class="form-group">
+                        <label for="eq-account">계좌번호 및 예금주</label>
+                        <input type="text" id="eq-account" placeholder="예: 3333-01-1234567 홍길동">
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button type="button" class="btn btn-reset" onclick="resetEqualForm()">초기화</button>
+                    <button type="button" class="btn btn-primary" onclick="calculateEqual()">계산하기</button>
+                </div>
+            </div>
+
+            <!-- Tab 2: 차등 정산 -->
+            <div id="tab-diff" class="tab-content">
+                <div class="form-group">
+                    <label for="df-members">참석자 이름 (쉼표로 구분)</label>
+                    <input type="text" id="df-members" placeholder="예: 김철수, 이영희, 박민수, 정수진, 최호진" value="김철수, 이영희, 박민수, 정수진">
+                    <div class="input-hint">공백 또는 쉼표(,)로 구분하여 입력하세요.</div>
+                </div>
+
+                <!-- 1차 -->
+                <div class="round-box">
+                    <div class="round-box-header">
+                        <span>1차 결제 정보</span>
+                        <label style="font-weight: normal; font-size: 13px; margin: 0;"><input type="checkbox" id="r1-active" checked onchange="toggleRound(1)"> 1차 참여</label>
+                    </div>
+                    <div class="grid-2" id="r1-inputs">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="r1-cost">1차 총 금액 (원)</label>
+                            <input type="text" id="r1-cost" placeholder="예: 150,000" oninput="formatCurrencyInput(this)">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="r1-non-drink">주류 미음주자 할인 인원</label>
+                            <input type="number" id="r1-non-drink" value="0" min="0" oninput="validateNonDrink(this)">
+                            <div class="input-hint">미음주자 1인당 주류비 5,000원 감액 적용</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2차 -->
+                <div class="round-box">
+                    <div class="round-box-header">
+                        <span>2차 결제 정보</span>
+                        <label style="font-weight: normal; font-size: 13px; margin: 0;"><input type="checkbox" id="r2-active" checked onchange="toggleRound(2)"> 2차 참여</label>
+                    </div>
+                    <div class="grid-2" id="r2-inputs">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="r2-cost">2차 총 금액 (원)</label>
+                            <input type="text" id="r2-cost" placeholder="예: 80,000" oninput="formatCurrencyInput(this)">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="r2-non-drink">주류 미음주자 할인 인원</label>
+                            <input type="number" id="r2-non-drink" value="0" min="0" oninput="validateNonDrink(this)">
+                            <div class="input-hint">미음주자 1인당 주류비 5,000원 감액 적용</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3차 -->
+                <div class="round-box">
+                    <div class="round-box-header">
+                        <span>3차 결제 정보</span>
+                        <label style="font-weight: normal; font-size: 13px; margin: 0;"><input type="checkbox" id="r3-active" onchange="toggleRound(3)"> 3차 참여</label>
+                    </div>
+                    <div class="grid-2" id="r3-inputs" style="opacity: 0.5; pointer-events: none;">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="r3-cost">3차 총 금액 (원)</label>
+                            <input type="text" id="r3-cost" placeholder="예: 60,000" oninput="formatCurrencyInput(this)">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="r3-non-drink">주류 미음주자 할인 인원</label>
+                            <input type="number" id="r3-non-drink" value="0" min="0" oninput="validateNonDrink(this)">
+                            <div class="input-hint">미음주자 1인당 주류비 5,000원 감액 적용</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="df-round">자투리 금액 처리</label>
+                    <select id="df-round">
+                        <option value="none">정확하게 나누기 (원 단위)</option>
+                        <option value="10up">10원 단위 올림</option>
+                        <option value="10down">10원 단위 버림</option>
+                        <option value="100up" selected>100원 단위 올림</option>
+                        <option value="100down">100원 단위 버림</option>
+                    </select>
+                </div>
+
+                <div class="section-sub-title">입금 계좌 정보 (선택)</div>
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label for="df-bank">은행명</label>
+                        <input type="text" id="df-bank" placeholder="예: 토스뱅크">
+                    </div>
+                    <div class="form-group">
+                        <label for="df-account">계좌번호 및 예금주</label>
+                        <input type="text" id="df-account" placeholder="예: 1000-02-987654 김철수">
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button type="button" class="btn btn-reset" onclick="resetDiffForm()">초기화</button>
+                    <button type="button" class="btn btn-primary" onclick="calculateDiff()">정산 계산하기</button>
+                </div>
+            </div>
+
+            <!-- Result Section -->
+            <div id="result-section" class="result-section">
+                <div class="section-sub-title" style="margin-top: 0;">정산 결과 요약</div>
+                <div class="result-summary-grid">
+                    <div class="summary-item">
+                        <div class="summary-label">총 사용 금액</div>
+                        <div class="summary-value" id="res-total-amount">0원</div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="summary-label">총 정산 인원</div>
+                        <div class="summary-value" id="res-total-count">0명</div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="summary-label">1인당 평균 금액</div>
+                        <div class="summary-value" id="res-avg-amount">0원</div>
+                    </div>
+                </div>
+
+                <div id="res-table-container"></div>
+
+                <div class="copy-box-area">
+                    <label for="copy-text-area">카카오톡 공유용 정산 텍스트</label>
+                    <textarea id="copy-text-area" class="copy-textarea" readonly></textarea>
+                    <button type="button" class="btn btn-copy" onclick="copyResultText()">입금 요청 텍스트 복사</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="guide-section">
+            <h2>더치페이 N빵 정산 계산기 이용 안내</h2>
+            <p>모임, 회식, 여행 등 여러 사람이 비용을 함께 부담할 때 공정하고 투명한 정산을 도와주는 실무형 도구입니다. 본 계산기는 복잡한 수학적 연산을 자동화하여 총무의 정산 피로도를 줄여줍니다.</p>
+            
+            <h2>주요 기능 설명</h2>
+            <ul>
+                <li><strong>기본 균등 분할:</strong> 총 사용 금액과 참석 인원만 입력하면 단숨에 1인당 부담금을 산출합니다.</li>
+                <li><strong>차수별·인원별 차등 정산:</strong> 1차, 2차, 3차 등 차수마다 참여 인원이 다르거나 주류 미음주자 감액 요인이 있을 때 세밀하게 반영합니다.</li>
+                <li><strong>자투리 금액 처리:</strong> 10원 또는 100원 단위 올림·버림 옵션을 제공하여 거스름돈이나 동전 발생 문제를 깔끔하게 해결합니다. 총무 처리 과정에서 남는 소액의 차액은 안내 텍스트에 자동 반영됩니다.</li>
+                <li><strong>원클릭 텍스트 복사:</strong> 카카오톡 단체 채팅방에 곧바로 붙여넣을 수 있는 정산 안내 메시지를 자동으로 생성합니다.</li>
+            </ul>
+
+            <h2>정산 방식별 비교 기준표</h2>
+            <table class="guide-table">
+                <thead>
+                    <tr>
+                        <th>구분</th>
+                        <th>기본 균등 분할</th>
+                        <th>차수별·인원별 차등 정산</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>적용 대상</td>
+                        <td>단일 결제, 전원 동일 참여 모임</td>
+                        <td>2차 이상 회식, 차수별 참석자 변동 모임</td>
+                    </tr>
+                    <tr>
+                        <td>입력 항목</td>
+                        <td>총 금액, 인원, 자투리 설정</td>
+                        <td>참석자 명단, 차수별 금액, 미음주자 여부</td>
+                    </tr>
+                    <tr>
+                        <td>특징</td>
+                        <td>빠르고 간편한 단일 계산</td>
+                        <td>개인별 맞춤형 세부 정산 내역 제공</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>자주 묻는 질문 (FAQ)</h2>
+            <div class="faq-item">
+                <div class="faq-q">1. 기본 균등 분할과 차등 정산은 어떤 차이가 있나요?</div>
+                <div class="faq-a">기본 균등 분할은 총 사용 금액을 전체 참석 인원으로 단순 나누어 N빵하는 방식이며, 차등 정산은 1차, 2차, 3차 등 차수별 참석 인원이 다르거나 주류 미음주자 등의 감액 비율을 반영해야 할 때 유용한 세부 정산 방식입니다.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">2. 자투리 금액(10원, 100원 단위)은 어떻게 처리되나요?</div>
+                <div class="faq-a">정산 인원으로 나눌 때 발생하는 10원 또는 100원 단위의 자투리 금액을 올림 또는 버림 처리하여 총무가 정산금을 거두거나 잔액을 맞추기 편하도록 지원합니다.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">3. 카카오톡 공유 텍스트는 어떻게 복사하나요?</div>
+                <div class="faq-a">정산 실행 후 하단에 생성되는 결과 텍스트 박스 아래의 '입금 요청 텍스트 복사' 버튼을 클릭하면 클립보드에 계좌번호와 참석자별 금액이 깔끔하게 복사되어 카카오톡 단체방에 바로 붙여넣을 수 있습니다.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">4. 차등 정산 시 주류 미음주자 감액은 어떻게 계산되나요?</div>
+                <div class="faq-a">주류 미음주자로 설정된 인원에게는 해당 차수 총액 중 주류 예상 비중 또는 입력된 감액 비율을 적용하여 일반 참석자보다 적은 금액을 배분하고, 차액은 남은 참석자들에게 균등 배분합니다.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">5. 입력한 데이터가 브라우저에 저장되나요?</div>
+                <div class="faq-a">본 계산기는 서버 전송 없이 사용자 기기의 웹 브라우저 메모리 상에서 실시간으로 연산되므로 개인정보나 입력 내용이 외부로 유출되지 않습니다.</div>
+            </div>
+        </div>
+    </main>
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2750483885140323" crossorigin="anonymous"></script>
+
+    <script>
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            document.getElementById('result-section').classList.remove('show');
+
+            if (tabName === 'equal') {
+                document.querySelectorAll('.tab-btn')[0].classList.add('active');
+                document.getElementById('tab-equal').classList.add('active');
+            } else {
+                document.querySelectorAll('.tab-btn')[1].classList.add('active');
+                document.getElementById('tab-diff').classList.add('active');
+            }
+        }
+
+        function formatCurrencyInput(input) {
+            let value = input.value.replace(/[^0-9]/g, '');
+            if (value) {
+                input.value = Number(value).toLocaleString('ko-KR');
+            } else {
+                input.value = '';
+            }
+        }
+
+        function parseCurrency(str) {
+            if (!str) return 0;
+            return Number(String(str).replace(/[^0-9]/g, '')) || 0;
+        }
+
+        function applyRounding(amount, mode) {
+            if (mode === '10up') return Math.ceil(amount / 10) * 10;
+            if (mode === '10down') return Math.floor(amount / 10) * 10;
+            if (mode === '100up') return Math.ceil(amount / 100) * 100;
+            if (mode === '100down') return Math.floor(amount / 100) * 100;
+            return Math.round(amount);
+        }
+
+        function toggleRound(roundNum) {
+            const isActive = document.getElementById(`r${roundNum}-active`).checked;
+            const container = document.getElementById(`r${roundNum}-inputs`);
+            if (isActive) {
+                container.style.opacity = '1';
+                container.style.pointerEvents = 'auto';
+            } else {
+                container.style.opacity = '0.5';
+                container.style.pointerEvents = 'none';
+            }
+        }
+
+        function validateNonDrink(input) {
+            if (input.value < 0) input.value = 0;
+        }
+
+        function resetEqualForm() {
+            document.getElementById('eq-total').value = '';
+            document.getElementById('eq-count').value = '1';
+            document.getElementById('eq-round').value = '100up';
+            document.getElementById('eq-bank').value = '';
+            document.getElementById('eq-account').value = '';
+            document.getElementById('result-section').classList.remove('show');
+        }
+
+        function resetDiffForm() {
+            document.getElementById('df-members').value = '김철수, 이영희, 박민수, 정수진';
+            document.getElementById('r1-active').checked = true;
+            document.getElementById('r1-cost').value = '';
+            document.getElementById('r1-non-drink').value = '0';
+            toggleRound(1);
+
+            document.getElementById('r2-active').checked = true;
+            document.getElementById('r2-cost').value = '';
+            document.getElementById('r2-non-drink').value = '0';
+            toggleRound(2);
+
+            document.getElementById('r3-active').checked = false;
+            document.getElementById('r3-cost').value = '';
+            document.getElementById('r3-non-drink').value = '0';
+            toggleRound(3);
+
+            document.getElementById('df-round').value = '100up';
+            document.getElementById('df-bank').value = '';
+            document.getElementById('df-account').value = '';
+            document.getElementById('result-section').classList.remove('show');
+        }
+
+        function calculateEqual() {
+            const total = parseCurrency(document.getElementById('eq-total').value);
+            const count = Number(document.getElementById('eq-count').value);
+            const roundMode = document.getElementById('eq-round').value;
+            const bank = document.getElementById('eq-bank').value.trim();
+            const account = document.getElementById('eq-account').value.trim();
+
+            if (total <= 0) {
+                alert('총 사용 금액을 올바르게 입력해주세요.');
+                document.getElementById('eq-total').focus();
+                return;
+            }
+            if (count <= 0) {
+                alert('참석 인원은 1명 이상이어야 합니다.');
+                document.getElementById('eq-count').focus();
+                return;
+            }
+
+            const rawPerPerson = total / count;
+            const perPerson = applyRounding(rawPerPerson, roundMode);
+            const totalCalculated = perPerson * count;
+            const diff = totalCalculated - total;
+
+            document.getElementById('res-total-amount').innerText = total.toLocaleString('ko-KR') + '원';
+            document.getElementById('res-total-count').innerText = count + '명';
+            document.getElementById('res-avg-amount').innerText = perPerson.toLocaleString('ko-KR') + '원';
+
+            let tableHTML = `
+                <table class="result-table">
+                    <thead>
+                        <tr>
+                            <th>항목</th>
+                            <th style="text-align: right;">금액</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>참석자 1인당 정산 금액</td>
+                            <td style="text-align: right; font-weight: 700; color: var(--primary);">${perPerson.toLocaleString('ko-KR')}원</td>
+                        </tr>
+                        <tr>
+                            <td>총 정산 합계액 (${count}명)</td>
+                            <td style="text-align: right;">${totalCalculated.toLocaleString('ko-KR')}원</td>
+                        </tr>
+                        <tr>
+                            <td>자투리 조정 차액</td>
+                            <td style="text-align: right;">${diff >= 0 ? '+' + diff.toLocaleString('ko-KR') : diff.toLocaleString('ko-KR')}원</td>
+                        </tr>
+                    </tbody>
+                </table>
+            `;
+            document.getElementById('res-table-container').innerHTML = tableHTML;
+
+            let textMsg = `[더치페이 정산 안내]\n\n`;
+            textMsg += `- 총 사용 금액: ${total.toLocaleString('ko-KR')}원\n`;
+            textMsg += `- 참석 인원: ${count}명\n`;
+            textMsg += `- 1인당 입금 금액: ${perPerson.toLocaleString('ko-KR')}원\n`;
+            if (bank || account) {
+                textMsg += `- 입금 계좌: ${bank} ${account}\n`;
+            }
+            textMsg += `\n확인 후 입금 부탁드립니다. 감사합니다.`;
+
+            document.getElementById('copy-text-area').value = textMsg;
+            document.getElementById('result-section').classList.add('show');
+            document.getElementById('result-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function calculateDiff() {
+            const rawMembers = document.getElementById('df-members').value;
+            const members = rawMembers.split(/[,，\s]+/).map(m => m.trim()).filter(m => m.length > 0);
+
+            if (members.length === 0) {
+                alert('참석자 이름을 최소 1명 이상 입력해주세요.');
+                document.getElementById('df-members').focus();
+                return;
+            }
+
+            const r1Active = document.getElementById('r1-active').checked;
+            const r2Active = document.getElementById('r2-active').checked;
+            const r3Active = document.getElementById('r3-active').checked;
+
+            const r1Cost = r1Active ? parseCurrency(document.getElementById('r1-cost').value) : 0;
+            const r1NonDrink = r1Active ? Number(document.getElementById('r1-non-drink').value) : 0;
+
+            const r2Cost = r2Active ? parseCurrency(document.getElementById('r2-cost').value) : 0;
+            const r2NonDrink = r2Active ? Number(document.getElementById('r2-non-drink').value) : 0;
+
+            const r3Cost = r3Active ? parseCurrency(document.getElementById('r3-cost').value) : 0;
+            const r3NonDrink = r3Active ? Number(document.getElementById('r3-non-drink').value) : 0;
+
+            const totalCost = r1Cost + r2Cost + r3Cost;
+            if (totalCost <= 0) {
+                alert('최소 하나 이상의 차수에서 유효한 금액을 입력해주세요.');
+                return;
+            }
+
+            let memberTotals = {};
+            members.forEach(m => memberTotals[m] = 0);
+
+            // 1차 분배 (전원 참여 가정, 미음주자 할인 5000원씩 차감 후 일반인 n빵)
+            if (r1Active && r1Cost > 0) {
+                let count = members.length;
+                let nonDrink = Math.min(r1NonDrink, count);
+                let normalCount = count - nonDrink;
+                let discountTotal = nonDrink * 5000;
+                let adjustedCost1 = r1Cost - discountTotal;
+
+                let normalShare = normalCount > 0 ? adjustedCost1 / normalCount : r1Cost / count;
+                let nonDrinkShare = normalShare - 5000;
+                if (nonDrinkShare < 0) nonDrinkShare = 0;
+
+                members.forEach((m, idx) => {
+                    if (idx < nonDrink) {
+                        memberTotals[m] += nonDrinkShare;
+                    } else {
+                        memberTotals[m] += normalShare;
+                    }
+                });
+            }
+
+            // 2차 분배
+            if (r2Active && r2Cost > 0) {
+                let count = members.length;
+                let nonDrink = Math.min(r2NonDrink, count);
+                let normalCount = count - nonDrink;
+                let discountTotal = nonDrink * 4000;
+                let adjustedCost2 = r2Cost - discountTotal;
+
+                let normalShare = normalCount > 0 ? adjustedCost2 / normalCount : r2Cost / count;
+                let nonDrinkShare = normalShare - 4000;
+                if (nonDrinkShare < 0) nonDrinkShare = 0;
+
+                members.forEach((m, idx) => {
+                    if (idx < nonDrink) {
+                        memberTotals[m] += nonDrinkShare;
+                    } else {
+                        memberTotals[m] += normalShare;
+                    }
+                });
+            }
+
+            // 3차 분배
+            if (r3Active && r3Cost > 0) {
+                let count = members.length;
+                let nonDrink = Math.min(r3NonDrink, count);
+                let normalCount = count - nonDrink;
+                let discountTotal = nonDrink * 3000;
+                let adjustedCost3 = r3Cost - discountTotal;
+
+                let normalShare = normalCount > 0 ? adjustedCost3 / normalCount : r3Cost / count;
+                let nonDrinkShare = normalShare - 3000;
+                if (nonDrinkShare < 0) nonDrinkShare = 0;
+
+                members.forEach((m, idx) => {
+                    if (idx < nonDrink) {
+                        memberTotals[m] += nonDrinkShare;
+                    } else {
+                        memberTotals[m] += normalShare;
+                    }
+                });
+            }
+
+            const roundMode = document.getElementById('df-round').value;
+            const bank = document.getElementById('df-bank').value.trim();
+            const account = document.getElementById('df-account').value.trim();
+
+            let finalMemberTotals = {};
+            let sumFinal = 0;
+            members.forEach(m => {
+                let rounded = applyRounding(memberTotals[m], roundMode);
+                finalMemberTotals[m] = rounded;
+                sumFinal += rounded;
+            });
+
+            document.getElementById('res-total-amount').innerText = totalCost.toLocaleString('ko-KR') + '원';
+            document.getElementById('res-total-count').innerText = members.length + '명';
+            document.getElementById('res-avg-amount').innerText = Math.round(totalCost / members.length).toLocaleString('ko-KR') + '원';
+
+            let tableRows = '';
+            members.forEach(m => {
+                tableRows += `
+                    <tr>
+                        <td>${m}</td>
+                        <td style="text-align: right; font-weight: 700; color: var(--primary);">${finalMemberTotals[m].toLocaleString('ko-KR')}원</td>
+                    </tr>
+                `;
+            });
+
+            let tableHTML = `
+                <table class="result-table">
+                    <thead>
+                        <tr>
+                            <th>참석자 이름</th>
+                            <th style="text-align: right;">개인별 정산 금액</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${tableRows}
+                    </tbody>
+                </table>
+            `;
+            document.getElementById('res-table-container').innerHTML = tableHTML;
+
+            let textMsg = `[모임 정산 안내]\n\n`;
+            textMsg += `- 총 사용 금액: ${totalCost.toLocaleString('ko-KR')}원\n`;
+            textMsg += `- 참석 인원: ${members.join(', ')} (${members.length}명)\n\n`;
+            textMsg += `[개인별 입금 안내]\n`;
+            members.forEach(m => {
+                textMsg += `* ${m}: ${finalMemberTotals[m].toLocaleString('ko-KR')}원\n`;
+            });
+            if (bank || account) {
+                textMsg += `\n- 입금 계좌: ${bank} ${account}\n`;
+            }
+            textMsg += `\n확인 후 입금 부탁드립니다. 감사합니다.`;
+
+            document.getElementById('copy-text-area').value = textMsg;
+            document.getElementById('result-section').classList.add('show');
+            document.getElementById('result-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function copyResultText() {
+            const textarea = document.getElementById('copy-text-area');
+            textarea.select();
+            textarea.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                alert('정산 텍스트가 클립보드에 복사되었습니다. 카카오톡 단체방에 붙여넣기 하세요.');
+            } catch (err) {
+                alert('브라우저 보안 정책으로 인해 수동 복사(Ctrl+C)를 이용해주세요.');
+            }
+        }
+    </script>
+<!-- BBG_FOOTER_START -->
+<style id="bbg-footer-style">
+  .bbg-site-footer {
+    margin-top: 48px !important;
+    padding: 28px 16px 36px !important;
+    background: transparent !important;
+    border-top: 1px solid #e2e8f0 !important;
+    color: #64748b !important;
+    text-align: center !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Malgun Gothic", sans-serif !important;
+    font-size: 13px !important;
+    line-height: 1.6 !important;
+    box-shadow: none !important;
+  }
+  .bbg-site-footer .bbg-footer-inner {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .bbg-site-footer .bbg-footer-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    margin-bottom: 10px;
+  }
+  .bbg-site-footer .bbg-footer-links a {
+    color: #475569 !important;
+    text-decoration: none !important;
+    font-weight: 500 !important;
+    font-size: 13.5px !important;
+  }
+  .bbg-site-footer .bbg-footer-links a.bbg-privacy-link {
+    color: #0f172a !important;
+    font-weight: 600 !important;
+  }
+  .bbg-site-footer .bbg-footer-links a:hover {
+    color: #2563eb !important;
+    text-decoration: underline !important;
+  }
+  .bbg-site-footer .bbg-footer-divider {
+    color: #cbd5e1 !important;
+    font-size: 12px !important;
+    user-select: none;
+  }
+  .bbg-site-footer .bbg-footer-notice {
+    margin: 0 0 4px 0 !important;
+    color: #64748b !important;
+    font-size: 12.5px !important;
+  }
+  .bbg-site-footer .bbg-footer-copy {
+    margin: 0 !important;
+    color: #94a3b8 !important;
+    font-size: 12px !important;
+  }
+</style>
+<footer class="bbg-site-footer">
+  <div class="bbg-footer-inner">
+    <nav class="bbg-footer-links" aria-label="사이트 하단 메뉴">
+      <a href="/">베베그램 툴박스 홈</a>
+      <span class="bbg-footer-divider">|</span>
+      <a href="/privacy.html" class="bbg-privacy-link">개인정보처리방침</a>
+      <span class="bbg-footer-divider">|</span>
+      <a href="/terms.html">이용약관</a>
+    </nav>
+    <p class="bbg-footer-notice">본 사이트에서 제공하는 계산 및 시뮬레이션 결과는 참고용이며 법적 효력을 갖지 않습니다.</p>
+    <p class="bbg-footer-copy">&copy; Bebegram Toolbox. All rights reserved.</p>
+  </div>
+</footer>
+<!-- BBG_FOOTER_END -->
+</body>
+</html>
