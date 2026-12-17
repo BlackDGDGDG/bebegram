@@ -26,7 +26,7 @@
           "name": "로또돼지 번호 추첨은 어떤 방식으로 작동하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "현행 기준 로또 공인 규칙에 준하여 1부터 45까지의 정수 중 무작위로 6개의 고유 번호를 추출하며, 화면 상에서 귀여운 분홍색 로또돼지 캐릭터가 직접 볼을 찾아 먹는 시각적 애니메이션을 제공합니다."
+            "text": "현행 기준 로또 공인 규칙에 준하여 1부터 45까지의 정수 중 무작위로 6개의 고유 번호를 추출하며, 화면 상에서 귀여운 분홍색 로또돼지 캐릭터가 직접 미스터리 볼을 찾아 먹는 시각적 애니메이션을 제공합니다."
           }
         },
         {
@@ -47,15 +47,15 @@
         },
         {
           "@type": "Question",
-          "name": "5게임 연속 생성 기능은 어떻게 활용하나요?",
+          "name": "5게임 즉시 생성 기능은 어떻게 활용하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "한 번의 실행으로 1게임부터 5게임까지의 세트 번호를 동시에 구성할 수 있으며, 각각의 게임별로 공식 볼 컬러가 적용되어 가독성이 뛰어납니다."
+            "text": "즉시 빠른 생성 탭에서 버튼을 누르면 1게임 또는 5게임(A~E게임)의 세트 번호가 대기 시간 없이 동시에 구성되며, 각각의 게임별로 공식 볼 컬러가 적용되어 가독성이 뛰어납니다."
           }
         },
         {
           "@type": "Question",
-          "name": "결 결과를 다른 사람에게 공유할 수 있나요?",
+          "name": "결과를 다른 사람에게 공유할 수 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "결과 카드 하단의 복사 버튼을 누르면 로또돼지 추천 번호 문구가 포함된 정돈된 텍스트가 클립보드에 즉시 복사되어 쉽게 공유할 수 있습니다."
@@ -160,7 +160,11 @@
             margin-bottom: 6px;
         }
 
-        .slogan {
+        .slogan-wrapper {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
             font-size: 15px;
             color: var(--primary);
             font-weight: 600;
@@ -214,6 +218,44 @@
             background: var(--card-bg);
             color: var(--primary);
             box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        /* 아코디언 패널 스타일 */
+        .accordion-panel {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 20px;
+            background: var(--bg-color);
+            overflow: hidden;
+        }
+
+        .accordion-header {
+            width: 100%;
+            background: transparent;
+            border: none;
+            padding: 12px 16px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-main);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .accordion-header:hover {
+            background-color: #f1f5f9;
+        }
+
+        .accordion-content {
+            display: none;
+            padding: 16px;
+            border-top: 1px solid var(--border-color);
+            background: var(--card-bg);
+        }
+
+        .accordion-panel.open .accordion-content {
+            display: block;
         }
 
         /* 필드 및 번호판 스타일 */
@@ -325,7 +367,7 @@
         .animation-stage {
             position: relative;
             width: 100%;
-            height: 240px;
+            height: 260px;
             background: #f1f5f9;
             border: 1px solid var(--border-color);
             border-radius: 8px;
@@ -338,7 +380,7 @@
             display: block;
         }
 
-        /* 빈 슬롯 6칸 표시 영역 */
+        /* 상단 빈 슬롯 6칸 표시 영역 */
         .stage-slots {
             position: absolute;
             top: 12px;
@@ -350,11 +392,38 @@
         }
 
         .stage-slot {
-            width: 28px;
-            height: 28px;
+            width: 32px;
+            height: 32px;
             border: 2px dashed #cbd5e1;
             border-radius: 50%;
             background: rgba(255, 255, 255, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* 즉시 완료 버튼 (스테이지 우상단) */
+        .skip-animation-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 4px 10px;
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            z-index: 20;
+            transition: all 0.2s;
+        }
+
+        .skip-animation-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
         }
 
         .pig-character {
@@ -368,19 +437,21 @@
 
         .stage-ball {
             position: absolute;
-            width: 34px;
-            height: 34px;
+            width: 36px;
+            height: 36px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 13px;
             font-weight: 700;
-            color: #fff;
+            color: #333;
             transform: translate(-50%, -50%) scale(1);
             transition: transform 0.2s ease, opacity 0.2s ease;
-            box-shadow: inset -2px -2px 4px rgba(0,0,0,0.3);
+            box-shadow: inset -2px -2px 4px rgba(0,0,0,0.2);
             z-index: 5;
+            background: #ffffff;
+            border: 2px solid var(--border-color);
         }
 
         .stage-ball.eating {
@@ -560,35 +631,63 @@
     <main>
         <div class="page-title-area">
             <h1>로또돼지 - 로또 번호 추첨 생성기</h1>
-            <p class="slogan">로또돼지 하면 1등돼지</p>
+            <div class="slogan-wrapper">
+                <!-- 복돼지 SVG 아이콘 (22x22px) -->
+                <svg width="22" height="22" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="display:inline-block; vertical-align:middle;">
+                    <circle cx="50" cy="55" r="32" fill="#ffb6c1"/>
+                    <ellipse cx="50" cy="62" rx="16" ry="11" fill="#ff91a4"/>
+                    <circle cx="45" cy="60" r="2" fill="#88424d"/>
+                    <circle cx="55" cy="60" r="2" fill="#88424d"/>
+                    <circle cx="38" cy="45" r="5" fill="#ff91a4"/>
+                    <circle cx="62" cy="45" r="5" fill="#ff91a4"/>
+                    <circle cx="39" cy="47" r="2.5" fill="#ffb6c1"/>
+                    <circle cx="61" cy="47" r="2.5" fill="#ffb6c1"/>
+                    <circle cx="40" cy="50" r="3" fill="#0f172a"/>
+                    <circle cx="60" cy="50" r="3" fill="#0f172a"/>
+                    <circle cx="41.5" cy="49" r="1" fill="#ffffff"/>
+                    <circle cx="61.5" cy="49" r="1" fill="#ffffff"/>
+                    <polygon points="32,25 38,38 26,38" fill="#ffb6c1"/>
+                    <polygon points="68,25 74,38 62,38" fill="#ffb6c1"/>
+                </svg>
+                <span>로또돼지 하면 1등돼지</span>
+            </div>
         </div>
 
         <!-- 메인 생성기 카드 -->
         <div class="card">
             <div class="tab-menu">
-                <button class="tab-btn active" data-mode="instant">즉시 결과 보기</button>
-                <button class="tab-btn" data-mode="continuous">5게임 연속 생성</button>
+                <button class="tab-btn active" data-mode="pig-draw">로또돼지 추첨</button>
+                <button class="tab-btn" data-mode="instant">즉시 빠른 생성</button>
             </div>
 
-            <!-- 고정수 및 제외수 필터 -->
-            <div class="filter-section">
-                <div class="filter-header">
-                    <span>고정수 선택 (최대 5개)</span>
-                    <span id="fixed-count">0 / 5</span>
+            <!-- 고정수 및 제외수 상세 설정 (선택) 아코디언 패널 -->
+            <div class="accordion-panel" id="filterAccordion">
+                <button type="button" class="accordion-header" id="accordionToggleBtn">
+                    <span>고정수·제외수 상세 설정 (선택)</span>
+                    <span id="accordion-status" style="font-size: 12px; color: var(--text-muted);">설정 열기</span>
+                </button>
+                <div class="accordion-content">
+                    <div class="filter-section">
+                        <div class="filter-header">
+                            <span>고정수 선택 (최대 5개)</span>
+                            <span id="fixed-count">0 / 5</span>
+                        </div>
+                        <div class="number-grid" id="fixed-grid"></div>
+                    </div>
+
+                    <div class="filter-section" style="margin-top: 16px;">
+                        <div class="filter-header">
+                            <span>제외수 선택 (최대 30개)</span>
+                            <span id="excluded-count">0 / 30</span>
+                        </div>
+                        <div class="number-grid" id="excluded-grid"></div>
+                    </div>
                 </div>
-                <div class="number-grid" id="fixed-grid"></div>
             </div>
 
-            <div class="filter-section" style="margin-top: 16px;">
-                <div class="filter-header">
-                    <span>제외수 선택 (최대 30개)</span>
-                    <span id="excluded-count">0 / 30</span>
-                </div>
-                <div class="number-grid" id="excluded-grid"></div>
-            </div>
-
-            <!-- 애니메이션 스테이지 -->
+            <!-- 애니메이션 스테이지 (로또돼지 추첨 모드용) -->
             <div class="animation-stage" id="animationStage">
+                <button type="button" class="skip-animation-btn" id="skipAnimationBtn">즉시 완료</button>
                 <!-- 상단 빈 슬롯 6칸 -->
                 <div class="stage-slots" id="stageSlots">
                     <div class="stage-slot"></div>
@@ -629,9 +728,9 @@
             </div>
 
             <!-- 액션 버튼 -->
-            <div class="action-container">
+            <div class="action-container" id="actionContainer">
                 <button class="btn-reset" id="resetBtn">초기화</button>
-                <button class="btn-execute" id="executeBtn">추첨 시작</button>
+                <button class="btn-execute" id="executeBtn">로또돼지 번호 뽑기</button>
             </div>
         </div>
 
@@ -642,9 +741,9 @@
             <p><strong>로또돼지 - 로또 번호 추첨 생성기</strong>는 복잡한 확률 계산과 번호 조합 과정을 직관적이고 시각적인 인터페이스로 제공하는 프리미엄 웹 유틸리티입니다. 현행 기준 로또 공인 규칙을 준수하며, 사용자가 직접 선호하는 번호와 배제하고 싶은 번호를 세밀하게 통제할 수 있는 필터링 기능을 탑재하고 있습니다.</p>
 
             <h3>1. 주요 기능 및 이용 방법</h3>
-            <p>본 도구는 크게 두 가지 모드로 작동하며, 상단 탭을 통해 즉시 결과 보기와 5게임 연속 생성 모드를 자유롭게 전환할 수 있습니다.</p>
+            <p>본 도구는 크게 두 가지 모드로 작동하며, 상단 탭을 통해 로또돼지 추첨 모드와 즉시 빠른 생성 모드를 자유롭게 전환할 수 있습니다.</p>
             <p><strong>고정수 및 제외수 필터:</strong> 1부터 45까지의 번호판에서 특정 번호를 고정수(최대 5개)로 지정하면 해당 번호가 무조건 포함된 상태로 조합이 완성됩니다. 반대로 제외수(최대 30개)로 지정한 번호는 추첨 풀에서 완전히 배제되어 생성됩니다.</p>
-            <p><strong>애니메이션 시각화:</strong> 실행 버튼을 누르면 화면 내 필드 위를 분홍색 로또돼지 캐릭터가 돌아다니며 무작위로 생성된 6개의 볼을 순서대로 먹고, 상단 결과 슬롯에 오름차순으로 정돈되는 시각적 재미를 선사합니다.</p>
+            <p><strong>미스터리 볼 먹기 애니메이션:</strong> [로또돼지 추첨] 모드에서 실행 버튼을 누르면 화면 내 무작위 위치에 '?' 미스터리 볼 12개가 생성되고, 분홍색 로또돼지 캐릭터가 하나씩 찾아가 먹을 때마다 실제 번호와 공식 색상으로 정체가 공개되는 시각적 재미를 선사합니다.</p>
 
             <h3>2. 공식 볼 컬러 기준표</h3>
             <p>로또 공식 규정에 맞춘 구간별 색상 체계를 완벽하게 적용하여 시인성을 높였습니다.</p>
@@ -697,13 +796,13 @@
             </div>
 
             <div class="faq-item">
-                <div class="faq-q">Q. 5게임 연속 생성 시 번호가 중복되나요?</div>
-                <div class="faq-a">각 게임은 독립적인 난수 추출 과정을 거쳐 생성되므로 게임 간에는 일부 번호가 겹칠 수 있습니다.</div>
+                <div class="faq-q">Q. 즉시 빠른 생성 모드는 어떻게 작동하나요?</div>
+                <div class="faq-a">돼지 애니메이션 대기 없이 1게임 또는 5게임(A~E게임)의 세트 번호가 클릭 즉시 병렬로 생성되어 빠르고 간편하게 확인할 수 있습니다.</div>
             </div>
 
             <div class="faq-item">
                 <div class="faq-q">Q. 결과 복사 시 어떤 문구가 포함되나요?</div>
-                <div class="faq-a">결과 복사 버튼을 클릭하면 로또돼지 추천 번호 타이틀과 함께 각 게임별 오름차순 정렬된 번호가 클립보드에 깔끔하게 저장됩니다.</div>
+                <div class="faq-a">결과 복사 버튼을 클릭하면 [로또돼지 - 로또돼지 하면 1등돼지] 문구와 함께 각 게임별 오름차순 정렬된 번호가 클립보드에 깔끔하게 저장됩니다.</div>
             </div>
 
             <div class="faq-item">
@@ -731,17 +830,35 @@
             const tabBtns = document.querySelectorAll('.tab-btn');
             const resetBtn = document.getElementById('resetBtn');
             const executeBtn = document.getElementById('executeBtn');
+            const actionContainer = document.getElementById('actionContainer');
             const animationStage = document.getElementById('animationStage');
             const pigChar = document.getElementById('pigChar');
+            const skipAnimationBtn = document.getElementById('skipAnimationBtn');
             const resultContainer = document.getElementById('resultContainer');
             const resultListArea = document.getElementById('result-list-area');
             const copyBtn = document.getElementById('copyBtn');
             const toast = document.getElementById('toast');
 
-            let currentMode = 'instant'; // instant or continuous
+            const filterAccordion = document.getElementById('filterAccordion');
+            const accordionToggleBtn = document.getElementById('accordionToggleBtn');
+            const accordionStatus = document.getElementById('accordion-status');
+
+            let currentMode = 'pig-draw'; // 'pig-draw' or 'instant'
             let fixedNumbers = new Set();
             let excludedNumbers = new Set();
             let lastGeneratedResults = [];
+            let isAnimating = false;
+            let currentAnimationCallback = null;
+
+            // 아코디언 토글
+            accordionToggleBtn.addEventListener('click', () => {
+                filterAccordion.classList.toggle('open');
+                if (filterAccordion.classList.contains('open')) {
+                    accordionStatus.textContent = '설정 닫기';
+                } else {
+                    accordionStatus.textContent = '설정 열기';
+                }
+            });
 
             // 1~45 번호판 생성
             for (let i = 1; i <= 45; i++) {
@@ -763,7 +880,7 @@
             }
 
             function toggleFixed(num, el) {
-                if (excludedNumbers.has(num)) return; // 제외수와 중복 불가
+                if (excludedNumbers.has(num)) return;
                 if (fixedNumbers.has(num)) {
                     fixedNumbers.delete(num);
                     el.classList.remove('fixed');
@@ -779,7 +896,7 @@
             }
 
             function toggleExcluded(num, el) {
-                if (fixedNumbers.has(num)) return; // 고정수와 중복 불가
+                if (fixedNumbers.has(num)) return;
                 if (excludedNumbers.has(num)) {
                     excludedNumbers.delete(num);
                     el.classList.remove('excluded');
@@ -797,14 +914,52 @@
             // 탭 전환
             tabBtns.forEach(btn => {
                 btn.addEventListener('click', () => {
+                    if (isAnimating) return;
                     tabBtns.forEach(b => b.classList.remove('active'));
                     btn.classList.add('active');
                     currentMode = btn.dataset.mode;
+
+                    animationStage.classList.remove('active');
+
+                    if (currentMode === 'pig-draw') {
+                        actionContainer.innerHTML = `
+                            <button class="btn-reset" id="resetBtn">초기화</button>
+                            <button class="btn-execute" id="executeBtn">로또돼지 번호 뽑기</button>
+                        `;
+                    } else {
+                        actionContainer.innerHTML = `
+                            <button class="btn-reset" id="resetBtn">초기화</button>
+                            <button class="btn-execute" id="execute1Btn" style="flex:1;">1게임 즉시 생성</button>
+                            <button class="btn-execute" id="execute5Btn" style="flex:1; background-color: #0f172a; border-color: #0f172a;">5게임 연속 생성</button>
+                        `;
+                    }
+                    bindActionButtons();
                 });
             });
 
-            // 초기화
-            resetBtn.addEventListener('click', () => {
+            function bindActionButtons() {
+                const rBtn = document.getElementById('resetBtn');
+                if (rBtn) {
+                    rBtn.addEventListener('click', handleReset);
+                }
+
+                const execBtn = document.getElementById('executeBtn');
+                if (execBtn) {
+                    execBtn.addEventListener('click', () => handleExecute('pig-draw'));
+                }
+
+                const exec1Btn = document.getElementById('execute1Btn');
+                if (exec1Btn) {
+                    exec1Btn.addEventListener('click', () => handleExecute('instant-1'));
+                }
+
+                const exec5Btn = document.getElementById('execute5Btn');
+                if (exec5Btn) {
+                    exec5Btn.addEventListener('click', () => handleExecute('instant-5'));
+                }
+            }
+
+            function handleReset() {
                 fixedNumbers.clear();
                 excludedNumbers.clear();
                 document.querySelectorAll('.num-cell').forEach(c => {
@@ -815,37 +970,44 @@
                 animationStage.classList.remove('active');
                 resultContainer.classList.remove('active');
                 lastGeneratedResults = [];
+                isAnimating = false;
                 showToast('설정이 초기화되었습니다.');
-            });
+            }
 
-            // 번호 생성 실행
-            executeBtn.addEventListener('click', () => {
-                executeBtn.disabled = true;
+            // 초기 바인딩 실행
+            bindActionButtons();
+
+            function handleExecute(mode) {
+                if (isAnimating) return;
                 resultContainer.classList.remove('active');
-
-                const gameCount = currentMode === 'continuous' ? 5 : 1;
                 lastGeneratedResults = [];
 
-                for (let g = 0; g < gameCount; g++) {
+                if (mode === 'pig-draw') {
                     const numbers = generateSingleGame();
-                    if (!numbers) {
-                        executeBtn.disabled = false;
-                        return;
-                    }
-                    lastGeneratedResults.push(numbers);
-                }
+                    if (!numbers) return;
+                    lastGeneratedResults = [numbers];
 
-                if (currentMode === 'instant') {
-                    animationStage.classList.remove('active');
-                    renderResults(lastGeneratedResults);
-                    executeBtn.disabled = false;
-                } else {
-                    runAnimation(lastGeneratedResults, () => {
+                    isAnimating = true;
+                    runAnimation(lastGeneratedResults[0], () => {
                         renderResults(lastGeneratedResults);
-                        executeBtn.disabled = false;
+                        isAnimating = false;
                     });
+                } else if (mode === 'instant-1') {
+                    const numbers = generateSingleGame();
+                    if (!numbers) return;
+                    lastGeneratedResults = [numbers];
+                    renderResults(lastGeneratedResults);
+                } else if (mode === 'instant-5') {
+                    const results = [];
+                    for (let i = 0; i < 5; i++) {
+                        const numbers = generateSingleGame();
+                        if (!numbers) return;
+                        results.push(numbers);
+                    }
+                    lastGeneratedResults = results;
+                    renderResults(lastGeneratedResults);
                 }
-            });
+            }
 
             function generateSingleGame() {
                 let pool = [];
@@ -872,88 +1034,127 @@
                 return combined;
             }
 
-            // 애니메이션 구현 (5게임 연속 생성 시 첫 번째 게임 기준 연출)
-            function runAnimation(results, callback) {
+            // 애니메이션 구현 (미스터리 볼 12개 중 6개를 돼지가 찾아가 먹는 연출)
+            function runAnimation(targetNumbers, callback) {
                 animationStage.classList.add('active');
-                
-                // 기존 동적 생성된 볼만 제거하고 슬롯과 돼지는 유지
                 animationStage.querySelectorAll('.stage-ball').forEach(b => b.remove());
+                animationStage.querySelectorAll('.stage-slot').forEach(s => {
+                    s.style.background = 'rgba(255, 255, 255, 0.5)';
+                    s.style.border = '2px dashed #cbd5e1';
+                    s.textContent = '';
+                });
 
-                const targetNumbers = results[0];
+                currentAnimationCallback = callback;
+
+                // 12개의 후보 미스터리 볼 생성 (실제 6개 번호 + 가짜 번호 6개 섞기)
+                let fakePool = [];
+                for (let i = 1; i <= 45; i++) {
+                    if (!targetNumbers.includes(i)) fakePool.push(i);
+                }
+                for (let i = fakePool.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [fakePool[i], fakePool[j]] = [fakePool[j], fakePool[i]];
+                }
+                let dummyNumbers = fakePool.slice(0, 6);
+                let allMysteryNumbers = [...targetNumbers, ...dummyNumbers];
+                for (let i = allMysteryNumbers.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [allMysteryNumbers[i], allMysteryNumbers[j]] = [allMysteryNumbers[j], allMysteryNumbers[i]];
+                }
+
                 const stageBalls = [];
-                const stageRect = animationStage.getBoundingClientRect();
-
-                // 랜덤 위치에 볼 배치 (스테이지 하단 영역에 분포)
-                targetNumbers.forEach((num, index) => {
+                allMysteryNumbers.forEach((num) => {
                     const ball = document.createElement('div');
-                    ball.className = `stage-ball ${getColorClass(num)}`;
-                    ball.textContent = num;
-                    const x = 15 + Math.random() * 70;
-                    const y = 45 + Math.random() * 45;
+                    ball.className = `stage-ball`;
+                    ball.textContent = '?';
+                    ball.dataset.realNum = num;
+                    const x = 12 + Math.random() * 76;
+                    const y = 35 + Math.random() * 55;
                     ball.style.left = `${x}%`;
                     ball.style.top = `${y}%`;
                     animationStage.appendChild(ball);
                     stageBalls.push({ el: ball, x, y, num });
                 });
 
-                let currentIndex = 0;
+                let eatenCount = 0;
                 pigChar.style.left = '50%';
                 pigChar.style.top = '70%';
 
-                function moveToNextBall() {
-                    if (currentIndex < stageBalls.length) {
-                        const target = stageBalls[currentIndex];
-                        
-                        // 돼지 이동 방향에 따른 좌우 반전(scaleX) 처리
-                        const currentLeft = parseFloat(pigChar.style.left) || 50;
-                        if (target.x < currentLeft) {
-                            pigChar.style.transform = 'translate(-50%, -50%) scaleX(-1)';
-                        } else {
-                            pigChar.style.transform = 'translate(-50%, -50%) scaleX(1)';
+                // 타겟 번호 순서대로 순회하며 돼지가 해당 번호의 볼을 찾아가게 함
+                function processNextTarget(targetIdx) {
+                    if (!isAnimating) return;
+                    if (targetIdx >= targetNumbers.length) {
+                        finishAnimation();
+                        return;
+                    }
+
+                    const targetVal = targetNumbers[targetIdx];
+                    // 스테이지 볼 중 아직 남아있는 해당 realNum 볼 찾기
+                    const targetBallObj = stageBalls.find(b => b.num === targetVal && b.el.parentNode);
+
+                    if (!targetBallObj) {
+                        processNextTarget(targetIdx + 1);
+                        return;
+                    }
+
+                    const currentLeft = parseFloat(pigChar.style.left) || 50;
+                    if (targetBallObj.x < currentLeft) {
+                        pigChar.style.transform = 'translate(-50%, -50%) scaleX(-1)';
+                    } else {
+                        pigChar.style.transform = 'translate(-50%, -50%) scaleX(1)';
+                    }
+
+                    pigChar.style.left = `${targetBallObj.x}%`;
+                    pigChar.style.top = `${targetBallObj.y}%`;
+
+                    setTimeout(() => {
+                        if (!isAnimating) return;
+                        targetBallObj.el.textContent = targetVal;
+                        targetBallObj.el.className = `stage-ball ${getColorClass(targetVal)}`;
+                        targetBallObj.el.classList.add('eating');
+
+                        const slots = animationStage.querySelectorAll('.stage-slot');
+                        if (slots[eatenCount]) {
+                            slots[eatenCount].style.background = getComputedStyle(targetBallObj.el).backgroundColor;
+                            slots[eatenCount].style.border = 'none';
+                            slots[eatenCount].textContent = targetVal;
+                            slots[eatenCount].style.color = targetVal <= 10 ? '#333' : '#fff';
                         }
 
-                        pigChar.style.left = `${target.x}%`;
-                        pigChar.style.top = `${target.y}%`;
-
                         setTimeout(() => {
-                            target.el.classList.add('eating');
-                            
-                            // 상단 슬롯에 해당 번호 공 채우기
-                            const slots = animationStage.querySelectorAll('.stage-slot');
-                            if (slots[currentIndex]) {
-                                slots[currentIndex].style.background = getComputedStyle(target.el).backgroundColor;
-                                slots[currentIndex].style.border = 'none';
-                                slots[currentIndex].textContent = target.num;
-                                slots[currentIndex].style.color = '#fff';
-                                slots[currentIndex].style.fontSize = '11px';
-                                slots[currentIndex].style.fontWeight = '700';
-                                slots[currentIndex].style.display = 'flex';
-                                slots[currentIndex].style.alignItems = 'center';
-                                slots[currentIndex].style.justifyContent = 'center';
-                            }
-
-                            setTimeout(() => {
-                                target.el.remove();
-                                currentIndex++;
-                                moveToNextBall();
-                            }, 250);
-                        }, 350);
-                    } else {
-                        // 슬롯 초기화
-                        setTimeout(() => {
-                            animationStage.querySelectorAll('.stage-slot').forEach(s => {
-                                s.style.background = 'rgba(255, 255, 255, 0.5)';
-                                s.style.border = '2px dashed #cbd5e1';
-                                s.textContent = '';
-                            });
-                            animationStage.classList.remove('active');
-                            callback();
-                        }, 400);
-                    }
+                            if (!isAnimating) return;
+                            targetBallObj.el.remove();
+                            eatenCount++;
+                            processNextTarget(targetIdx + 1);
+                        }, 300);
+                    }, 400);
                 }
 
-                setTimeout(moveToNextBall, 200);
+                setTimeout(() => {
+                    processNextTarget(0);
+                }, 300);
             }
+
+            function finishAnimation() {
+                if (!isAnimating) return;
+                isAnimating = false;
+                animationStage.classList.remove('active');
+                if (currentAnimationCallback) {
+                    currentAnimationCallback();
+                    currentAnimationCallback = null;
+                }
+            }
+
+            // '즉시 완료' 버튼 클릭 시 즉시 애니메이션 종료 후 결과 표출
+            skipAnimationBtn.addEventListener('click', () => {
+                if (!isAnimating) return;
+                isAnimating = false;
+                animationStage.classList.remove('active');
+                if (currentAnimationCallback) {
+                    currentAnimationCallback();
+                    currentAnimationCallback = null;
+                }
+            });
 
             function renderResults(results) {
                 resultListArea.innerHTML = '';
@@ -992,11 +1193,11 @@
                 return 'c-41-45';
             }
 
-            // 결과 복사 기능
+            // 결과 복사 기능 ([로또돼지 - 로또돼지 하면 1등돼지] 문구 포함)
             copyBtn.addEventListener('click', () => {
                 if (lastGeneratedResults.length === 0) return;
 
-                let text = "로또돼지 추천 번호\n";
+                let text = "[로또돼지 - 로또돼지 하면 1등돼지] 추천 번호\n";
                 lastGeneratedResults.forEach((nums, idx) => {
                     text += `${idx + 1}게임: ${nums.join(', ')}\n`;
                 });
