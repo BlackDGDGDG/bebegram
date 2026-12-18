@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>주담대 계산기 | 아파트 주택담보대출 월 상환금·금리·중도상환수수료 비교</title>
-    <meta name="description" content="원리금균등, 원금균등, 체증식, 만기일시 상환 방식별 월 상환금, 총 이자, 대출 잔금과 중도상환수수료 및 절감 이자를 실시간으로 비교하고 산출하는 주택담보대출 계산기입니다.">
+    <meta name="description" content="원리금균등, 원금균등, 체증식, 만기일시 상환 방식별 월 상환금, 총 이자, 대출 잔금과 중도상환수수료 및 절감 이자를 실시간으로 비교하고 산출하는 최신 기준 주택담보대출 계산기입니다.">
     <link rel="canonical" href="https://bebegram.com/tools/mortgage-loan-calculator/">
     <link rel="icon" type="image/jpeg" href="/favicon.jpg">
     
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="주담대 계산기 | 아파트 주택담보대출 월 상환금·금리·중도상환수수료 비교">
-    <meta property="og:description" content="원리금균등, 원금균등, 체증식, 만기일시 상환 방식별 월 상환금, 총 이자, 대출 잔금과 중도상환수수료 및 절감 이자를 실시간으로 비교하고 산출하는 주택담보대출 계산기입니다.">
+    <meta property="og:description" content="원리금균등, 원금균등, 체증식, 만기일시 상환 방식별 월 상환금, 총 이자, 대출 잔금과 중도상환수수료 및 절감 이자를 실시간으로 비교하고 산출하는 최신 기준 주택담보대출 계산기입니다.">
     <meta property="og:url" content="https://bebegram.com/tools/mortgage-loan-calculator/">
     <meta property="og:site_name" content="베베그램 툴박스">
 
@@ -555,6 +555,20 @@
             border-color: var(--primary-border);
         }
 
+        /* Initial Guide Card when empty */
+        .initial-guide-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 40px 24px;
+            text-align: center;
+            color: var(--text-sub);
+            font-size: 15px;
+            font-weight: 600;
+            box-shadow: var(--shadow);
+            margin-top: 32px;
+        }
+
         /* Main Result Hero Card */
         .main-result-hero {
             background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
@@ -614,7 +628,7 @@
             font-weight: 700;
         }
 
-        /* Comparison Cards Grid (Vertical summary list & multi cards) */
+        /* Comparison Cards Grid */
         .comparison-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -942,13 +956,14 @@
                 <div class="input-group">
                     <label class="input-label" for="loanAmount">대출 금액</label>
                     <div class="input-with-unit">
-                        <input type="text" id="loanAmount" class="form-input" value="350,000,000" oninput="handleAmountInput(this)" placeholder="숫자만 입력">
+                        <input type="text" id="loanAmount" class="form-input" value="" oninput="handleAmountInput(this)" placeholder="예: 350,000,000">
                         <span class="unit-text">원</span>
                     </div>
-                    <span id="loanAmountKorean" class="live-unit">3억 5,000만 원</span>
+                    <span id="loanAmountKorean" class="live-unit">0원</span>
                     <div class="chip-container">
                         <button type="button" class="chip-btn" onclick="addAmount(100000000)">+1억</button>
                         <button type="button" class="chip-btn" onclick="addAmount(50000000)">+5천만</button>
+                        <button type="button" class="chip-btn" onclick="addAmount(30000000)">+3천만</button>
                         <button type="button" class="chip-btn" onclick="addAmount(10000000)">+1천만</button>
                         <button type="button" class="chip-btn" onclick="resetAmount()">초기화</button>
                     </div>
@@ -958,7 +973,7 @@
                 <div class="input-group">
                     <label class="input-label" for="interestRate">연 금리</label>
                     <div class="input-with-unit">
-                        <input type="number" step="0.01" id="interestRate" class="form-input" value="4.25" placeholder="예: 4.25">
+                        <input type="number" step="0.01" id="interestRate" class="form-input" value="" placeholder="예: 4.2">
                         <span class="unit-text">%</span>
                     </div>
                 </div>
@@ -1013,7 +1028,7 @@
                             <div class="input-group" style="margin-bottom:0;">
                                 <label class="input-label" for="annualExemptionRate">연간 중도상환 면제 한도율</label>
                                 <div class="input-with-unit">
-                                    <input type="number" step="1" id="annualExemptionRate" class="form-input" value="10" placeholder="10">
+                                    <input type="number" step="1" id="annualExemptionRate" class="form-input" value="0" placeholder="예: 10">
                                     <span class="unit-text">%</span>
                                 </div>
                             </div>
@@ -1026,6 +1041,11 @@
                     <button type="button" class="btn-reset" onclick="resetTab1Form()">초기화</button>
                     <button type="button" class="btn-submit" onclick="calculateMortgage()">계산하기</button>
                 </div>
+            </div>
+
+            <!-- TAB 1 Initial Empty State Guidance -->
+            <div id="tab1InitialGuide" class="initial-guide-card">
+                대출 금액과 연 금리를 입력하고 [계산하기]를 눌러주세요.
             </div>
 
             <!-- TAB 1 Results -->
@@ -1271,12 +1291,13 @@
                 <div class="input-group">
                     <label class="input-label" for="earlyAmount">중도상환 예정 금액</label>
                     <div class="input-with-unit">
-                        <input type="text" id="earlyAmount" class="form-input" value="50,000,000" oninput="handleAmountInput(this)" placeholder="숫자만 입력">
+                        <input type="text" id="earlyAmount" class="form-input" value="" oninput="handleAmountInput(this)" placeholder="예: 50,000,000">
                         <span class="unit-text">원</span>
                     </div>
-                    <span id="earlyAmountKorean" class="live-unit">5,000만 원</span>
+                    <span id="earlyAmountKorean" class="live-unit">0원</span>
                     <div class="chip-container">
                         <button type="button" class="chip-btn" onclick="addEarlyAmount(100000000)">+1억</button>
+                        <button type="button" class="chip-btn" onclick="addEarlyAmount(50000000)">+5천만</button>
                         <button type="button" class="chip-btn" onclick="addEarlyAmount(30000000)">+3천만</button>
                         <button type="button" class="chip-btn" onclick="addEarlyAmount(10000000)">+1천만</button>
                         <button type="button" class="chip-btn" onclick="resetEarlyAmount()">초기화</button>
@@ -1287,7 +1308,7 @@
                     <div class="input-group">
                         <label class="input-label" for="earlyFeeRate">중도상환수수료율</label>
                         <div class="input-with-unit">
-                            <input type="number" step="0.01" id="earlyFeeRate" class="form-input" value="1.2" placeholder="예: 1.2">
+                            <input type="number" step="0.01" id="earlyFeeRate" class="form-input" value="" placeholder="예: 1.2 (은행별 0.6~1.4% 수준)">
                             <span class="unit-text">%</span>
                         </div>
                     </div>
@@ -1302,16 +1323,16 @@
 
                 <div class="grid-2">
                     <div class="input-group">
-                        <label class="input-label" for="earlyRemainingDays">대출 실행 후 경과/잔여 일수</label>
+                        <label class="input-label" for="earlyRemainingDays">수수료 부과 잔여 일수 (3년=1,095일 기준)</label>
                         <div class="input-with-unit">
-                            <input type="number" id="earlyRemainingDays" class="form-input" value="540" placeholder="잔여일수">
+                            <input type="number" id="earlyRemainingDays" class="form-input" value="" placeholder="예: 540 (1년 6개월 남은 경우)">
                             <span class="unit-text">일</span>
                         </div>
                     </div>
                     <div class="input-group">
                         <label class="input-label" for="earlyExemptionPct">연간 면제 비율 (원금의 10% 등)</label>
                         <div class="input-with-unit">
-                            <input type="number" step="0.1" id="earlyExemptionPct" class="form-input" value="10" placeholder="10">
+                            <input type="number" step="0.1" id="earlyExemptionPct" class="form-input" value="0" placeholder="예: 10">
                             <span class="unit-text">%</span>
                         </div>
                     </div>
@@ -1329,6 +1350,11 @@
                     <button type="button" class="btn-reset" onclick="resetTab2Form()">초기화</button>
                     <button type="button" class="btn-submit" onclick="calculateEarlyFee()">수수료 계산하기</button>
                 </div>
+            </div>
+
+            <!-- TAB 2 Initial Empty State Guidance -->
+            <div id="tab2InitialGuide" class="initial-guide-card">
+                중도상환 예정 금액과 수수료율을 입력하고 [수수료 계산하기]를 눌러주세요.
             </div>
 
             <!-- TAB 2 Results -->
@@ -1375,9 +1401,9 @@
 
             <h3>1. 주택담보대출 상환 방식별 핵심 특징 비교</h3>
             <p><strong>원리금균등상환:</strong> 매월 납부하는 원금과 이자의 합계가 동일하여 매달 고정된 지출 계획을 세우기에 가장 유리합니다. 대출 기간 동안 자금 관리가 안정적입니다.</p>
-            <p><strong>원금균등상환:</strong> 매월 동일한 원금을 상환하고 남은 잔금에 대한 이자를 납부하므로, 대출 초기에는 납입금이 가장 많으나 시간이 지날수록 이자가 줄어들어 총 납부 이자가 가장 적습니다.</p>
+            <p><strong>원금균등상환:</strong> 매월 동일한 원금을 상환하고 남은 잔금에 대한 이자를 납부하므로, 대출 초기에는 납입금이 많으나 시간이 지날수록 이자가 줄어들어 총 납부 이자가 가장 적습니다.</p>
             <p><strong>체증식상환:</strong> 청년층이나 신혼부부를 위한 디딤돌대출 등 정책 모기지 상품에서 주로 활용되며, 소득 증가가 예상되는 미래에 대비해 초기 납입 부담을 대폭 낮추고 갈수록 납입금이 증가하는 구조입니다.</p>
-            <p><strong>만기일시상환:</strong> 매월 이자만 납부하다가 대출 만기 시점에 원금을 전액 상환하는 방식으로, 매달 월불입금 부담이 가장 적으나 만기 시 목돈 마련이 필수적입니다.</p>
+            <p><strong>만기일시상환:</strong> 매월 이자만 납부하다가 대출 만기 시점에 원금을 전액 상환하는 방식으로, 매월 월불입금 부담이 가장 적으나 만기 시 목돈 마련이 필수적입니다.</p>
 
             <h3>2. 상환 방식별 장단점 요약 비교표</h3>
             <div class="guide-table-wrapper">
@@ -1399,27 +1425,29 @@
                             <td>매월 점차 증가</td>
                             <td>매월 이자만 납부</td>
                         </tr>
-                        <td><strong>총 대출 이자</strong></td>
-                        <td>보통 수준</td>
-                        <td>가장 적음</td>
-                        <td>가장 많음</td>
-                        <td>가장 많음</td>
-                    </tr>
-                    <tr>
-                        <td><strong>초기 자금 부담</strong></td>
-                        <td>보통</td>
-                        <td>높음</td>
-                        <td>가장 낮음</td>
-                        <td>가장 낮음</td>
-                    </tr>
-                    <tr>
-                        <td><strong>주요 대상</strong></td>
-                        <td>일반 매수자</td>
-                        <td>초기 여유 차주</td>
-                        <td>청년·신혼부부 정책대출</td>
-                        <td>단기 거주 및 투자자</td>
-                    </tr>
-                </tbody>
+                        <tr>
+                            <td><strong>총 대출 이자</strong></td>
+                            <td>보통 수준</td>
+                            <td>가장 적음</td>
+                            <td>가장 많음</td>
+                            <td>가장 많음</td>
+                        </tr>
+                        <tr>
+                            <td><strong>초기 자금 부담</strong></td>
+                            <td>보통</td>
+                            <td>높음</td>
+                            <td>가장 낮음</td>
+                            <td>가장 낮음</td>
+                        </tr>
+                        <tr>
+                            <td><strong>주요 대상</strong></td>
+                            <td>일반 매수자</td>
+                            <td>초기 여유 차주</td>
+                            <td>청년·신혼부부 정책대출</td>
+                            <td>단기 거주 및 투자자</td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
 
             <h3>3. 아파트 집단대출·잔금대출 및 중도상환수수료 절감 팁</h3>
@@ -1577,7 +1605,6 @@
                     btn.classList.remove('selected');
                 }
             });
-            // If results are already shown, update hero highlight immediately
             if (lastCalculationData) {
                 updateHeroDisplay(methodKey);
             }
@@ -1593,10 +1620,10 @@
         }
 
         function convertToKorean(amount) {
-            if (amount === 0) return "0원";
-            const억 = Math.floor(amount / 100000000);
-            const만 = Math.floor((amount % 100000000) / 10000);
-            const원 = amount % 10000;
+            if (amount <= 0) return "0원";
+            const 억 = Math.floor(amount / 100000000);
+            const 만 = Math.floor((amount % 100000000) / 10000);
+            const 원 = amount % 10000;
 
             let result = "";
             if (억 > 0) result += 억 + "억 ";
@@ -1606,13 +1633,19 @@
             return result.trim();
         }
 
+        // 금액 변경 공통 동기화 함수
+        function updateAmount(inputEl, displayEl, newValue) {
+            if (newValue < 0) newValue = 0;
+            inputEl.value = newValue === 0 ? "" : formatNumber(newValue);
+            displayEl.innerText = convertToKorean(newValue);
+        }
+
         function handleAmountInput(input) {
             const rawVal = parseNumber(input.value);
-            input.value = formatNumber(rawVal);
             if (input.id === 'loanAmount') {
-                document.getElementById('loanAmountKorean').innerText = convertToKorean(rawVal);
+                updateAmount(input, document.getElementById('loanAmountKorean'), rawVal);
             } else if (input.id === 'earlyAmount') {
-                document.getElementById('earlyAmountKorean').innerText = convertToKorean(rawVal);
+                updateAmount(input, document.getElementById('earlyAmountKorean'), rawVal);
             }
         }
 
@@ -1621,14 +1654,12 @@
             const input = document.getElementById('loanAmount');
             const current = parseNumber(input.value);
             const newVal = current + val;
-            input.value = formatNumber(newVal);
-            document.getElementById('loanAmountKorean').innerText = convertToKorean(newVal);
+            updateAmount(input, document.getElementById('loanAmountKorean'), newVal);
         }
 
         function resetAmount() {
             const input = document.getElementById('loanAmount');
-            input.value = "0";
-            document.getElementById('loanAmountKorean').innerText = "0원";
+            updateAmount(input, document.getElementById('loanAmountKorean'), 0);
         }
 
         // Chip Buttons for Tab 2
@@ -1636,14 +1667,12 @@
             const input = document.getElementById('earlyAmount');
             const current = parseNumber(input.value);
             const newVal = current + val;
-            input.value = formatNumber(newVal);
-            document.getElementById('earlyAmountKorean').innerText = convertToKorean(newVal);
+            updateAmount(input, document.getElementById('earlyAmountKorean'), newVal);
         }
 
         function resetEarlyAmount() {
             const input = document.getElementById('earlyAmount');
-            input.value = "0";
-            document.getElementById('earlyAmountKorean').innerText = "0원";
+            updateAmount(input, document.getElementById('earlyAmountKorean'), 0);
         }
 
         // Presets for Term
@@ -1697,25 +1726,28 @@
         }
 
         function resetTab1Form() {
-            document.getElementById('loanAmount').value = "350,000,000";
-            document.getElementById('loanAmountKorean').innerText = "3억 5,000만 원";
-            document.getElementById('interestRate').value = "4.25";
+            const loanInput = document.getElementById('loanAmount');
+            updateAmount(loanInput, document.getElementById('loanAmountKorean'), 0);
+            document.getElementById('interestRate').value = "";
             document.getElementById('spreadRate').value = "0.00";
-            document.getElementById('annualExemptionRate').value = "10";
+            document.getElementById('annualExemptionRate').value = "0";
             setTerm(360);
             setGrace(0);
             setRepaymentMethod('equalPI');
+            document.getElementById('tab1InitialGuide').style.display = 'block';
             document.getElementById('tab1Result').classList.remove('show');
+            lastCalculationData = null;
         }
 
         function resetTab2Form() {
-            document.getElementById('earlyAmount').value = "50,000,000";
-            document.getElementById('earlyAmountKorean').innerText = "5,000만 원";
-            document.getElementById('earlyFeeRate').value = "1.2";
+            const earlyInput = document.getElementById('earlyAmount');
+            updateAmount(earlyInput, document.getElementById('earlyAmountKorean'), 0);
+            document.getElementById('earlyFeeRate').value = "";
             document.getElementById('earlyBaseYears').value = "3";
-            document.getElementById('earlyRemainingDays').value = "540";
-            document.getElementById('earlyExemptionPct').value = "10";
+            document.getElementById('earlyRemainingDays').value = "";
+            document.getElementById('earlyExemptionPct').value = "0";
             document.getElementById('remainingLoanTermMonths').value = "240";
+            document.getElementById('tab2InitialGuide').style.display = 'block';
             document.getElementById('tab2Result').classList.remove('show');
         }
 
@@ -1734,18 +1766,19 @@
 
         function calculateMortgage() {
             const principal = parseNumber(document.getElementById('loanAmount').value);
-            const baseRate = parseFloat(document.getElementById('interestRate').value) || 0;
+            const baseRate = parseFloat(document.getElementById('interestRate').value);
+
+            if (principal <= 0 || isNaN(baseRate)) {
+                alert("대출 금액과 연 금리를 올바르게 입력해주세요.");
+                return;
+            }
+
             const spreadRate = parseFloat(document.getElementById('spreadRate').value) || 0;
             const annualRate = baseRate + spreadRate;
             const totalMonths = parseInt(document.getElementById('loanTermMonths').value) || 360;
             const graceMonths = parseInt(document.getElementById('graceMonths').value) || 0;
             const monthlyRate = annualRate / 100 / 12;
             const repaymentMonths = totalMonths - graceMonths;
-
-            if (principal <= 0 || totalMonths <= 0) {
-                alert("대출 금액과 기간을 올바르게 입력해주세요.");
-                return;
-            }
 
             // 1. 원리금균등상환
             let eqSchedule = [];
@@ -1924,20 +1957,17 @@
             document.getElementById('resBInterest').innerText = Math.round(bTotalInterest).toLocaleString() + ' 원';
             document.getElementById('resBTotal').innerText = Math.round(principal + bTotalInterest).toLocaleString() + ' 원';
 
-            // Update Hero Section based on selected method
             const selectedMethod = document.getElementById('selectedRepaymentMethod').value;
             updateHeroDisplay(selectedMethod);
 
-            // Render Tables
             renderTable('tbodyEqual', eqSchedule);
             renderTable('tbodyP', pSchedule);
             renderTable('tbodyG', gSchedule);
             renderTable('tbodyB', bSchedule);
 
-            // Render SVG Chart
             renderSvgChart(principal + eqTotalInterest, principal + pTotalInterest, principal + gTotalInterest, principal + bTotalInterest);
 
-            // Show result container
+            document.getElementById('tab1InitialGuide').style.display = 'none';
             document.getElementById('tab1Result').classList.add('show');
         }
 
@@ -1957,7 +1987,6 @@
             document.getElementById('heroTotalInterest').innerText = Math.round(data.interest).toLocaleString() + ' 원';
             document.getElementById('heroTotalPayment').innerText = Math.round(data.total).toLocaleString() + ' 원';
 
-            // Highlight corresponding card
             ['cardEqualPI', 'cardEqualP', 'cardGraduated', 'cardBullet'].forEach(id => {
                 document.getElementById(id).classList.remove('highlight');
             });
@@ -2002,27 +2031,22 @@
 
             let svgHTML = `
                 <svg width="100%" height="${height}" viewBox="0 0 ${width} ${height}" preserveAspectRatio="xMidYMid meet">
-                    <!-- Grid lines -->
                     <line x1="20" y1="20" x2="620" y2="20" stroke="#e2e8f0" stroke-dasharray="4"/>
                     <line x1="20" y1="90" x2="620" y2="90" stroke="#e2e8f0" stroke-dasharray="4"/>
                     <line x1="20" y1="160" x2="620" y2="160" stroke="#cbd5e1"/>
 
-                    <!-- Bar 1: Equal PI -->
                     <rect x="50" y="${160 - hEq}" width="${barWidth}" height="${hEq}" fill="#2563eb" rx="4"/>
                     <text x="100" y="${145 - hEq}" font-size="11" font-weight="bold" fill="#0f172a" text-anchor="middle">${(totalEq / 100000000).toFixed(2)}억</text>
                     <text x="100" y="185" font-size="12" font-weight="bold" fill="#475569" text-anchor="middle">원리금균등</text>
 
-                    <!-- Bar 2: Equal P -->
                     <rect x="190" y="${160 - hP}" width="${barWidth}" height="${hP}" fill="#059669" rx="4"/>
                     <text x="240" y="${145 - hP}" font-size="11" font-weight="bold" fill="#0f172a" text-anchor="middle">${(totalP / 100000000).toFixed(2)}억</text>
                     <text x="240" y="185" font-size="12" font-weight="bold" fill="#475569" text-anchor="middle">원금균등</text>
 
-                    <!-- Bar 3: Graduated -->
                     <rect x="330" y="${160 - hG}" width="${barWidth}" height="${hG}" fill="#d97706" rx="4"/>
                     <text x="380" y="${145 - hG}" font-size="11" font-weight="bold" fill="#0f172a" text-anchor="middle">${(totalG / 100000000).toFixed(2)}억</text>
                     <text x="380" y="185" font-size="12" font-weight="bold" fill="#475569" text-anchor="middle">체증식</text>
 
-                    <!-- Bar 4: Bullet -->
                     <rect x="470" y="${160 - hB}" width="${barWidth}" height="${hB}" fill="#7c3aed" rx="4"/>
                     <text x="520" y="${145 - hB}" font-size="11" font-weight="bold" fill="#0f172a" text-anchor="middle">${(totalB / 100000000).toFixed(2)}억</text>
                     <text x="520" y="185" font-size="12" font-weight="bold" fill="#475569" text-anchor="middle">만기일시</text>
@@ -2049,17 +2073,18 @@
         // Calculation Engine (Tab 2: Early Repayment Fee)
         function calculateEarlyFee() {
             const earlyAmount = parseNumber(document.getElementById('earlyAmount').value);
-            const feeRate = parseFloat(document.getElementById('earlyFeeRate').value) || 0;
+            const feeRate = parseFloat(document.getElementById('earlyFeeRate').value);
+
+            if (earlyAmount <= 0 || isNaN(feeRate)) {
+                alert("중도상환 예정 금액과 수수료율을 올바르게 입력해주세요.");
+                return;
+            }
+
             const baseYears = parseInt(document.getElementById('earlyBaseYears').value) || 3;
             const remainingDays = parseInt(document.getElementById('earlyRemainingDays').value) || 0;
             const exemptionPct = parseFloat(document.getElementById('earlyExemptionPct').value) || 0;
             const remainingMonths = parseInt(document.getElementById('remainingLoanTermMonths').value) || 240;
             const annualRate = parseFloat(document.getElementById('interestRate').value) || 4.25;
-
-            if (earlyAmount <= 0) {
-                alert("중도상환 예정 금액을 입력해주세요.");
-                return;
-            }
 
             let exemptAmount = earlyAmount * (exemptionPct / 100);
             let targetAmount = Math.max(0, earlyAmount - exemptAmount);
@@ -2082,6 +2107,7 @@
             document.getElementById('resSavedInterestAfter').innerText = formatNumber(Math.round(savedInterest)) + ' 원';
             document.getElementById('resNetBenefit').innerText = formatNumber(Math.round(netBenefit)) + ' 원';
 
+            document.getElementById('tab2InitialGuide').style.display = 'none';
             document.getElementById('tab2Result').classList.add('show');
         }
     </script>
