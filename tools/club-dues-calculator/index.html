@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>계모임 회비 정산기 : 모임통장 총무 회비 계산 지출 결산</title>
+    <meta name="description" content="모임통장 총무 회비 계산, 지출 결산, 신규 합류 및 탈퇴 정산까지 한 번에 처리하는 스마트 계모임 회비 정산기입니다.">
+    <link rel="canonical" href="https://bebegram.com/tools/club-dues-calculator/">
+    <link rel="icon" type="image/jpeg" href="/favicon.jpg">
+    <meta property="og:title" content="계모임 회비 정산기 : 모임통장 총무 회비 계산 지출 결산">
+    <meta property="og:description" content="목표 회비 계산, 모임 지출 결산, 합류 및 탈퇴 지분 정산까지 총무 업무를 완벽하게 지원합니다.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://bebegram.com/tools/club-dues-calculator/">
+    
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "모임 인원 변경이나 중도 합류자가 발생하면 회비 정산은 어떻게 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "중도 합류자는 기존 회원들이 그동안 납부해 누적된 공금 총액과 자산 가치를 기준으로 동일 지분을 맞추기 위한 공정 가입 분담금을 산출하여 추가 납부하도록 설정합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "모임 지출 결산 시 불참자 비용은 어떻게 처리해야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "지출 항목 중 전원 참여가 아닌 특정 행사 비용이나 개인별 차등 비용이 발생할 경우, 불참자 회비 차감 또는 차등 정산 옵션을 활성화하여 정확한 1인당 단가를 산출할 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "모임통장 이자 수익과 세금은 어떻게 반영되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "목표 회비 계산 탭의 선택 조건 패널에서 연 이자율과 일반과세 15.4%를 적용하여 적립 기간 동안 예상되는 세후 이자 수익을 원금에 합산하여 확인할 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "총무가 카카오톡 단톡방에 공지할 텍스트는 어떻게 생성하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "각 탭 하단에 제공되는 정산 결과 공지문 영역의 원클릭 복사 버튼을 누르면 날짜, 항목, 1인당 금액 등이 깔끔하게 정돈된 텍스트가 클립보드에 바로 복사됩니다."
+          }
+        }
+      ]
+    }
+    </script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2750483885140323" crossorigin="anonymous"></script>
+
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --primary-light: #eff6ff;
+            --primary-border: #bfdbfe;
+            --danger: #ef4444;
+            --danger-hover: #dc2626;
+            --success: #10b981;
+            --radius: 8px;
+            --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            word-break: keep-all;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+        }
+
+        .home-link {
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .home-link:hover {
+            color: var(--primary);
+        }
+
+        .badge {
+            background-color: var(--primary-light);
+            color: var(--primary);
+            border: 1px solid var(--primary-border);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* Container */
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 0 16px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            font-size: 15px;
+            color: var(--text-muted);
+        }
+
+        /* Tabs */
+        .tabs-nav {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 24px;
+            background-color: var(--border-color);
+            padding: 4px;
+            border-radius: var(--radius);
+        }
+
+        .tab-btn {
+            background-color: transparent;
+            border: none;
+            padding: 12px 8px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-muted);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .tab-btn.active {
+            background-color: var(--card-bg);
+            color: var(--primary);
+            box-shadow: var(--shadow);
+        }
+
+        /* Card Section */
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-top: 3px solid var(--primary);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow);
+            margin-bottom: 24px;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text-main);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 15px;
+            color: var(--text-main);
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-input:focus {
+            border-color: var(--primary);
+        }
+
+        .form-input::placeholder {
+            color: #94a3b8;
+            font-weight: 400;
+        }
+
+        /* Quick Amount Chips */
+        .chip-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .chip {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .chip:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background-color: var(--primary-light);
+        }
+
+        .chip.reset {
+            color: var(--danger);
+            border-color: #fca5a5;
+            background-color: #fef2f2;
+        }
+
+        .chip.reset:hover {
+            background-color: #fee2e2;
+        }
+
+        /* Korean Amount Preview */
+        .amount-preview {
+            font-size: 13px;
+            color: var(--primary);
+            font-weight: 600;
+            margin-top: 4px;
+            min-height: 18px;
+        }
+
+        /* Collapsible Panel */
+        .accordion-header {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            padding: 12px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 20px 0;
+            transition: color 0.2s;
+        }
+
+        .accordion-header:hover {
+            color: var(--text-main);
+        }
+
+        .accordion-content {
+            display: none;
+            padding: 16px 0;
+            border-top: 1px dashed var(--border-color);
+            margin-top: -10px;
+            margin-bottom: 20px;
+        }
+
+        .accordion-content.open {
+            display: block;
+        }
+
+        /* Dynamic Rows (Expenses) */
+        .dynamic-row {
+            display: grid;
+            grid-template-columns: 2fr 2fr 40px;
+            gap: 8px;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .dynamic-row {
+                grid-template-columns: 1.5fr 1.5fr 36px;
+            }
+        }
+
+        .btn-icon {
+            background-color: #fef2f2;
+            border: 1px solid #fca5a5;
+            color: var(--danger);
+            border-radius: 6px;
+            width: 40px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-icon:hover {
+            background-color: #fee2e2;
+        }
+
+        .btn-secondary {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            margin-bottom: 16px;
+            transition: background-color 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--border-color);
+        }
+
+        /* Action Buttons Grid */
+        .action-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        @media (max-width: 768px) {
+            .action-grid {
+                grid-template-columns: 1fr 2fr;
+            }
+        }
+
+        .btn-reset-all {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 14px;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-reset-all:hover {
+            background-color: #e2e8f0;
+            color: var(--text-main);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            border: none;
+            color: #ffffff;
+            padding: 14px;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+        }
+
+        /* Result Section */
+        .result-box {
+            margin-top: 30px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 24px;
+            display: none;
+        }
+
+        .result-box.show {
+            display: block;
+        }
+
+        .result-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--text-main);
+        }
+
+        .result-card-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        @media (max-width: 768px) {
+            .result-card-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .result-item {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            padding: 14px 16px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .result-label {
+            font-size: 14px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .result-value {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-main);
+            white-space: nowrap;
+        }
+
+        .result-value.highlight {
+            color: var(--primary);
+            font-size: 18px;
+        }
+
+        /* Copy Notice Box */
+        .notice-box {
+            background-color: var(--primary-light);
+            border: 1px solid var(--primary-border);
+            padding: 16px;
+            border-radius: 6px;
+            margin-top: 16px;
+        }
+
+        .notice-textarea {
+            width: 100%;
+            height: 110px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--primary-border);
+            border-radius: 4px;
+            padding: 10px;
+            font-size: 13px;
+            color: var(--text-main);
+            resize: none;
+            outline: none;
+            font-family: inherit;
+            margin-bottom: 10px;
+        }
+
+        .btn-copy {
+            background-color: var(--primary);
+            color: #ffffff;
+            border: none;
+            padding: 10px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 600;
+            width: 100%;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn-copy:hover {
+            background-color: var(--primary-hover);
+        }
+
+        /* Guide Section */
+        .guide-section {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 30px;
+            margin-top: 40px;
+            box-shadow: var(--shadow);
+        }
+
+        .guide-section h2 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--text-main);
+        }
+
+        .guide-section h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin: 24px 0 10px 0;
+            color: var(--text-main);
+        }
+
+        .guide-section p {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+
+        .guide-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 14px;
+        }
+
+        .guide-table th, .guide-table td {
+            border: 1px solid var(--border-color);
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        .guide-table th {
+            background-color: var(--bg-color);
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .guide-table td {
+            color: var(--text-muted);
+        }
+
+        /* FAQ */
+        .faq-item {
+            border-bottom: 1px solid var(--border-color);
+            padding: 16px 0;
+        }
+
+        .faq-question {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-main);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-answer {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-top: 8px;
+            display: none;
+            line-height: 1.6;
+        }
+
+        .faq-item.open .faq-answer {
+            display: block;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 0;
+            font-size: 13px;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-color);
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 상단 네비게이션 바 -->
+    <header class="top-bar">
+        <a href="/" class="home-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            베베그램 툴박스 홈
+        </a>
+        <span class="badge">Bebegram Toolbox</span>
+    </header>
+
+    <div class="container">
+        <!-- 메인 헤더 -->
+        <div class="header">
+            <h1>계모임 회비 정산기</h1>
+            <p>모임통장 총무 회비 계산·지출 결산·신규 합류 탈퇴 정산</p>
+        </div>
+
+        <!-- 탭 네비게이션 -->
+        <div class="tabs-nav">
+            <button class="tab-btn active" onclick="switchTab(0)">목표 회비 계산</button>
+            <button class="tab-btn" onclick="switchTab(1)">모임 지출 결산</button>
+            <button class="tab-btn" onclick="switchTab(2)">합류·탈퇴 정산</button>
+        </div>
+
+        <!-- 1번 탭: 목표 회비 계산 -->
+        <div class="tab-content active" id="tab-0">
+            <div class="card">
+                <div class="section-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                    목표 회비 산출 설정
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">모임 인원수 (명)</label>
+                    <input type="text" class="form-input" id="t1-members" placeholder="예: 6" oninput="formatAndSync(this, 't1-members-preview')">
+                    <div class="amount-preview" id="t1-members-preview"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">목표 금액 (원)</label>
+                    <input type="text" class="form-input" id="t1-goal" placeholder="예: 3,000,000" oninput="formatAndSync(this, 't1-goal-preview')">
+                    <div class="chip-container">
+                        <span class="chip" onclick="addAmount('t1-goal', 1000000)">+100만</span>
+                        <span class="chip" onclick="addAmount('t1-goal', 500000)">+50만</span>
+                        <span class="chip" onclick="addAmount('t1-goal', 100000)">+10만</span>
+                        <span class="chip" onclick="addAmount('t1-goal', 10000)">+1만</span>
+                        <span class="chip reset" onclick="resetAmount('t1-goal', 't1-goal-preview')">초기화</span>
+                    </div>
+                    <div class="amount-preview" id="t1-goal-preview"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">모으는 기간 (개월)</label>
+                    <input type="text" class="form-input" id="t1-months" placeholder="예: 12" oninput="formatAndSync(this, 't1-months-preview')">
+                    <div class="amount-preview" id="t1-months-preview"></div>
+                </div>
+
+                <div class="accordion-header" onclick="toggleAccordion('t1-acc')">
+                    <span>선택 조건: 모임통장 연 금리 및 세금 설정</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                </div>
+                <div class="accordion-content" id="t1-acc">
+                    <div class="form-group">
+                        <label class="form-label">연 이자율 (%)</label>
+                        <input type="text" class="form-input" id="t1-rate" placeholder="예: 2.5" oninput="formatAndSync(this, 't1-rate-preview')">
+                        <div class="amount-preview" id="t1-rate-preview"></div>
+                    </div>
+                </div>
+
+                <div class="action-grid">
+                    <button class="btn-reset-all" onclick="resetTab(0)">초기화</button>
+                    <button class="btn-primary" onclick="calculateTab1()">계산하기</button>
+                </div>
+
+                <div class="result-box" id="t1-result">
+                    <div class="result-title">계산 결과 요약</div>
+                    <div class="result-card-grid">
+                        <div class="result-item">
+                            <span class="result-label">1인당 월 납입 회비</span>
+                            <span class="result-value highlight" id="r1-monthly">0원</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">총 적립 원금</span>
+                            <span class="result-value" id="r1-principal">0원</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">예상 세후 이자</span>
+                            <span class="result-value" id="r1-interest">0원</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">최종 만기 예상액</span>
+                            <span class="result-value" id="r1-total">0원</span>
+                        </div>
+                    </div>
+
+                    <div class="notice-box">
+                        <textarea class="notice-textarea" id="notice-1" readonly></textarea>
+                        <button class="btn-copy" onclick="copyNotice('notice-1')">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                            정산 공지문 복사하기
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2번 탭: 모임 지출 결산 -->
+        <div class="tab-content" id="tab-1">
+            <div class="card">
+                <div class="section-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    모임 지출 및 잔액 결산
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">현재 모임통장 총잔액 (원)</label>
+                    <input type="text" class="form-input" id="t2-balance" placeholder="예: 2,500,000" oninput="formatAndSync(this, 't2-balance-preview')">
+                    <div class="chip-container">
+                        <span class="chip" onclick="addAmount('t2-balance', 1000000)">+100만</span>
+                        <span class="chip" onclick="addAmount('t2-balance', 500000)">+50만</span>
+                        <span class="chip" onclick="addAmount('t2-balance', 100000)">+10만</span>
+                        <span class="chip" onclick="addAmount('t2-balance', 10000)">+1만</span>
+                        <span class="chip reset" onclick="resetAmount('t2-balance', 't2-balance-preview')">초기화</span>
+                    </div>
+                    <div class="amount-preview" id="t2-balance-preview"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">참석 인원수 (명)</label>
+                    <input type="text" class="form-input" id="t2-attendees" placeholder="예: 5" oninput="formatAndSync(this, 't2-attendees-preview')">
+                    <div class="amount-preview" id="t2-attendees-preview"></div>
+                </div>
+
+                <label class="form-label" style="margin-top:20px;">지출 항목 및 금액 입력</label>
+                <div id="expense-rows">
+                    <div class="dynamic-row">
+                        <input type="text" class="form-input" placeholder="항목명 (예: 식당 결제)">
+                        <input type="text" class="form-input" placeholder="금액 (예: 350,000)" oninput="formatAndSync(this, null)">
+                        <button class="btn-icon" onclick="removeExpenseRow(this)">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                        </button>
+                    </div>
+                </div>
+                <button class="btn-secondary" onclick="addExpenseRow()">+ 지출 항목 추가</button>
+
+                <div class="accordion-header" onclick="toggleAccordion('t2-acc')">
+                    <span>선택 옵션: 불참자 회비 차감 또는 차등 정산</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                </div>
+                <div class="accordion-content" id="t2-acc">
+                    <div class="form-group">
+                        <label class="form-label">불참 인원수 (명)</label>
+                        <input type="text" class="form-input" id="t2-absent" placeholder="예: 1" oninput="formatAndSync(this, 't2-absent-preview')">
+                        <div class="amount-preview" id="t2-absent-preview"></div>
+                    </div>
+                </div>
+
+                <div class="action-grid">
+                    <button class="btn-reset-all" onclick="resetTab(1)">초기화</button>
+                    <button class="btn-primary" onclick="calculateTab2()">결산하기</button>
+                </div>
+
+                <div class="result-box" id="t2-result">
+                    <div class="result-title">지출 결산 결과 요약</div>
+                    <div class="result-card-grid">
+                        <div class="result-item">
+                            <span class="result-label">총 지출 금액</span>
+                            <span class="result-value" id="r2-total-exp">0원</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">최종 남은 통장 잔액</span>
+                            <span class="result-value highlight" id="r2-remain">0원</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">참석자 1인당 지출 단가</span>
+                            <span class="result-value" id="r2-per-person">0원</span>
+                        </div>
+                    </div>
+
+                    <div class="notice-box">
+                        <textarea class="notice-textarea" id="notice-2" readonly></textarea>
+                        <button class="btn-copy" onclick="copyNotice('notice-2')">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                            정산 공지문 복사하기
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3번 탭: 합류·탈퇴 정산 -->
+        <div class="tab-content" id="tab-2">
+            <div class="card">
+                <div class="section-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    중도 합류 및 탈퇴 지분 정산
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">현재 모임통장 총잔액 (원)</label>
+                    <input type="text" class="form-input" id="t3-balance" placeholder="예: 4,000,000" oninput="formatAndSync(this, 't3-balance-preview')">
+                    <div class="chip-container">
+                        <span class="chip" onclick="addAmount('t3-balance', 1000000)">+100만</span>
+                        <span class="chip" onclick="addAmount('t3-balance', 500000)">+50만</span>
+                        <span class="chip" onclick="addAmount('t3-balance', 100000)">+10만</span>
+                        <span class="chip" onclick="addAmount('t3-balance', 10000)">+1만</span>
+                        <span class="chip reset" onclick="resetAmount('t3-balance', 't3-balance-preview')">초기화</span>
+                    </div>
+                    <div class="amount-preview" id="t3-balance-preview"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">기존 회원 수 (명)</label>
+                    <input type="text" class="form-input" id="t3-members" placeholder="예: 4" oninput="formatAndSync(this, 't3-members-preview')">
+                    <div class="amount-preview" id="t3-members-preview"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">신규 합류자 수 (명)</label>
+                    <input type="text" class="form-input" id="t3-join" placeholder="예: 1" oninput="formatAndSync(this, 't3-join-preview')">
+                    <div class="amount-preview" id="t3-join-preview"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">탈퇴자 수 (명)</label>
+                    <input type="text" class="form-input" id="t3-leave" placeholder="예: 0" oninput="formatAndSync(this, 't3-leave-preview')">
+                    <div class="amount-preview" id="t3-leave-preview"></div>
+                </div>
+
+                <div class="accordion-header" onclick="toggleAccordion('t3-acc')">
+                    <span>선택 옵션: 가입비 및 공금 잔류 비율 설정</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                </div>
+                <div class="accordion-content" id="t3-acc">
+                    <div class="form-group">
+                        <label class="form-label">탈퇴자 환급률 (%)</label>
+                        <input type="text" class="form-input" id="t3-refund-rate" placeholder="예: 100" oninput="formatAndSync(this, 't3-refund-rate-preview')">
+                        <div class="amount-preview" id="t3-refund-rate-preview"></div>
+                    </div>
+                </div>
+
+                <div class="action-grid">
+                    <button class="btn-reset-all" onclick="resetTab(2)">초기화</button>
+                    <button class="btn-primary" onclick="calculateTab3()">정산 계산하기</button>
+                </div>
+
+                <div class="result-box" id="t3-result">
+                    <div class="result-title">지분 정산 결과 요약</div>
+                    <div class="result-card-grid">
+                        <div class="result-item">
+                            <span class="result-label">신규 합류자 1인 분담금</span>
+                            <span class="result-value highlight" id="r3-join-pay">0원</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">탈퇴자 1인 환급 정산금</span>
+                            <span class="result-value" id="r3-leave-refund">0원</span>
+                        </div>
+                    </div>
+
+                    <div class="notice-box">
+                        <textarea class="notice-textarea" id="notice-3" readonly></textarea>
+                        <button class="btn-copy" onclick="copyNotice('notice-3')">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                            정산 공지문 복사하기
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 가이드 및 FAQ 섹션 -->
+        <section class="guide-section">
+            <h2>모임통장 총무 회비 관리 및 정산 가이드</h2>
+            <p>계모임과 동호회 운영에서 투명하고 공정한 회비 관리는 모임의 지속성을 결정하는 가장 중요한 요소입니다. 현행 기준에 맞춘 체계적인 회비 계산, 지출 결산 및 회원 변동에 따른 지분 정산 원칙을 안내합니다.</p>
+
+            <h3>1. 주요 기능별 이용 가이드</h3>
+            <table class="guide-table">
+                <thead>
+                    <tr>
+                        <th>구분</th>
+                        <th>주요 역할</th>
+                        <th>입력 및 산출 기준</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>목표 회비 계산</td>
+                        <td>여행·행사 목적 자금 마련</td>
+                        <td>인원, 목표액, 기간 입력 시 1인 월 납입액 및 이자 산출</td>
+                    </tr>
+                    <td>모임 지출 결산</td>
+                    <td>정기 모임 및 행사 지출 정산</td>
+                    <td>총잔액에서 지출 항목 차감 후 참석자 기준 1인 단가 산출</td>
+                </tr>
+                <tr>
+                    <td>합류·탈퇴 정산</td>
+                    <td>중도 멤버 변동 공정 지분 산출</td>
+                    <td>기존 적립된 자산 가치를 반영한 가입 분담금 및 환급금 계산</td>
+                </tr>
+            </table>
+
+            <h3>2. 자주 묻는 질문 (FAQ)</h3>
+            
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">
+                    <span>Q1. 모임 인원 변경이나 중도 합류자가 발생하면 회비 정산은 어떻게 하나요?</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                </div>
+                <div class="faq-answer">
+                    중도 합류자는 기존 회원들이 그동안 납부해 누적된 공금 총액과 자산 가치를 기준으로 동일 지분을 맞추기 위한 공정 가입 분담금을 산출하여 추가 납부하도록 설정합니다.
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">
+                    <span>Q2. 모임 지출 결산 시 불참자 비용은 어떻게 처리해야 하나요?</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                </div>
+                <div class="faq-answer">
+                    지출 항목 중 전원 참여가 아닌 특정 행사 비용이나 개인별 차등 비용이 발생할 경우, 불참자 회비 차감 또는 차등 정산 옵션을 활성화하여 정확한 1인당 단가를 산출할 수 있습니다.
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">
+                    <span>Q3. 모임통장 이자 수익과 세금은 어떻게 반영되나요?</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                </div>
+                <div class="faq-answer">
+                    목표 회비 계산 탭의 선택 조건 패널에서 연 이자율과 일반과세 15.4%를 적용하여 적립 기간 동안 예상되는 세후 이자 수익을 원금에 합산하여 확인할 수 있습니다.
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">
+                    <span>Q4. 총무가 카카오톡 단톡방에 공지할 텍스트는 어떻게 생성하나요?</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                </div>
+                <div class="faq-answer">
+                    각 탭 하단에 제공되는 정산 결과 공지문 영역의 원클릭 복사 버튼을 누르면 날짜, 항목, 1인당 금액 등이 깔끔하게 정돈된 텍스트가 클립보드에 바로 복사됩니다.
+                </div>
+            </div>
+        </section>
+
+        <!-- 푸터 -->
+        <!-- BBG_FOOTER_START -->
+<style id="bbg-footer-style">
+  .bbg-site-footer {
+    margin-top: 48px !important;
+    padding: 28px 16px 36px !important;
+    background: transparent !important;
+    border-top: 1px solid #e2e8f0 !important;
+    color: #64748b !important;
+    text-align: center !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Malgun Gothic", sans-serif !important;
+    font-size: 13px !important;
+    line-height: 1.6 !important;
+    box-shadow: none !important;
+  }
+  .bbg-site-footer .bbg-footer-inner {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .bbg-site-footer .bbg-footer-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    margin-bottom: 10px;
+  }
+  .bbg-site-footer .bbg-footer-links a {
+    color: #475569 !important;
+    text-decoration: none !important;
+    font-weight: 500 !important;
+    font-size: 13.5px !important;
+  }
+  .bbg-site-footer .bbg-footer-links a.bbg-privacy-link {
+    color: #0f172a !important;
+    font-weight: 600 !important;
+  }
+  .bbg-site-footer .bbg-footer-links a:hover {
+    color: #2563eb !important;
+    text-decoration: underline !important;
+  }
+  .bbg-site-footer .bbg-footer-divider {
+    color: #cbd5e1 !important;
+    font-size: 12px !important;
+    user-select: none;
+  }
+  .bbg-site-footer .bbg-footer-notice {
+    margin: 0 0 4px 0 !important;
+    color: #64748b !important;
+    font-size: 12.5px !important;
+  }
+  .bbg-site-footer .bbg-footer-copy {
+    margin: 0 !important;
+    color: #94a3b8 !important;
+    font-size: 12px !important;
+  }
+</style>
+<footer class="bbg-site-footer">
+  <div class="bbg-footer-inner">
+    <nav class="bbg-footer-links" aria-label="사이트 하단 메뉴">
+      <a href="/">베베그램 툴박스 홈</a>
+      <span class="bbg-footer-divider">|</span>
+      <a href="/privacy.html" class="bbg-privacy-link">개인정보처리방침</a>
+      <span class="bbg-footer-divider">|</span>
+      <a href="/terms.html">이용약관</a>
+    </nav>
+    <p class="bbg-footer-notice">본 사이트에서 제공하는 계산 및 시뮬레이션 결과는 참고용이며 법적 효력을 갖지 않습니다.</p>
+    <p class="bbg-footer-copy">&copy; Bebegram Toolbox. All rights reserved.</p>
+  </div>
+</footer>
+<!-- BBG_FOOTER_END -->
+    </div>
+
+    <script>
+        // 탭 전환 함수
+        function switchTab(index) {
+            const buttons = document.querySelectorAll('.tab-btn');
+            const contents = document.querySelectorAll('.tab-content');
+
+            buttons.forEach((btn, idx) => {
+                if (idx === index) {
+                    btn.classList.add('active');
+                    contents[idx].classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                    contents[idx].classList.remove('active');
+                }
+            });
+        }
+
+        // 아코디언 패널 토글
+        function toggleAccordion(id) {
+            const content = document.getElementById(id);
+            content.classList.toggle('open');
+        }
+
+        // FAQ 토글
+        function toggleFaq(item) {
+            item.classList.toggle('open');
+        }
+
+        // 숫자 천 단위 콤마 포맷 및 한글 금액 변환 동기화 함수 (공통)
+        function formatAndSync(input, previewId) {
+            let value = input.value.replace(/[^0-9.]/g, '');
+            if (value === '') {
+                input.value = '';
+                if (previewId) {
+                    document.getElementById(previewId).textContent = '';
+                }
+                return;
+            }
+
+            // 소수점 처리 (이자율 등 소수점 허용)
+            let parts = value.split('.');
+            let integerPart = parts[0];
+            let decimalPart = parts.length > 1 ? '.' + parts[1].substring(0, 2) : '';
+
+            if (integerPart !== '') {
+                integerPart = Number(integerPart).toLocaleString('ko-KR');
+            }
+
+            input.value = integerPart + decimalPart;
+
+            if (previewId) {
+                let numericValue = Number(value);
+                let previewText = '';
+                if (!isNaN(numericValue) && numericValue > 0) {
+                    previewText = convertToKoreanAmount(numericValue);
+                }
+                document.getElementById(previewId).textContent = previewText;
+            }
+        }
+
+        // 금액 한글 표기 변환 유틸
+        function convertToKoreanAmount(num) {
+            if (num === 0) return '0원';
+            let units = ['', '만', '억', '조', '경'];
+            let result = '';
+            let unitIndex = 0;
+
+            while (num > 0) {
+                let section = num % 10000;
+                if (section > 0) {
+                    result = section.toLocaleString() + units[unitIndex] + ' ' + result;
+                }
+                num = Math.floor(num / 10000);
+                unitIndex++;
+            }
+            return result.trim() + ' 원';
+        }
+
+        // 칩 버튼 클릭으로 금액 추가
+        function addAmount(inputId, amount) {
+            const input = document.getElementById(inputId);
+            let currentVal = Number(input.value.replace(/[^0-9]/g, '')) || 0;
+            let newVal = currentVal + amount;
+            input.value = newVal.toLocaleString('ko-KR');
+            
+            // 프리뷰 동기화
+            let previewId = inputId + '-preview';
+            const previewEl = document.getElementById(previewId);
+            if (previewEl) {
+                previewEl.textContent = convertToKoreanAmount(newVal);
+            }
+        }
+
+        // 금액 초기화
+        function resetAmount(inputId, previewId) {
+            const input = document.getElementById(inputId);
+            input.value = '';
+            if (previewId) {
+                document.getElementById(previewId).textContent = '';
+            }
+        }
+
+        // 탭 초기화
+        function resetTab(tabIndex) {
+            if (tabIndex === 0) {
+                document.getElementById('t1-members').value = '';
+                document.getElementById('t1-goal').value = '';
+                document.getElementById('t1-months').value = '';
+                document.getElementById('t1-rate').value = '';
+                document.getElementById('t1-members-preview').textContent = '';
+                document.getElementById('t1-goal-preview').textContent = '';
+                document.getElementById('t1-months-preview').textContent = '';
+                document.getElementById('t1-rate-preview').textContent = '';
+                document.getElementById('t1-result').classList.remove('show');
+            } else if (tabIndex === 1) {
+                document.getElementById('t2-balance').value = '';
+                document.getElementById('t2-attendees').value = '';
+                document.getElementById('t2-absent').value = '';
+                document.getElementById('t2-balance-preview').textContent = '';
+                document.getElementById('t2-attendees-preview').textContent = '';
+                document.getElementById('t2-absent-preview').textContent = '';
+                document.getElementById('expense-rows').innerHTML = `
+                    <div class="dynamic-row">
+                        <input type="text" class="form-input" placeholder="항목명 (예: 식당 결제)">
+                        <input type="text" class="form-input" placeholder="금액 (예: 350,000)" oninput="formatAndSync(this, null)">
+                        <button class="btn-icon" onclick="removeExpenseRow(this)">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                        </button>
+                    </div>
+                `;
+                document.getElementById('t2-result').classList.remove('show');
+            } else if (tabIndex === 2) {
+                document.getElementById('t3-balance').value = '';
+                document.getElementById('t3-members').value = '';
+                document.getElementById('t3-join').value = '';
+                document.getElementById('t3-leave').value = '';
+                document.getElementById('t3-refund-rate').value = '';
+                document.getElementById('t3-balance-preview').textContent = '';
+                document.getElementById('t3-members-preview').textContent = '';
+                document.getElementById('t3-join-preview').textContent = '';
+                document.getElementById('t3-leave-preview').textContent = '';
+                document.getElementById('t3-refund-rate-preview').textContent = '';
+                document.getElementById('t3-result').classList.remove('show');
+            }
+        }
+
+        // 지출 항목 동적 추가
+        function addExpenseRow() {
+            const container = document.getElementById('expense-rows');
+            const row = document.createElement('div');
+            row.className = 'dynamic-row';
+            row.innerHTML = `
+                <input type="text" class="form-input" placeholder="항목명 (예: 숙박비)">
+                <input type="text" class="form-input" placeholder="금액 (예: 500,000)" oninput="formatAndSync(this, null)">
+                <button class="btn-icon" onclick="removeExpenseRow(this)">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                </button>
+            `;
+            container.appendChild(row);
+        }
+
+        // 지출 항목 삭제
+        function removeExpenseRow(btn) {
+            const row = btn.closest('.dynamic-row');
+            const container = document.getElementById('expense-rows');
+            if (container.children.length > 1) {
+                row.remove();
+            } else {
+                alert('최소 1개의 지출 항목은 유지되어야 합니다.');
+            }
+        }
+
+        // 1번 탭 계산 로직
+        function calculateTab1() {
+            const members = Number(document.getElementById('t1-members').value.replace(/[^0-9]/g, '')) || 0;
+            const goal = Number(document.getElementById('t1-goal').value.replace(/[^0-9]/g, '')) || 0;
+            const months = Number(document.getElementById('t1-months').value.replace(/[^0-9]/g, '')) || 0;
+            const rate = Number(document.getElementById('t1-rate').value.replace(/[^0-9.]/g, '')) || 0;
+
+            if (members <= 0 || goal <= 0 || months <= 0) {
+                alert('인원수, 목표 금액, 기간을 올바르게 입력해주세요.');
+                return;
+            }
+
+            let principal = goal;
+            let interest = 0;
+            if (rate > 0) {
+                // 단순 예시 적금 이자 계산 (단리 기준 월 불입액 기준 대략치 산출)
+                let monthlyBase = goal / months;
+                let grossInterest = monthlyBase * months * (months + 1) / 2 * (rate / 100) / 12;
+                interest = Math.round(grossInterest * (1 - 0.154)); // 일반과세 15.4% 차감
+            }
+
+            let totalWithInterest = principal + interest;
+            let monthlyPerPerson = Math.ceil(totalWithInterest / members / months / 10) * 10; // 10원 단위 올림
+
+            document.getElementById('r1-monthly').textContent = monthlyPerPerson.toLocaleString() + '원';
+            document.getElementById('r1-principal').textContent = principal.toLocaleString() + '원';
+            document.getElementById('r1-interest').textContent = interest.toLocaleString() + '원';
+            document.getElementById('r1-total').textContent = totalWithInterest.toLocaleString() + '원';
+
+            let today = new Date().toISOString().split('T')[0];
+            let noticeText = `[계모임 목표 회비 안내]\n- 기준일: ${today}\n- 모임 인원: ${members}명\n- 목표 기간: ${months}개월\n- 1인당 월 납입 회비: ${monthlyPerPerson.toLocaleString()}원\n- 총 적립 예상액: ${totalWithInterest.toLocaleString()}원\n매월 정해진 날짜에 입금 부탁드립니다!`;
+            document.getElementById('notice-1').value = noticeText;
+
+            document.getElementById('t1-result').classList.add('show');
+        }
+
+        // 2번 탭 계산 로직
+        function calculateTab2() {
+            const balance = Number(document.getElementById('t2-balance').value.replace(/[^0-9]/g, '')) || 0;
+            const attendees = Number(document.getElementById('t2-attendees').value.replace(/[^0-9]/g, '')) || 0;
+            const absent = Number(document.getElementById('t2-absent').value.replace(/[^0-9]/g, '')) || 0;
+
+            if (balance <= 0 || attendees <= 0) {
+                alert('현재 총잔액과 참석 인원수를 올바르게 입력해주세요.');
+                return;
+            }
+
+            let totalExp = 0;
+            let expenseDetails = [];
+            const rows = document.querySelectorAll('#expense-rows .dynamic-row');
+            rows.forEach(row => {
+                const inputs = row.querySelectorAll('input');
+                const name = inputs[0].value.trim() || '기타 지출';
+                const amt = Number(inputs[1].value.replace(/[^0-9]/g, '')) || 0;
+                if (amt > 0) {
+                    totalExp += amt;
+                    expenseDetails.push(`${name}: ${amt.toLocaleString()}원`);
+                }
+            });
+
+            let remainBalance = balance - totalExp;
+            let perPerson = Math.ceil(totalExp / attendees / 10) * 10;
+
+            document.getElementById('r2-total-exp').textContent = totalExp.toLocaleString() + '원';
+            document.getElementById('r2-remain').textContent = remainBalance.toLocaleString() + '원';
+            document.getElementById('r2-per-person').textContent = perPerson.toLocaleString() + '원';
+
+            let today = new Date().toISOString().split('T')[0];
+            let noticeText = `[모임 지출 결산 공지]\n- 기준일: ${today}\n- 총 지출액: ${totalExp.toLocaleString()}원\n- 참석 인원: ${attendees}명 (불참 ${absent}명)\n- 1인당 지출 단가: ${perPerson.toLocaleString()}원\n- 통장 최종 잔액: ${remainBalance.toLocaleString()}원`;
+            document.getElementById('notice-2').value = noticeText;
+
+            document.getElementById('t2-result').classList.add('show');
+        }
+
+        // 3번 탭 계산 로직
+        function calculateTab3() {
+            const balance = Number(document.getElementById('t3-balance').value.replace(/[^0-9]/g, '')) || 0;
+            const members = Number(document.getElementById('t3-members').value.replace(/[^0-9]/g, '')) || 0;
+            const join = Number(document.getElementById('t3-join').value.replace(/[^0-9]/g, '')) || 0;
+            const leave = Number(document.getElementById('t3-leave').value.replace(/[^0-9]/g, '')) || 0;
+            let refundRate = Number(document.getElementById('t3-refund-rate').value.replace(/[^0-9.]/g, ''));
+            if (isNaN(refundRate) || refundRate <= 0) refundRate = 100;
+
+            if (balance <= 0 || members <= 0) {
+                alert('현재 통장 잔액과 기존 회원 수를 올바르게 입력해주세요.');
+                return;
+            }
+
+            // 기존 회원 1인당 지분 가치
+            let equityPerMember = balance / members;
+            let joinPay = Math.round(equityPerMember / 10) * 10;
+            let leaveRefund = Math.round((equityPerMember * (refundRate / 100)) / 10) * 10;
+
+            document.getElementById('r3-join-pay').textContent = join > 0 ? joinPay.toLocaleString() + '원' : '신규 인원 없음';
+            document.getElementById('r3-leave-refund').textContent = leave > 0 ? leaveRefund.toLocaleString() + '원' : '탈퇴 인원 없음';
+
+            let today = new Date().toISOString().split('T')[0];
+            let noticeText = `[회원 변동 및 지분 정산 공지]\n- 기준일: ${today}\n- 현재 총잔액: ${balance.toLocaleString()}원 (기존 ${members}명)\n- 신규 합류자 분담금: ${join > 0 ? joinPay.toLocaleString() + '원' : '해당 없음'}\n- 탈퇴자 환급 정산금: ${leave > 0 ? leaveRefund.toLocaleString() + '원' : '해당 없음'}`;
+            document.getElementById('notice-3').value = noticeText;
+
+            document.getElementById('t3-result').classList.add('show');
+        }
+
+        // 공지문 원클릭 복사
+        function copyNotice(elementId) {
+            const textarea = document.getElementById(elementId);
+            textarea.select();
+            textarea.setSelectionRange(0, 99999);
+            try {
+                navigator.clipboard.writeText(textarea.value).then(() => {
+                    alert('정산 공지문이 클립보드에 복사되었습니다. 단톡방에 바로 붙여넣기 하세요.');
+                });
+            } catch (err) {
+                alert('복사에 실패했습니다. 직접 텍스트를 선택하여 복사해주세요.');
+            }
+        }
+    </script>
+</body>
+</html>
