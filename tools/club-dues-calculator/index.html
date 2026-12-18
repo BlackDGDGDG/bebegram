@@ -278,15 +278,6 @@
             background-color: #fee2e2;
         }
 
-        /* Korean Amount Preview */
-        .amount-preview {
-            font-size: 13px;
-            color: var(--primary);
-            font-weight: 600;
-            margin-top: 4px;
-            min-height: 18px;
-        }
-
         /* Collapsible Panel */
         .accordion-header {
             background-color: var(--bg-color);
@@ -651,27 +642,24 @@
 
                 <div class="form-group">
                     <label class="form-label">모임 인원수 (명)</label>
-                    <input type="text" class="form-input" id="t1-members" placeholder="예: 6" oninput="formatAndSync(this, 't1-members-preview')">
-                    <div class="amount-preview" id="t1-members-preview"></div>
+                    <input type="text" class="form-input" id="t1-members" placeholder="예: 6" oninput="formatNumberInput(this)">
                 </div>
 
                 <div class="form-group">
                     <label class="form-label">목표 금액 (원)</label>
-                    <input type="text" class="form-input" id="t1-goal" placeholder="예: 3,000,000" oninput="formatAndSync(this, 't1-goal-preview')">
+                    <input type="text" class="form-input" id="t1-goal" placeholder="예: 3,000,000" oninput="formatNumberInput(this)">
                     <div class="chip-container">
                         <span class="chip" onclick="addAmount('t1-goal', 1000000)">+100만</span>
                         <span class="chip" onclick="addAmount('t1-goal', 500000)">+50만</span>
                         <span class="chip" onclick="addAmount('t1-goal', 100000)">+10만</span>
                         <span class="chip" onclick="addAmount('t1-goal', 10000)">+1만</span>
-                        <span class="chip reset" onclick="resetAmount('t1-goal', 't1-goal-preview')">초기화</span>
+                        <span class="chip reset" onclick="resetAmount('t1-goal')">초기화</span>
                     </div>
-                    <div class="amount-preview" id="t1-goal-preview"></div>
                 </div>
 
                 <div class="form-group">
                     <label class="form-label">모으는 기간 (개월)</label>
-                    <input type="text" class="form-input" id="t1-months" placeholder="예: 12" oninput="formatAndSync(this, 't1-months-preview')">
-                    <div class="amount-preview" id="t1-months-preview"></div>
+                    <input type="text" class="form-input" id="t1-months" placeholder="예: 12" oninput="formatNumberInput(this)">
                 </div>
 
                 <div class="accordion-header" onclick="toggleAccordion('t1-acc')">
@@ -681,8 +669,7 @@
                 <div class="accordion-content" id="t1-acc">
                     <div class="form-group">
                         <label class="form-label">연 이자율 (%)</label>
-                        <input type="text" class="form-input" id="t1-rate" placeholder="예: 2.5" oninput="formatAndSync(this, 't1-rate-preview')">
-                        <div class="amount-preview" id="t1-rate-preview"></div>
+                        <input type="text" class="form-input" id="t1-rate" placeholder="예: 2.5" oninput="formatNumberInput(this)">
                     </div>
                 </div>
 
@@ -733,28 +720,26 @@
 
                 <div class="form-group">
                     <label class="form-label">현재 모임통장 총잔액 (원)</label>
-                    <input type="text" class="form-input" id="t2-balance" placeholder="예: 2,500,000" oninput="formatAndSync(this, 't2-balance-preview')">
+                    <input type="text" class="form-input" id="t2-balance" placeholder="예: 2,500,000" oninput="formatNumberInput(this)">
                     <div class="chip-container">
                         <span class="chip" onclick="addAmount('t2-balance', 1000000)">+100만</span>
                         <span class="chip" onclick="addAmount('t2-balance', 500000)">+50만</span>
                         <span class="chip" onclick="addAmount('t2-balance', 100000)">+10만</span>
                         <span class="chip" onclick="addAmount('t2-balance', 10000)">+1만</span>
-                        <span class="chip reset" onclick="resetAmount('t2-balance', 't2-balance-preview')">초기화</span>
+                        <span class="chip reset" onclick="resetAmount('t2-balance')">초기화</span>
                     </div>
-                    <div class="amount-preview" id="t2-balance-preview"></div>
                 </div>
 
                 <div class="form-group">
                     <label class="form-label">참석 인원수 (명)</label>
-                    <input type="text" class="form-input" id="t2-attendees" placeholder="예: 5" oninput="formatAndSync(this, 't2-attendees-preview')">
-                    <div class="amount-preview" id="t2-attendees-preview"></div>
+                    <input type="text" class="form-input" id="t2-attendees" placeholder="예: 5" oninput="formatNumberInput(this)">
                 </div>
 
                 <label class="form-label" style="margin-top:20px;">지출 항목 및 금액 입력</label>
                 <div id="expense-rows">
                     <div class="dynamic-row">
                         <input type="text" class="form-input" placeholder="항목명 (예: 식당 결제)">
-                        <input type="text" class="form-input" placeholder="금액 (예: 350,000)" oninput="formatAndSync(this, null)">
+                        <input type="text" class="form-input" placeholder="금액 (예: 350,000)" oninput="formatNumberInput(this)">
                         <button class="btn-icon" onclick="removeExpenseRow(this)">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
                         </button>
@@ -769,8 +754,7 @@
                 <div class="accordion-content" id="t2-acc">
                     <div class="form-group">
                         <label class="form-label">불참 인원수 (명)</label>
-                        <input type="text" class="form-input" id="t2-absent" placeholder="예: 1" oninput="formatAndSync(this, 't2-absent-preview')">
-                        <div class="amount-preview" id="t2-absent-preview"></div>
+                        <input type="text" class="form-input" id="t2-absent" placeholder="예: 1" oninput="formatNumberInput(this)">
                     </div>
                 </div>
 
@@ -817,33 +801,29 @@
 
                 <div class="form-group">
                     <label class="form-label">현재 모임통장 총잔액 (원)</label>
-                    <input type="text" class="form-input" id="t3-balance" placeholder="예: 4,000,000" oninput="formatAndSync(this, 't3-balance-preview')">
+                    <input type="text" class="form-input" id="t3-balance" placeholder="예: 4,000,000" oninput="formatNumberInput(this)">
                     <div class="chip-container">
                         <span class="chip" onclick="addAmount('t3-balance', 1000000)">+100만</span>
                         <span class="chip" onclick="addAmount('t3-balance', 500000)">+50만</span>
                         <span class="chip" onclick="addAmount('t3-balance', 100000)">+10만</span>
                         <span class="chip" onclick="addAmount('t3-balance', 10000)">+1만</span>
-                        <span class="chip reset" onclick="resetAmount('t3-balance', 't3-balance-preview')">초기화</span>
+                        <span class="chip reset" onclick="resetAmount('t3-balance')">초기화</span>
                     </div>
-                    <div class="amount-preview" id="t3-balance-preview"></div>
                 </div>
 
                 <div class="form-group">
                     <label class="form-label">기존 회원 수 (명)</label>
-                    <input type="text" class="form-input" id="t3-members" placeholder="예: 4" oninput="formatAndSync(this, 't3-members-preview')">
-                    <div class="amount-preview" id="t3-members-preview"></div>
+                    <input type="text" class="form-input" id="t3-members" placeholder="예: 4" oninput="formatNumberInput(this)">
                 </div>
 
                 <div class="form-group">
                     <label class="form-label">신규 합류자 수 (명)</label>
-                    <input type="text" class="form-input" id="t3-join" placeholder="예: 1" oninput="formatAndSync(this, 't3-join-preview')">
-                    <div class="amount-preview" id="t3-join-preview"></div>
+                    <input type="text" class="form-input" id="t3-join" placeholder="예: 1" oninput="formatNumberInput(this)">
                 </div>
 
                 <div class="form-group">
                     <label class="form-label">탈퇴자 수 (명)</label>
-                    <input type="text" class="form-input" id="t3-leave" placeholder="예: 0" oninput="formatAndSync(this, 't3-leave-preview')">
-                    <div class="amount-preview" id="t3-leave-preview"></div>
+                    <input type="text" class="form-input" id="t3-leave" placeholder="예: 0" oninput="formatNumberInput(this)">
                 </div>
 
                 <div class="accordion-header" onclick="toggleAccordion('t3-acc')">
@@ -853,8 +833,7 @@
                 <div class="accordion-content" id="t3-acc">
                     <div class="form-group">
                         <label class="form-label">탈퇴자 환급률 (%)</label>
-                        <input type="text" class="form-input" id="t3-refund-rate" placeholder="예: 100" oninput="formatAndSync(this, 't3-refund-rate-preview')">
-                        <div class="amount-preview" id="t3-refund-rate-preview"></div>
+                        <input type="text" class="form-input" id="t3-refund-rate" placeholder="예: 100" oninput="formatNumberInput(this)">
                     </div>
                 </div>
 
@@ -907,15 +886,17 @@
                         <td>여행·행사 목적 자금 마련</td>
                         <td>인원, 목표액, 기간 입력 시 1인 월 납입액 및 이자 산출</td>
                     </tr>
-                    <td>모임 지출 결산</td>
-                    <td>정기 모임 및 행사 지출 정산</td>
-                    <td>총잔액에서 지출 항목 차감 후 참석자 기준 1인 단가 산출</td>
-                </tr>
-                <tr>
-                    <td>합류·탈퇴 정산</td>
-                    <td>중도 멤버 변동 공정 지분 산출</td>
-                    <td>기존 적립된 자산 가치를 반영한 가입 분담금 및 환급금 계산</td>
-                </tr>
+                    <tr>
+                        <td>모임 지출 결산</td>
+                        <td>정기 모임 및 행사 지출 정산</td>
+                        <td>총잔액에서 지출 항목 차감 후 참석자 기준 1인 단가 산출</td>
+                    </tr>
+                    <tr>
+                        <td>합류·탈퇴 정산</td>
+                        <td>중도 멤버 변동 공정 지분 산출</td>
+                        <td>기존 적립된 자산 가치를 반영한 가입 분담금 및 환급금 계산</td>
+                    </tr>
+                </tbody>
             </table>
 
             <h3>2. 자주 묻는 질문 (FAQ)</h3>
@@ -1062,18 +1043,14 @@
             item.classList.toggle('open');
         }
 
-        // 숫자 천 단위 콤마 포맷 및 한글 금액 변환 동기화 함수 (공통)
-        function formatAndSync(input, previewId) {
+        // 숫자 천 단위 콤마 포맷팅 함수 (하단 파란색 텍스트 제거 대응)
+        function formatNumberInput(input) {
             let value = input.value.replace(/[^0-9.]/g, '');
             if (value === '') {
                 input.value = '';
-                if (previewId) {
-                    document.getElementById(previewId).textContent = '';
-                }
                 return;
             }
 
-            // 소수점 처리 (이자율 등 소수점 허용)
             let parts = value.split('.');
             let integerPart = parts[0];
             let decimalPart = parts.length > 1 ? '.' + parts[1].substring(0, 2) : '';
@@ -1083,33 +1060,6 @@
             }
 
             input.value = integerPart + decimalPart;
-
-            if (previewId) {
-                let numericValue = Number(value);
-                let previewText = '';
-                if (!isNaN(numericValue) && numericValue > 0) {
-                    previewText = convertToKoreanAmount(numericValue);
-                }
-                document.getElementById(previewId).textContent = previewText;
-            }
-        }
-
-        // 금액 한글 표기 변환 유틸
-        function convertToKoreanAmount(num) {
-            if (num === 0) return '0원';
-            let units = ['', '만', '억', '조', '경'];
-            let result = '';
-            let unitIndex = 0;
-
-            while (num > 0) {
-                let section = num % 10000;
-                if (section > 0) {
-                    result = section.toLocaleString() + units[unitIndex] + ' ' + result;
-                }
-                num = Math.floor(num / 10000);
-                unitIndex++;
-            }
-            return result.trim() + ' 원';
         }
 
         // 칩 버튼 클릭으로 금액 추가
@@ -1118,22 +1068,12 @@
             let currentVal = Number(input.value.replace(/[^0-9]/g, '')) || 0;
             let newVal = currentVal + amount;
             input.value = newVal.toLocaleString('ko-KR');
-            
-            // 프리뷰 동기화
-            let previewId = inputId + '-preview';
-            const previewEl = document.getElementById(previewId);
-            if (previewEl) {
-                previewEl.textContent = convertToKoreanAmount(newVal);
-            }
         }
 
         // 금액 초기화
-        function resetAmount(inputId, previewId) {
+        function resetAmount(inputId) {
             const input = document.getElementById(inputId);
             input.value = '';
-            if (previewId) {
-                document.getElementById(previewId).textContent = '';
-            }
         }
 
         // 탭 초기화
@@ -1143,22 +1083,15 @@
                 document.getElementById('t1-goal').value = '';
                 document.getElementById('t1-months').value = '';
                 document.getElementById('t1-rate').value = '';
-                document.getElementById('t1-members-preview').textContent = '';
-                document.getElementById('t1-goal-preview').textContent = '';
-                document.getElementById('t1-months-preview').textContent = '';
-                document.getElementById('t1-rate-preview').textContent = '';
                 document.getElementById('t1-result').classList.remove('show');
             } else if (tabIndex === 1) {
                 document.getElementById('t2-balance').value = '';
                 document.getElementById('t2-attendees').value = '';
                 document.getElementById('t2-absent').value = '';
-                document.getElementById('t2-balance-preview').textContent = '';
-                document.getElementById('t2-attendees-preview').textContent = '';
-                document.getElementById('t2-absent-preview').textContent = '';
                 document.getElementById('expense-rows').innerHTML = `
                     <div class="dynamic-row">
                         <input type="text" class="form-input" placeholder="항목명 (예: 식당 결제)">
-                        <input type="text" class="form-input" placeholder="금액 (예: 350,000)" oninput="formatAndSync(this, null)">
+                        <input type="text" class="form-input" placeholder="금액 (예: 350,000)" oninput="formatNumberInput(this)">
                         <button class="btn-icon" onclick="removeExpenseRow(this)">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
                         </button>
@@ -1171,11 +1104,6 @@
                 document.getElementById('t3-join').value = '';
                 document.getElementById('t3-leave').value = '';
                 document.getElementById('t3-refund-rate').value = '';
-                document.getElementById('t3-balance-preview').textContent = '';
-                document.getElementById('t3-members-preview').textContent = '';
-                document.getElementById('t3-join-preview').textContent = '';
-                document.getElementById('t3-leave-preview').textContent = '';
-                document.getElementById('t3-refund-rate-preview').textContent = '';
                 document.getElementById('t3-result').classList.remove('show');
             }
         }
@@ -1187,7 +1115,7 @@
             row.className = 'dynamic-row';
             row.innerHTML = `
                 <input type="text" class="form-input" placeholder="항목명 (예: 숙박비)">
-                <input type="text" class="form-input" placeholder="금액 (예: 500,000)" oninput="formatAndSync(this, null)">
+                <input type="text" class="form-input" placeholder="금액 (예: 500,000)" oninput="formatNumberInput(this)">
                 <button class="btn-icon" onclick="removeExpenseRow(this)">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
                 </button>
@@ -1221,14 +1149,13 @@
             let principal = goal;
             let interest = 0;
             if (rate > 0) {
-                // 단순 예시 적금 이자 계산 (단리 기준 월 불입액 기준 대략치 산출)
                 let monthlyBase = goal / months;
                 let grossInterest = monthlyBase * months * (months + 1) / 2 * (rate / 100) / 12;
-                interest = Math.round(grossInterest * (1 - 0.154)); // 일반과세 15.4% 차감
+                interest = Math.round(grossInterest * (1 - 0.154));
             }
 
             let totalWithInterest = principal + interest;
-            let monthlyPerPerson = Math.ceil(totalWithInterest / members / months / 10) * 10; // 10원 단위 올림
+            let monthlyPerPerson = Math.ceil(totalWithInterest / members / months / 10) * 10;
 
             document.getElementById('r1-monthly').textContent = monthlyPerPerson.toLocaleString() + '원';
             document.getElementById('r1-principal').textContent = principal.toLocaleString() + '원';
@@ -1254,15 +1181,12 @@
             }
 
             let totalExp = 0;
-            let expenseDetails = [];
             const rows = document.querySelectorAll('#expense-rows .dynamic-row');
             rows.forEach(row => {
                 const inputs = row.querySelectorAll('input');
-                const name = inputs[0].value.trim() || '기타 지출';
                 const amt = Number(inputs[1].value.replace(/[^0-9]/g, '')) || 0;
                 if (amt > 0) {
                     totalExp += amt;
-                    expenseDetails.push(`${name}: ${amt.toLocaleString()}원`);
                 }
             });
 
@@ -1294,7 +1218,6 @@
                 return;
             }
 
-            // 기존 회원 1인당 지분 가치
             let equityPerMember = balance / members;
             let joinPay = Math.round(equityPerMember / 10) * 10;
             let leaveRefund = Math.round((equityPerMember * (refundRate / 100)) / 10) * 10;
