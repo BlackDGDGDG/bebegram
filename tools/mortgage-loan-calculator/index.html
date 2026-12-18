@@ -50,7 +50,7 @@
           "name": "중도상환수수료는 어떻게 계산되나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "중도상환수수료는 중도상환금액에 수수료율과 잔여 일수 대출 기간 비율을 곱하여 산출되며, 금융기관 약정에 따라 연간 면제 한도(원금의 10% 등)가 적용될 수 있습니다."
+            "text": "중도상환수수료는 중도상환금액에 수수료율과 잔여 일수 대출 기간 비율을 곱하여 산출되며, 금융기관 약정에 따라 최초 대출 원금 기준 연간 면제 한도(원금의 10% 등)가 적용될 수 있습니다."
           }
         }
       ]
@@ -340,6 +340,35 @@
             box-shadow: 0 0 0 1px var(--primary);
         }
 
+        /* Sub Mode Toggle for Tab 2 */
+        .sub-mode-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 16px;
+            width: 100%;
+        }
+
+        .sub-mode-btn {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            padding: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-sub);
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.15s;
+        }
+
+        .sub-mode-btn.selected {
+            background-color: var(--primary-light);
+            border-color: var(--primary);
+            color: var(--primary);
+            box-shadow: 0 0 0 1px var(--primary);
+        }
+
         /* Chip Buttons */
         .chip-container {
             display: flex;
@@ -380,6 +409,19 @@
             grid-template-columns: repeat(4, 1fr);
             gap: 8px;
             width: 100%;
+        }
+
+        .preset-grid-5 {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 6px;
+            width: 100%;
+        }
+
+        @media(max-width: 640px) {
+            .preset-grid-5 {
+                grid-template-columns: repeat(3, 1fr);
+            }
         }
 
         .preset-btn {
@@ -683,9 +725,11 @@
         .compare-row {
             display: flex;
             justify-content: space-between;
+            align-items: center;
             margin-bottom: 10px;
             font-size: 13px;
             gap: 8px;
+            width: 100%;
         }
 
         .compare-label {
@@ -696,6 +740,7 @@
             font-weight: 700;
             color: var(--text-main);
             text-align: right;
+            white-space: nowrap;
         }
 
         .compare-value.highlight-val {
@@ -1028,7 +1073,7 @@
                             <div class="input-group" style="margin-bottom:0;">
                                 <label class="input-label" for="annualExemptionRate">연간 중도상환 면제 한도율</label>
                                 <div class="input-with-unit">
-                                    <input type="number" step="1" id="annualExemptionRate" class="form-input" value="0" placeholder="예: 10">
+                                    <input type="number" step="1" id="annualExemptionRate" class="form-input" value="10" placeholder="예: 10">
                                     <span class="unit-text">%</span>
                                 </div>
                             </div>
@@ -1288,6 +1333,26 @@
                     중도상환수수료 및 절감 이자 조건
                 </div>
 
+                <!-- 최초 대출 원금 (연간 면제 한도 계산 기준) -->
+                <div class="input-group">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                        <label class="input-label" for="originalLoanAmount" style="margin-bottom:0;">최초 대출 원금 (연간 면제 한도 산정 기준)</label>
+                        <button type="button" class="chip-btn" onclick="importLoanAmountFromTab1()" style="padding: 3px 8px; font-size: 12px;">1번 탭 대출금액 불러오기</button>
+                    </div>
+                    <div class="input-with-unit">
+                        <input type="text" id="originalLoanAmount" class="form-input" value="" oninput="handleAmountInput(this)" placeholder="예: 350,000,000">
+                        <span class="unit-text">원</span>
+                    </div>
+                    <span id="originalLoanAmountKorean" class="live-unit">0원</span>
+                    <div class="chip-container">
+                        <button type="button" class="chip-btn" onclick="addOriginalAmount(100000000)">+1억</button>
+                        <button type="button" class="chip-btn" onclick="addOriginalAmount(50000000)">+5천만</button>
+                        <button type="button" class="chip-btn" onclick="addOriginalAmount(10000000)">+1천만</button>
+                        <button type="button" class="chip-btn" onclick="resetOriginalAmount()">초기화</button>
+                    </div>
+                </div>
+
+                <!-- 중도상환 예정 금액 -->
                 <div class="input-group">
                     <label class="input-label" for="earlyAmount">중도상환 예정 금액</label>
                     <div class="input-with-unit">
@@ -1298,43 +1363,80 @@
                     <div class="chip-container">
                         <button type="button" class="chip-btn" onclick="addEarlyAmount(100000000)">+1억</button>
                         <button type="button" class="chip-btn" onclick="addEarlyAmount(50000000)">+5천만</button>
-                        <button type="button" class="chip-btn" onclick="addEarlyAmount(30000000)">+3천만</button>
                         <button type="button" class="chip-btn" onclick="addEarlyAmount(10000000)">+1천만</button>
                         <button type="button" class="chip-btn" onclick="resetEarlyAmount()">초기화</button>
                     </div>
                 </div>
 
+                <!-- 수수료 부과 기간 입력 방식 서브 모드 토글 -->
+                <div class="input-group">
+                    <label class="input-label">수수료 부과 기간 입력 방식</label>
+                    <div class="sub-mode-container">
+                        <button type="button" class="sub-mode-btn selected" id="modeDateBtn" onclick="switchEarlyMode('date')">달력 날짜로 선택</button>
+                        <button type="button" class="sub-mode-btn" id="modeMonthBtn" onclick="switchEarlyMode('month')">경과 개월로 간편 선택</button>
+                    </div>
+                </div>
+
+                <!-- 모드 1: 달력 날짜 입력 박스 -->
+                <div id="earlyDateModeBox" class="input-group">
+                    <div class="grid-2">
+                        <div>
+                            <label class="input-label" for="loanStartDate">대출 실행일 (빌린 날짜)</label>
+                            <input type="date" id="loanStartDate" class="form-input" onchange="calculateRemainingDaysFromDates()">
+                        </div>
+                        <div>
+                            <label class="input-label" for="earlyTargetDate">중도상환 예정일 (갚을 날짜)</label>
+                            <input type="date" id="earlyTargetDate" class="form-input" onchange="calculateRemainingDaysFromDates()">
+                        </div>
+                    </div>
+                    <span id="dateCalculationBadge" class="live-unit" style="margin-top: 8px;">대출 실행일과 예정일을 선택해주세요.</span>
+                </div>
+
+                <!-- 모드 2: 경과 개월 간편 선택 박스 -->
+                <div id="earlyMonthModeBox" class="input-group" style="display: none;">
+                    <label class="input-label">대출 후 지난 기간 선택 (또는 직접 입력)</label>
+                    <div class="preset-grid-5" id="elapsedMonthPresets">
+                        <button type="button" class="preset-btn" onclick="setElapsedMonths(6)">6개월 경과</button>
+                        <button type="button" class="preset-btn selected" onclick="setElapsedMonths(12)">1년 경과</button>
+                        <button type="button" class="preset-btn" onclick="setElapsedMonths(18)">1년 6개월</button>
+                        <button type="button" class="preset-btn" onclick="setElapsedMonths(24)">2년 경과</button>
+                        <button type="button" class="preset-btn" onclick="setElapsedMonths(30)">2년 6개월</button>
+                    </div>
+                    <div style="margin-top: 8px;">
+                        <div class="input-with-unit">
+                            <input type="number" id="elapsedMonthsInput" class="form-input" value="12" min="0" max="60" oninput="onElapsedMonthsInput(this.value)">
+                            <span class="unit-text">개월 경과</span>
+                        </div>
+                    </div>
+                    <span id="monthCalculationBadge" class="live-unit" style="margin-top: 8px;"></span>
+                </div>
+
+                <!-- Hidden inputs for calculated days -->
+                <input type="hidden" id="earlyRemainingDays" value="730">
+                <input type="hidden" id="earlyBaseDays" value="1095">
+
+                <!-- 중도상환수수료율 & 연간 면제 비율 -->
                 <div class="grid-2">
                     <div class="input-group">
                         <label class="input-label" for="earlyFeeRate">중도상환수수료율</label>
                         <div class="input-with-unit">
-                            <input type="number" step="0.01" id="earlyFeeRate" class="form-input" value="" placeholder="예: 1.2 (은행별 0.6~1.4% 수준)">
+                            <input type="number" step="0.01" id="earlyFeeRate" class="form-input" value="1.2" placeholder="예: 1.2 (보통 0.6~1.4%)">
                             <span class="unit-text">%</span>
                         </div>
-                    </div>
-                    <div class="input-group">
-                        <label class="input-label" for="earlyBaseYears">수수료 부과 기준기간</label>
-                        <div class="input-with-unit">
-                            <input type="number" id="earlyBaseYears" class="form-input" value="3" placeholder="예: 3">
-                            <span class="unit-text">년</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="grid-2">
-                    <div class="input-group">
-                        <label class="input-label" for="earlyRemainingDays">수수료 부과 잔여 일수 (3년=1,095일 기준)</label>
-                        <div class="input-with-unit">
-                            <input type="number" id="earlyRemainingDays" class="form-input" value="" placeholder="예: 540 (1년 6개월 남은 경우)">
-                            <span class="unit-text">일</span>
+                        <div class="chip-container">
+                            <button type="button" class="chip-btn" onclick="setFeeRate(0.6)">0.6%</button>
+                            <button type="button" class="chip-btn" onclick="setFeeRate(0.7)">0.7%</button>
+                            <button type="button" class="chip-btn" onclick="setFeeRate(1.2)">1.2%</button>
+                            <button type="button" class="chip-btn" onclick="setFeeRate(1.4)">1.4%</button>
                         </div>
                     </div>
                     <div class="input-group">
-                        <label class="input-label" for="earlyExemptionPct">연간 면제 비율 (원금의 10% 등)</label>
+                        <label class="input-label" for="earlyExemptionPct">연간 수수료 면제 비율</label>
                         <div class="input-with-unit">
-                            <input type="number" step="0.1" id="earlyExemptionPct" class="form-input" value="0" placeholder="예: 10">
+                            <input type="number" step="1" id="earlyExemptionPct" class="form-input" value="10" placeholder="예: 10">
                             <span class="unit-text">%</span>
                         </div>
+                        <span class="live-unit" style="font-weight: normal; color: var(--text-muted);">최초 대출 원금 기준 매년 면제</span>
                     </div>
                 </div>
 
@@ -1360,34 +1462,24 @@
             <!-- TAB 2 Results -->
             <div id="tab2Result" class="result-container">
                 <div class="section-title">중도상환 분석 결과</div>
-                <div class="comparison-grid" style="grid-template-columns: repeat(3, 1fr);">
+                <div class="comparison-grid" style="grid-template-columns: 1fr;">
                     <div class="compare-card highlight">
-                        <div class="compare-card-title">예상 수수료</div>
+                        <div class="compare-card-title">종합 실익 분석</div>
                         <div class="compare-row" style="margin-top:12px;">
-                            <span class="compare-label">부과 대상 금액</span>
+                            <span class="compare-label">수수료 부과 대상 금액</span>
                             <span class="compare-value" id="resTargetAmount">-</span>
                         </div>
                         <div class="compare-row">
                             <span class="compare-label">최종 중도상환수수료</span>
-                            <span class="compare-value highlight-val" id="resFeeFinal" style="font-size:15px;">-</span>
-                        </div>
-                    </div>
-                    <div class="compare-card">
-                        <div class="compare-card-title">향후 절감 이자</div>
-                        <div class="compare-row" style="margin-top:12px;">
-                            <span class="compare-label">남은 기간 예상 이자</span>
-                            <span class="compare-value" id="resSavedInterestBefore">-</span>
+                            <span class="compare-value" id="resFeeFinal" style="color:var(--primary);">-</span>
                         </div>
                         <div class="compare-row">
-                            <span class="compare-label">상환 후 총 절감액</span>
-                            <span class="compare-value highlight-val" id="resSavedInterestAfter" style="font-size:15px;">-</span>
+                            <span class="compare-label">향후 절감 이자 (예상)</span>
+                            <span class="compare-value" id="resSavedInterestAfter">-</span>
                         </div>
-                    </div>
-                    <div class="compare-card">
-                        <div class="compare-card-title">종합 실익 분석</div>
-                        <div class="compare-row" style="margin-top:12px;">
-                            <span class="compare-label">순 이익 (절감이자 - 수수료)</span>
-                            <span class="compare-value highlight-val" id="resNetBenefit" style="font-size:15px;">-</span>
+                        <div class="compare-row" style="border-top: 1px solid var(--border-color); padding-top: 10px; margin-top: 10px;">
+                            <span class="compare-label" style="font-weight:700; color:var(--text-main);">순 이익 (절감이자 - 수수료)</span>
+                            <span class="compare-value highlight-val" id="resNetBenefit" style="font-size:16px;">-</span>
                         </div>
                     </div>
                 </div>
@@ -1400,7 +1492,7 @@
             <p>아파트 및 주택 매매 시 필수적인 주택담보대출(주담대)은 현행 시중 은행 및 정책 모기지 기준에 맞춰 상환 전략을 세우는 것이 중요합니다. 본 계산기는 원리금균등상환, 원금균등상환, 체증식상환, 만기일시상환 등 네 가지 주요 상환 방식을 정밀 비교하여 최적의 자금 계획을 수립하도록 지원합니다.</p>
 
             <h3>1. 주택담보대출 상환 방식별 핵심 특징 비교</h3>
-            <p><strong>원리금균등상환:</strong> 매월 납부하는 원금과 이자의 합계가 동일하여 매달 고정된 지출 계획을 세우기에 가장 유리합니다. 대출 기간 동안 자금 관리가 안정적입니다.</p>
+            <p><strong>원리금균등상환:</strong> 매월 납부하는 원금과 이자의 합계가 균일하여 매달 고정된 지출 계획을 세우기에 가장 유리합니다. 대출 기간 동안 자금 관리가 안정적입니다.</p>
             <p><strong>원금균등상환:</strong> 매월 동일한 원금을 상환하고 남은 잔금에 대한 이자를 납부하므로, 대출 초기에는 납입금이 많으나 시간이 지날수록 이자가 줄어들어 총 납부 이자가 가장 적습니다.</p>
             <p><strong>체증식상환:</strong> 청년층이나 신혼부부를 위한 디딤돌대출 등 정책 모기지 상품에서 주로 활용되며, 소득 증가가 예상되는 미래에 대비해 초기 납입 부담을 대폭 낮추고 갈수록 납입금이 증가하는 구조입니다.</p>
             <p><strong>만기일시상환:</strong> 매월 이자만 납부하다가 대출 만기 시점에 원금을 전액 상환하는 방식으로, 매월 월불입금 부담이 가장 적으나 만기 시 목돈 마련이 필수적입니다.</p>
@@ -1451,7 +1543,7 @@
             </div>
 
             <h3>3. 아파트 집단대출·잔금대출 및 중도상환수수료 절감 팁</h3>
-            <p>아파트 입주 시 집단대출이나 잔금대출을 실행한 후 거치 기간을 설정하면 초기 자금 압박을 줄일 수 있으나, 거치 기간 동안 원금 상환이 이루어지지 않아 총 이자 부담이 늘어납니다. 또한 중도상환수수료는 대개 대출 실행 후 일정 기간(현행 기준 통상 3년) 내에만 부과되며, 연간 대출 원금의 10% 범위 내 수수료 면제 제도를 적극 활용하면 금융 비용을 크게 절감할 수 있습니다.</p>
+            <p>아파트 입주 시 집단대출이나 잔금대출을 실행한 후 거치 기간을 설정하면 초기 자금 압박을 줄일 수 있으나, 거치 기간 동안 원금 상환이 이루어지지 않아 총 이자 부담이 늘어납니다. 또한 중도상환수수료는 대개 대출 실행 후 일정 기간(현행 기준 통상 3년) 내에만 부과되며, 최초 대출 원금 기준 연간 면제 한도 제도를 적극 활용하면 금융 비용을 크게 절감할 수 있습니다.</p>
 
             <h3>4. 자주 묻는 질문 (FAQ)</h3>
             
@@ -1491,7 +1583,7 @@
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
                 </div>
                 <div class="faq-accordion-content">
-                    중도상환수수료는 중도상환금액에 수수료율과 잔여 일수 대출 기간 비율을 곱하여 산출되며, 금융기관 약정에 따라 연간 면제 한도(원금의 10% 등)가 적용될 수 있습니다.
+                    중도상환수수료는 중도상환금액에 수수료율과 잔여 일수 대출 기간 비율을 곱하여 산출되며, 최초 대출 원금 기준 연간 면제 한도(원금의 10% 등)가 적용될 수 있습니다.
                 </div>
             </div>
         </section>
@@ -1571,6 +1663,23 @@
 
     <!-- JavaScript Logic -->
     <script>
+        // 초기 로드시 오늘 날짜 자동 세팅
+        window.addEventListener('DOMContentLoaded', () => {
+            const today = new Date().toISOString().split('T')[0];
+            const targetDateInput = document.getElementById('earlyTargetDate');
+            if (targetDateInput && !targetDateInput.value) {
+                targetDateInput.value = today;
+            }
+            // 기본 대출 실행일: 1년 전으로 기본 세팅
+            const oneYearAgo = new Date();
+            oneYearAgo.setFullYear(oneYearAgo.getFullYear() - 1);
+            const startDateInput = document.getElementById('loanStartDate');
+            if (startDateInput && !startDateInput.value) {
+                startDateInput.value = oneYearAgo.toISOString().split('T')[0];
+            }
+            calculateRemainingDaysFromDates();
+        });
+
         // Tab switching
         function switchTab(index) {
             const buttons = document.querySelectorAll('.tab-menu .tab-btn');
@@ -1646,6 +1755,8 @@
                 updateAmount(input, document.getElementById('loanAmountKorean'), rawVal);
             } else if (input.id === 'earlyAmount') {
                 updateAmount(input, document.getElementById('earlyAmountKorean'), rawVal);
+            } else if (input.id === 'originalLoanAmount') {
+                updateAmount(input, document.getElementById('originalLoanAmountKorean'), rawVal);
             }
         }
 
@@ -1662,7 +1773,27 @@
             updateAmount(input, document.getElementById('loanAmountKorean'), 0);
         }
 
-        // Chip Buttons for Tab 2
+        // Chip Buttons for Tab 2 (Original Principal)
+        function addOriginalAmount(val) {
+            const input = document.getElementById('originalLoanAmount');
+            const current = parseNumber(input.value);
+            const newVal = current + val;
+            updateAmount(input, document.getElementById('originalLoanAmountKorean'), newVal);
+        }
+
+        function resetOriginalAmount() {
+            const input = document.getElementById('originalLoanAmount');
+            updateAmount(input, document.getElementById('originalLoanAmountKorean'), 0);
+        }
+
+        function importLoanAmountFromTab1() {
+            const tab1Val = document.getElementById('loanAmount').value;
+            const origInput = document.getElementById('originalLoanAmount');
+            origInput.value = tab1Val;
+            updateAmount(origInput, document.getElementById('originalLoanAmountKorean'), parseNumber(tab1Val));
+        }
+
+        // Chip Buttons for Tab 2 (Early Amount)
         function addEarlyAmount(val) {
             const input = document.getElementById('earlyAmount');
             const current = parseNumber(input.value);
@@ -1673,6 +1804,105 @@
         function resetEarlyAmount() {
             const input = document.getElementById('earlyAmount');
             updateAmount(input, document.getElementById('earlyAmountKorean'), 0);
+        }
+
+        // Sub Mode Toggle for Tab 2
+        let currentEarlyMode = 'date'; // 'date' or 'month'
+
+        function switchEarlyMode(mode) {
+            currentEarlyMode = mode;
+            const dateBtn = document.getElementById('modeDateBtn');
+            const monthBtn = document.getElementById('modeMonthBtn');
+            const dateBox = document.getElementById('earlyDateModeBox');
+            const monthBox = document.getElementById('earlyMonthModeBox');
+
+            if (mode === 'date') {
+                dateBtn.classList.add('selected');
+                monthBtn.classList.remove('selected');
+                dateBox.style.display = 'block';
+                monthBox.style.display = 'none';
+                calculateRemainingDaysFromDates();
+            } else {
+                monthBtn.classList.add('selected');
+                dateBtn.classList.remove('selected');
+                monthBox.style.display = 'block';
+                dateBox.style.display = 'none';
+                calculateRemainingDaysFromMonths(parseInt(document.getElementById('elapsedMonthsInput').value) || 12);
+            }
+        }
+
+        function calculateRemainingDaysFromDates() {
+            const startStr = document.getElementById('loanStartDate').value;
+            const targetStr = document.getElementById('earlyTargetDate').value;
+            const badge = document.getElementById('dateCalculationBadge');
+
+            if (!startStr || !targetStr) {
+                badge.innerText = "대출 실행일과 예정일을 모두 선택해주세요.";
+                return;
+            }
+
+            const startDate = new Date(startStr);
+            const targetDate = new Date(targetStr);
+            const diffTime = targetDate - startDate;
+            const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+
+            const baseDays = 1095; // 3년
+            document.getElementById('earlyBaseDays').value = baseDays;
+
+            if (diffDays < 0) {
+                badge.innerText = "중도상환 예정일이 대출 실행일보다 빠를 수 없습니다.";
+                document.getElementById('earlyRemainingDays').value = 0;
+                return;
+            }
+
+            const remainingDays = Math.max(0, baseDays - diffDays);
+            document.getElementById('earlyRemainingDays').value = remainingDays;
+
+            if (diffDays >= baseDays) {
+                badge.innerText = `자동 계산됨: 수수료 면제 기간 도래 (실행일로부터 ${diffDays}일 경과, 수수료 0원)`;
+            } else {
+                badge.innerText = `자동 계산됨: 수수료 면제까지 ${remainingDays}일 남음 / 총 기준 ${baseDays}일 (실행일로부터 ${diffDays}일 경과)`;
+            }
+        }
+
+        function setElapsedMonths(months) {
+            document.getElementById('elapsedMonthsInput').value = months;
+            const buttons = document.querySelectorAll('#elapsedMonthPresets .preset-btn');
+            buttons.forEach(btn => {
+                if (btn.getAttribute('onclick').includes(`(${months})`)) {
+                    btn.classList.add('selected');
+                } else {
+                    btn.classList.remove('selected');
+                }
+            });
+            calculateRemainingDaysFromMonths(months);
+        }
+
+        function onElapsedMonthsInput(val) {
+            const months = parseInt(val) || 0;
+            const buttons = document.querySelectorAll('#elapsedMonthPresets .preset-btn');
+            buttons.forEach(btn => btn.classList.remove('selected'));
+            calculateRemainingDaysFromMonths(months);
+        }
+
+        function calculateRemainingDaysFromMonths(elapsedMonths) {
+            const badge = document.getElementById('monthCalculationBadge');
+            const baseDays = 1095; // 3년
+            document.getElementById('earlyBaseDays').value = baseDays;
+
+            const elapsedDays = Math.round(elapsedMonths * 30.4375);
+            const remainingDays = Math.max(0, baseDays - elapsedDays);
+            document.getElementById('earlyRemainingDays').value = remainingDays;
+
+            if (elapsedMonths >= 36) {
+                badge.innerText = `간편 환산됨: 수수료 면제 기간 도래 (${elapsedMonths}개월 경과, 수수료 0원)`;
+            } else {
+                badge.innerText = `간편 환산됨: 수수료 면제까지 약 ${remainingDays}일 남음 (${elapsedMonths}개월 경과 / 총 1,095일)`;
+            }
+        }
+
+        function setFeeRate(rate) {
+            document.getElementById('earlyFeeRate').value = rate;
         }
 
         // Presets for Term
@@ -1730,7 +1960,7 @@
             updateAmount(loanInput, document.getElementById('loanAmountKorean'), 0);
             document.getElementById('interestRate').value = "";
             document.getElementById('spreadRate').value = "0.00";
-            document.getElementById('annualExemptionRate').value = "0";
+            document.getElementById('annualExemptionRate').value = "10";
             setTerm(360);
             setGrace(0);
             setRepaymentMethod('equalPI');
@@ -1742,10 +1972,10 @@
         function resetTab2Form() {
             const earlyInput = document.getElementById('earlyAmount');
             updateAmount(earlyInput, document.getElementById('earlyAmountKorean'), 0);
-            document.getElementById('earlyFeeRate').value = "";
-            document.getElementById('earlyBaseYears').value = "3";
-            document.getElementById('earlyRemainingDays').value = "";
-            document.getElementById('earlyExemptionPct').value = "0";
+            const origInput = document.getElementById('originalLoanAmount');
+            updateAmount(origInput, document.getElementById('originalLoanAmountKorean'), 0);
+            document.getElementById('earlyFeeRate').value = "1.2";
+            document.getElementById('earlyExemptionPct').value = "10";
             document.getElementById('remainingLoanTermMonths').value = "240";
             document.getElementById('tab2InitialGuide').style.display = 'block';
             document.getElementById('tab2Result').classList.remove('show');
@@ -2073,6 +2303,7 @@
         // Calculation Engine (Tab 2: Early Repayment Fee)
         function calculateEarlyFee() {
             const earlyAmount = parseNumber(document.getElementById('earlyAmount').value);
+            const originalAmount = parseNumber(document.getElementById('originalLoanAmount').value);
             const feeRate = parseFloat(document.getElementById('earlyFeeRate').value);
 
             if (earlyAmount <= 0 || isNaN(feeRate)) {
@@ -2080,20 +2311,27 @@
                 return;
             }
 
-            const baseYears = parseInt(document.getElementById('earlyBaseYears').value) || 3;
             const remainingDays = parseInt(document.getElementById('earlyRemainingDays').value) || 0;
+            const baseDays = parseInt(document.getElementById('earlyBaseDays').value) || 1095;
             const exemptionPct = parseFloat(document.getElementById('earlyExemptionPct').value) || 0;
             const remainingMonths = parseInt(document.getElementById('remainingLoanTermMonths').value) || 240;
             const annualRate = parseFloat(document.getElementById('interestRate').value) || 4.25;
 
-            let exemptAmount = earlyAmount * (exemptionPct / 100);
-            let targetAmount = Math.max(0, earlyAmount - exemptAmount);
+            // 최초 대출 원금 기준 연간 면제 한도 산정
+            let exemptAmount = 0;
+            if (originalAmount > 0) {
+                // 예: 매년 원금의 10% 면제
+                exemptAmount = originalAmount * (exemptionPct / 100);
+            } else {
+                // 최초 원금을 입력하지 않았을 경우 중도상환 금액 기준으로 대체 적용하며 안내
+                exemptAmount = earlyAmount * (exemptionPct / 100);
+            }
 
-            let baseDays = baseYears * 365;
+            let targetAmount = Math.max(0, earlyAmount - exemptAmount);
             let effectiveDays = Math.min(remainingDays, baseDays);
 
             let fee = targetAmount * (feeRate / 100) * (effectiveDays / baseDays);
-            if (remainingDays > baseDays) {
+            if (remainingDays >= baseDays) {
                 fee = 0;
             }
 
@@ -2103,7 +2341,6 @@
 
             document.getElementById('resTargetAmount').innerText = formatNumber(Math.round(targetAmount)) + ' 원';
             document.getElementById('resFeeFinal').innerText = formatNumber(Math.round(fee)) + ' 원';
-            document.getElementById('resSavedInterestBefore').innerText = formatNumber(Math.round(savedInterest * 1.2)) + ' 원';
             document.getElementById('resSavedInterestAfter').innerText = formatNumber(Math.round(savedInterest)) + ' 원';
             document.getElementById('resNetBenefit').innerText = formatNumber(Math.round(netBenefit)) + ' 원';
 
