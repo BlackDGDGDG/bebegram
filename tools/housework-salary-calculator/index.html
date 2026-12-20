@@ -24,12 +24,8 @@
           "@type": "Question",
           "name": "가사 및 육아 노동 가치는 어떤 기준으로 산출되나요?",
           "acceptedAnswer": {
-            "@type": "Question",
-            "name": "가사 및 육아 노동 가치는 어떤 기준으로 산출되나요?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "최저시급 기준이 아닌 전문 가사 도우미 및 베이비시터, 산후관리사 등 현행 민간 외주 시장의 실제 대체 서비스 단가를 기준으로 산출됩니다. 기본 가사 및 조리는 시간당 18,000원, 전담 육아 및 학습 케어는 시간당 20,000원을 기본 적용합니다."
-            }
+            "@type": "Answer",
+            "text": "최저시급 기준이 아닌 전문 가사 도우미 및 베이비시터, 산후관리사 등 현행 민간 외주 시장의 실제 대체 서비스 단가를 기준으로 산출됩니다. 기본 가사 및 조리는 시간당 18,000원, 전담 육아 및 학습 케어는 시간당 20,000원을 기본 적용합니다."
           }
         },
         {
@@ -642,7 +638,7 @@
 
     <header>
         <div class="nav-container">
-            <a href="/" class="nav-home-link">&#8592; 베베그램 툴박스 홈</a>
+            <a href="/" class="nav-home-link">&larr; 베베그램 툴박스 홈</a>
             <span class="nav-badge">Bebegram Toolbox</span>
         </div>
     </header>
@@ -822,7 +818,7 @@
             </ul>
 
             <h3>2. 노동 가치 산출 공식 및 기준표</h3>
-            <p>본 측정기는 주 5일 근무 기준을 확장하여 365일 연중 무휴 가동되는 가정 노동의 특성을 반영합니다. 월 환산 금액은 일일 노동 시간의 총합에 30.5일을 곱하여 산정합니다.</p>
+            <p>본 측정기는 주 5일 근무 기준을 확장하여 연중 무휴 가동되는 가정 노동의 특성을 반영합니다. 월 환산 금액은 일일 노동 시간의 총합에 30.5일을 곱하여 산정합니다.</p>
             
             <table class="guide-table">
                 <thead>
@@ -947,7 +943,7 @@
 </footer>
 <!-- BBG_FOOTER_END -->
 
-    <div class="toast-message" id="toast">클립보드에 링크가 복사되었습니다.</div>
+    <div class="toast-message" id="toast">링크가 복사되었습니다.</div>
 
     <script>
         // 슬라이더 값 연동
@@ -1032,13 +1028,11 @@
             // 주말 및 야간 수당 산출
             let annualWeekend = 0;
             if (useWeekend) {
-                // 주말(연 104일) 독박육아 가산 (기본 돌봄의 50% 추가)
                 annualWeekend = (dailyChildcare * 0.5) * 104;
             }
 
             let annualNight = 0;
             if (useNight) {
-                // 야간 새벽 케어 (하루 평균 1시간 추가 심야 가산 가정)
                 annualNight = (rateCare * 0.5) * 1 * daysPerYear;
             }
 
@@ -1137,9 +1131,161 @@
             }, 3000);
         }
 
-        // Canvas 기반 이미지 저장 기능 (외부 라이브러리 없이 기본 구현 또는 텍스트 대체 안내)
+        // 순수 HTML5 Canvas 2D API를 활용한 고해상도 PNG 이미지 즉시 다운로드 기능
         function saveAsImage() {
-            showToast('급여명세서 텍스트 요약이 클립보드에 저장되었습니다. (이미지 저장 기능 준비중)');
+            const canvas = document.createElement('canvas');
+            canvas.width = 900;
+            canvas.height = 1120;
+            const ctx = canvas.getContext('2d');
+
+            // 1. 전체 배경 (#f8fafc)
+            ctx.fillStyle = '#f8fafc';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // 2. 메인 흰색 카드 배경 (#ffffff) 및 테두리 (#e2e8f0)
+            ctx.fillStyle = '#ffffff';
+            ctx.strokeStyle = '#e2e8f0';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.roundRect(40, 40, 820, 1040, 8);
+            ctx.fill();
+            ctx.stroke();
+
+            // 3. 카드 상단 로열블루 포인트 바 (#2563eb, 높이 6px)
+            ctx.fillStyle = '#2563eb';
+            ctx.beginPath();
+            ctx.roundRect(40, 40, 820, 6, [8, 8, 0, 0]);
+            ctx.fill();
+
+            // 4. 헤더 텍스트 영역
+            ctx.fillStyle = '#64748b';
+            ctx.font = '500 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+            ctx.fillText('BEBEGRAM HOUSEWORK & PARENTING VALUE SYSTEM', 80, 100);
+
+            ctx.fillStyle = '#0f172a';
+            ctx.font = '700 24px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+            ctx.fillText('가사·육아 가치 환산 급여명세서', 80, 134);
+
+            // 직급 비교 배지 렌더링
+            const rankText = document.getElementById('result-rank-badge').textContent;
+            ctx.font = '600 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+            const badgeWidth = ctx.measureText(rankText).width + 28;
+            const badgeX = 820 - badgeWidth - 40;
+            const badgeY = 106;
+
+            ctx.fillStyle = '#eff6ff';
+            ctx.strokeStyle = '#bfdbfe';
+            ctx.beginPath();
+            ctx.roundRect(badgeX, badgeY, badgeWidth, 32, 16);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#2563eb';
+            ctx.fillText(rankText, badgeX + 14, badgeY + 21);
+
+            // 구분선
+            ctx.strokeStyle = '#0f172a';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(80, 165);
+            ctx.lineTo(820, 165);
+            ctx.stroke();
+
+            // 5. 메인 요약 박스
+            ctx.fillStyle = '#f8fafc';
+            ctx.strokeStyle = '#e2e8f0';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.roundRect(80, 195, 740, 110, 8);
+            ctx.fill();
+            ctx.stroke();
+
+            // 환산 연봉
+            ctx.fillStyle = '#64748b';
+            ctx.font = '13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+            ctx.fillText('환산 연봉 (세전 기준)', 110, 232);
+
+            const annualSalaryText = document.getElementById('res-annual-salary').textContent;
+            ctx.fillStyle = '#2563eb';
+            ctx.font = '700 26px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+            ctx.fillText(annualSalaryText, 110, 268);
+
+            // 월 환산 급여
+            ctx.fillStyle = '#64748b';
+            ctx.font = '13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+            ctx.fillText('월 환산 급여', 470, 232);
+
+            const monthlySalaryText = document.getElementById('res-monthly-salary').textContent;
+            ctx.fillStyle = '#0f172a';
+            ctx.font = '700 26px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+            ctx.fillText(monthlySalaryText, 470, 268);
+
+            // 6. 지급 내역 테이블 헤더
+            ctx.fillStyle = '#f8fafc';
+            ctx.fillRect(80, 345, 740, 42);
+            ctx.strokeStyle = '#e2e8f0';
+            ctx.strokeRect(80, 345, 740, 42);
+
+            ctx.fillStyle = '#64748b';
+            ctx.font = '600 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+            ctx.fillText('지급 항목 및 산출 기준', 105, 371);
+            ctx.fillText('산출 금액', 710, 371);
+
+            // 7. 지급 내역 행 데이터 구성
+            const items = [
+                { name: '기본 가사급 (조리 및 식사 준비)', value: document.getElementById('res-item-cooking').textContent },
+                { name: '정리 정돈급 (청소 및 빨래 관리)', value: document.getElementById('res-item-cleaning').textContent },
+                { name: '육아 전담급 (순수 돌봄 및 학습케어)', value: document.getElementById('res-item-childcare').textContent }
+            ];
+
+            if (document.getElementById('check-weekend').checked) {
+                items.push({ name: '주말 특근 수당 (독박육아 가산)', value: document.getElementById('res-item-weekend').textContent });
+            }
+            if (document.getElementById('check-night').checked) {
+                items.push({ name: '야간 및 새벽 케어 심야 수당', value: document.getElementById('res-item-night').textContent });
+            }
+
+            let currentY = 387;
+            ctx.font = '14px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+            
+            items.forEach((item) => {
+                currentY += 52;
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(80, currentY - 35, 740, 52);
+                
+                ctx.strokeStyle = '#e2e8f0';
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(80, currentY + 17);
+                ctx.lineTo(820, currentY + 17);
+                ctx.stroke();
+
+                ctx.fillStyle = '#0f172a';
+                ctx.fillText(item.name, 105, currentY);
+
+                ctx.textAlign = 'right';
+                ctx.fillText(item.value, 795, currentY);
+                ctx.textAlign = 'left';
+            });
+
+            // 8. 하단 워터마크
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('Bebegram Toolbox | bebegram.com', canvas.width / 2, 1020);
+
+            // 9. 이미지 다운로드 트리거
+            canvas.toBlob((blob) => {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = '가사육아_급여명세서.png';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast('급여명세서 이미지가 저장되었습니다.');
+            }, 'image/png');
         }
 
         // 공유 링크로 접속한 경우 즉시 렌더링
