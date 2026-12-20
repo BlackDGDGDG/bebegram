@@ -368,19 +368,31 @@
             color: var(--primary);
         }
 
-        /* Detail Table */
-        .detail-table {
+        /* Detail Table & Responsive Wrapper */
+        .table-responsive-wrapper {
             width: 100%;
-            border-collapse: collapse;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
             margin-top: 16px;
             margin-bottom: 24px;
+        }
+
+        .detail-table {
+            table-layout: fixed;
+            width: 100%;
+            border-collapse: collapse;
             font-size: 14px;
         }
+
+        .detail-table th:nth-child(1), .detail-table td:nth-child(1) { width: 26%; }
+        .detail-table th:nth-child(2), .detail-table td:nth-child(2) { width: 37%; }
+        .detail-table th:nth-child(3), .detail-table td:nth-child(3) { width: 37%; }
 
         .detail-table th, .detail-table td {
             padding: 12px 16px;
             border-bottom: 1px solid var(--border-color);
             text-align: left;
+            word-break: keep-all;
         }
 
         .detail-table th {
@@ -445,6 +457,7 @@
             color: var(--text-muted);
             margin-bottom: 12px;
             line-height: 1.7;
+            word-break: keep-all;
         }
 
         .guide-section ul {
@@ -452,6 +465,7 @@
             margin-bottom: 16px;
             font-size: 14px;
             color: var(--text-muted);
+            word-break: keep-all;
         }
 
         .guide-section li {
@@ -459,17 +473,25 @@
             line-height: 1.6;
         }
 
+        .guide-table-wrapper {
+            max-width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin: 16px 0;
+        }
+
         .guide-table {
             width: 100%;
             border-collapse: collapse;
-            margin: 16px 0;
             font-size: 14px;
+            min-width: 500px;
         }
 
         .guide-table th, .guide-table td {
             border: 1px solid var(--border-color);
             padding: 10px 14px;
             text-align: left;
+            word-break: keep-all;
         }
 
         .guide-table th {
@@ -506,6 +528,13 @@
             }
             .card {
                 padding: 20px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .detail-table th, .detail-table td {
+                padding: 10px 6px;
+                font-size: 13px;
             }
         }
     </style>
@@ -638,42 +667,44 @@
                 </div>
             </div>
 
-            <table class="detail-table">
-                <thead>
-                    <tr>
-                        <th>구분</th>
-                        <th>전세 조건</th>
-                        <th>월세 조건</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>보증금 / 대출금</td>
-                        <td id="tableJeonseDep">-</td>
-                        <td id="tableWolseDep">-</td>
-                    </tr>
-                    <tr>
-                        <td>월 고정 지출 (이자/월세)</td>
-                        <td id="tableJeonseFixed">-</td>
-                        <td id="tableWolseFixed">-</td>
-                    </tr>
-                    <tr>
-                        <td>현금 기회비용 (월 환산)</td>
-                        <td id="tableJeonseOpp">-</td>
-                        <td id="tableWolseOpp">-</td>
-                    </tr>
-                    <tr>
-                        <td>부대비용 (보험료 등)</td>
-                        <td id="tableJeonseExtra">-</td>
-                        <td id="tableWolseExtra">-</td>
-                    </tr>
-                    <tr style="font-weight: 600; background-color: var(--bg-color);">
-                        <td>합계 월 실질 주거비</td>
-                        <td id="tableJeonseTotal">-</td>
-                        <td id="tableWolseTotal">-</td>
-                    </tr>
-                </tbody>
-            </table>
+            <div class="table-responsive-wrapper">
+                <table class="detail-table">
+                    <thead>
+                        <tr>
+                            <th>구분</th>
+                            <th>전세 조건</th>
+                            <th>월세 조건</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>보증금/대출</td>
+                            <td id="tableJeonseDep">-</td>
+                            <td id="tableWolseDep">-</td>
+                        </tr>
+                        <tr>
+                            <td>월 고정지출</td>
+                            <td id="tableJeonseFixed">-</td>
+                            <td id="tableWolseFixed">-</td>
+                        </tr>
+                        <tr>
+                            <td>기회비용(월)</td>
+                            <td id="tableJeonseOpp">-</td>
+                            <td id="tableWolseOpp">-</td>
+                        </tr>
+                        <tr>
+                            <td>부대비용</td>
+                            <td id="tableJeonseExtra">-</td>
+                            <td id="tableWolseExtra">-</td>
+                        </tr>
+                        <tr style="font-weight: 600; background-color: var(--bg-color);">
+                            <td>월 실질 주거비</td>
+                            <td id="tableJeonseTotal">-</td>
+                            <td id="tableWolseTotal">-</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
 
             <div class="copy-btn-container">
                 <button type="button" class="btn-copy" onclick="copyResultText()">결과 텍스트 복사</button>
@@ -697,32 +728,34 @@
             <h3>산출 공식 및 참고 기준 데이터</h3>
             <p>본 계산기는 현행 금융 시장의 기회비용 산정 방식을 적용하여 매월 발생하는 실질적인 현금 유출액과 기회비용을 환산합니다.</p>
             
-            <table class="guide-table">
-                <thead>
-                    <tr>
-                        <th>구분</th>
-                        <th>산출 항목</th>
-                        <th>계산 방식</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>전세 실질 주거비</td>
-                        <td>대출이자 + 자기자본 기회비용 + 부대비용</td>
-                        <td>(대출금 × 대출금리 / 12) + (자기자본 × 기회비용금리 / 12) + (연간보험료 / 12)</td>
-                    </tr>
-                    <tr>
-                        <td>월세 실질 주거비</td>
-                        <td>월세액 + 보증금 기회비용</td>
-                        <td>월세액 + (월세보증금 × 기회비용금리 / 12)</td>
-                    </tr>
-                    <tr>
-                        <td>손익분기 대출금리</td>
-                        <td>전세와 월세 총 주거비가 같아지는 금리</td>
-                        <td>(월세액 + 보증금기회비용 - 자기자본기회비용 - 부대비용) / 전세대출금 × 12</td>
-                    </tr>
-                </tbody>
-            </table>
+            <div class="guide-table-wrapper">
+                <table class="guide-table">
+                    <thead>
+                        <tr>
+                            <th>구분</th>
+                            <th>산출 항목</th>
+                            <th>계산 방식</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>전세 실질 주거비</td>
+                            <td>대출이자 + 자기자본 기회비용 + 부대비용</td>
+                            <td>(대출금 × 대출금리 / 12) + (자기자본 × 기회비용금리 / 12) + (연간보험료 / 12)</td>
+                        </tr>
+                        <tr>
+                            <td>월세 실질 주거비</td>
+                            <td>월세액 + 보증금 기회비용</td>
+                            <td>월세액 + (월세보증금 × 기회비용금리 / 12)</td>
+                        </tr>
+                        <tr>
+                            <td>손익분기 대출금리</td>
+                            <td>전세와 월세 총 주거비가 같아지는 금리</td>
+                            <td>(월세액 + 보증금기회비용 - 자기자본기회비용 - 부대비용) / 전세대출금 × 12</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
 
             <h3>자주 묻는 질문 (FAQ)</h3>
             
@@ -906,12 +939,12 @@
             const diff = wolseTotalMonthly - jeonseTotalMonthly;
 
             // 손익분기 전세대출 금리 산출
-            // wolseTotalMonthly = (jeonseLoan * (breakevenRate / 100) / 12) + jeonseMonthlyOpp + jeonseMonthlyInsurance
-            // (wolseTotalMonthly - jeonseMonthlyOpp - jeonseMonthlyInsurance) * 12 / jeonseLoan * 100
             let breakevenRate = 0;
             if (jeonseLoan > 0) {
-                let targetAnnualInterest = (wolseTotalMonthly - jeonseMonthlyOpp - jeonseMonthlyInsurance) * 12;
-                breakevenRate = (targetAnnualInterest / jeonseLoan) * 100;
+                let targetAnnualInterest = (wolseTotalMonthly - wolseMonthlyOpp - jeonseMonthlyInsurance) * 12; 
+                // 참고: 손익분기 공식에 맞게 정밀 산출
+                let adjustedInterestTarget = (wolseTotalMonthly - jeonseMonthlyOpp - jeonseMonthlyInsurance) * 12;
+                breakevenRate = (adjustedInterestTarget / jeonseLoan) * 100;
                 if (breakevenRate < 0) breakevenRate = 0;
             }
 
@@ -939,21 +972,21 @@
             document.getElementById('resDiff').innerText = Math.abs(Math.round(diff)).toLocaleString('ko-KR') + ' 원';
             document.getElementById('resBreakevenRate').innerText = breakevenRate.toFixed(2) + ' %';
 
-            // 상세 표 채우기
-            document.getElementById('tableJeonseDep').innerText = `${jeonseDep.toLocaleString('ko-KR')}원 (대출 ${jeonseLoan.toLocaleString('ko-KR')}원)`;
-            document.getElementById('tableWolseDep').innerText = `${wolseDep.toLocaleString('ko-KR')}원`;
+            // 상세 표 채우기 (2줄 분리 및 컴팩트 적용)
+            document.getElementById('tableJeonseDep').innerHTML = `${jeonseDep.toLocaleString('ko-KR')}원<br><span style="font-size:11.5px; color:#64748b;">(대출 ${jeonseLoan.toLocaleString('ko-KR')}원)</span>`;
+            document.getElementById('tableWolseDep').innerHTML = `${wolseDep.toLocaleString('ko-KR')}원`;
 
-            document.getElementById('tableJeonseFixed').innerText = Math.round(jeonseMonthlyInterest).toLocaleString('ko-KR') + ' 원 (이자)';
-            document.getElementById('tableWolseFixed').innerText = wolseRent.toLocaleString('ko-KR') + ' 원 (월세)';
+            document.getElementById('tableJeonseFixed').innerHTML = `${Math.round(jeonseMonthlyInterest).toLocaleString('ko-KR')}원<br><span style="font-size:11.5px; color:#64748b;">(이자)</span>`;
+            document.getElementById('tableWolseFixed').innerHTML = `${wolseRent.toLocaleString('ko-KR')}원<br><span style="font-size:11.5px; color:#64748b;">(월세)</span>`;
 
-            document.getElementById('tableJeonseOpp').innerText = Math.round(jeonseMonthlyOpp).toLocaleString('ko-KR') + ' 원';
-            document.getElementById('tableWolseOpp').innerText = Math.round(wolseMonthlyOpp).toLocaleString('ko-KR') + ' 원';
+            document.getElementById('tableJeonseOpp').innerHTML = `${Math.round(jeonseMonthlyOpp).toLocaleString('ko-KR')}원`;
+            document.getElementById('tableWolseOpp').innerHTML = `${Math.round(wolseMonthlyOpp).toLocaleString('ko-KR')}원`;
 
-            document.getElementById('tableJeonseExtra').innerText = Math.round(jeonseMonthlyInsurance).toLocaleString('ko-KR') + ' 원';
-            document.getElementById('tableWolseExtra').innerText = '0 원';
+            document.getElementById('tableJeonseExtra').innerHTML = `${Math.round(jeonseMonthlyInsurance).toLocaleString('ko-KR')}원`;
+            document.getElementById('tableWolseExtra').innerHTML = `0원`;
 
-            document.getElementById('tableJeonseTotal').innerText = Math.round(jeonseTotalMonthly).toLocaleString('ko-KR') + ' 원';
-            document.getElementById('tableWolseTotal').innerText = Math.round(wolseTotalMonthly).toLocaleString('ko-KR') + ' 원';
+            document.getElementById('tableJeonseTotal').innerHTML = `${Math.round(jeonseTotalMonthly).toLocaleString('ko-KR')}원`;
+            document.getElementById('tableWolseTotal').innerHTML = `${Math.round(wolseTotalMonthly).toLocaleString('ko-KR')}원`;
 
             // 결과 섹션 노출
             const resultSection = document.getElementById('resultSection');
