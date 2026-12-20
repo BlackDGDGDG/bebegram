@@ -126,7 +126,7 @@ def strip_emojis(text: str) -> str:
     return EMOJI_PATTERN.sub("", text)
 
 
-def strip_Markdown_fences(text: str) -> str:
+def strip_code_fences(text: str) -> str:
     lines = text.strip().splitlines()
     if lines and lines[0].strip().startswith("```"):
         lines = lines[1:]
@@ -136,7 +136,6 @@ def strip_Markdown_fences(text: str) -> str:
 
 
 def extract_tool_seed_queries(raw_topic: str) -> list:
-    """파이프 기호 없이 안전하게 핵심 시드 검색어를 추출"""
     head_part = raw_topic.split("(")[0].split("[")[0]
     cleaned = re.sub(r"[·/,\-&+]+", " ", head_part)
 
@@ -185,7 +184,6 @@ def extract_tool_seed_queries(raw_topic: str) -> list:
 
 
 def fetch_google_autocomplete(raw_topic: str, max_results: int = 20) -> list:
-    """외부 패키지 없이 구글 한국어 실시간 자동완성 검색어를 수집"""
     if not raw_topic:
         return []
 
@@ -517,7 +515,7 @@ if is_edit_mode:
 {current_html}
 """
     html_code = call_gemini(edit_prompt)
-    html_code = strip_markdown_fences(html_code)
+    html_code = strip_code_fences(html_code)
     html_code = strip_emojis(html_code)
 
     if ADSENSE_ID not in html_code:
@@ -557,7 +555,7 @@ elif not is_sync_only:
 }}
 """
     raw_meta = call_gemini(meta_prompt)
-    raw_meta = strip_markdown_fences(raw_meta)
+    raw_meta = strip_code_fences(raw_meta)
     meta = json.loads(raw_meta)
 
     slug = CUSTOM_SLUG if CUSTOM_SLUG else meta["slug"]
@@ -600,7 +598,7 @@ elif not is_sync_only:
 7. 마크다운 코드블록 없이 순수하게 <!DOCTYPE html>로 시작해서 </html>로 끝나는 코드만 출력하세요.
 """
     html_code = call_gemini(html_prompt)
-    html_code = strip_markdown_fences(html_code)
+    html_code = strip_code_fences(html_code)
     html_code = strip_emojis(html_code)
 
     if "<!-- ADSENSE_SLOT -->" in html_code:
