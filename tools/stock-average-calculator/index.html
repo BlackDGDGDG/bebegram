@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>주식 물타기 계산기 | 주식 평단가 계산 및 추가매수 시뮬레이션</title>
+  <meta name="description" content="현재 보유 주식의 평단가와 수량, 1차~3차 추가 매수 단가와 수량을 입력하여 최종 합산 평단가, 총 매입금액, 목표수익률 달성 매도가를 정밀하게 산출하는 주식 물타기 평단가 계산기입니다.">
+  <meta name="keywords" content="주식 물타기 계산기, 주식 물타기, 주식 물타기 뜻, 주식 물타기 계산, 주식 물타기 전략, 주식 물타기 계산기 엑셀, 주식 물타기 방법, 주식 물타기 계산법, 주식 물타기 공식, 주식 평단가 계산기, 주식 평단가 계산, 미국 주식 물타기 계산기, 코인 물타기 계산기">
+  <link rel="canonical" href="https://bebegram.com/tools/stock-average-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="주식 물타기 평단가 계산기 | 추가매수 시뮬레이션">
+  <meta property="og:description" content="보유 평단가와 차수별 추가매수 계획을 입력하여 최종 평단가, 총 투자금액, 수수료 반영 손익분기점 및 목표 매도가를 즉시 계산하세요.">
+  <meta property="og:url" content="https://bebegram.com/tools/stock-average-calculator/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "주식 물타기 뜻과 주식 평단가 계산 원리는 무엇인가요?",
+        "text": "주식 물타기는 보유한 주식의 주가가 하락했을 때 추가 매수를 진행하여 전체 평균 매입 단가(평단가)를 낮추는 전략을 의미합니다. 최종 평단가는 기존 총 매입금액과 추가 매수 금액의 총합을 전체 합산 보유 수량으로 나누어 산출합니다."
+      },
+      {
+        "@type": "Question",
+        "name": "주식 물타기 공식과 계산법은 어떻게 되나요?",
+        "text": "기본 공식은 '최종 평단가 = (기존 매입단가 × 기존 보유수량 + 추가 매수단가 × 추가 매수수량) ÷ (기존 수량 + 추가 수량)'입니다. 복수 차수로 분할 매수할 경우 각 차수의 매입금액을 모두 합산한 후 총 주식 수량으로 나누어 계산합니다."
+      },
+      {
+        "@type": "Question",
+        "name": "주식 물타기 진행 시 증권사 수수료와 증권거래세는 어떻게 반영되나요?",
+        "text": "주식 매매 시 매수 수수료, 매도 수수료, 그리고 매도 시 부과되는 거래세가 발생합니다. 본 계산기의 세부설정을 활성화하면 매수 및 매도 제비용이 합산 반영되어 실제 원금 회수가 가능한 실질 손익분기 매도가를 정밀하게 확인할 수 있습니다."
+      },
+      {
+        "@type": "Question",
+        "name": "미국 주식이나 해외 주식 물타기 계산에도 본 도구를 이용할 수 있나요?",
+        "text": "네, 통화 기호와 관계없이 달러(USD) 기준의 단가와 수량을 입력하면 동일한 계산식에 의해 달러 기준 최종 평단가 및 목표 매도가가 도출됩니다. 세부설정의 거래세율을 현행 미국 주식 기준(SEC Fee 등)에 맞춰 조정하여 시뮬레이션할 수 있습니다."
+      },
+      {
+        "@type": "Question",
+        "name": "주식 물타기와 불타기의 차이점 및 리스크 관리 기준은 무엇인가요?",
+        "text": "물타기는 주가 하락 시 평단가를 낮추기 위해 매수하는 것이며, 불타기는 상승 추세에서 포지션 규모를 늘리기 위해 매수하는 기법입니다. 물타기는 하락 추세가 지속될 경우 총 손실 금액이 급증할 수 있으므로, 분할 매수 한도와 손절 기준선을 명확히 수립한 후 실행해야 합니다."
+      }
+    ]
+  }
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2750483885140323" crossorigin="anonymous"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html, body {
+      overflow-x: hidden;
+      width: 100%;
+      background-color: #f8fafc;
+      color: #0f172a;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+    .top-nav {
+      width: 100%;
+      height: 56px;
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-left {
+      font-size: 14px;
+      font-weight: 600;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: color 0.15s;
+    }
+    .nav-left:hover {
+      color: #2563eb;
+    }
+    .nav-right-badge {
+      font-size: 11.5px;
+      font-weight: 600;
+      background: #eff6ff;
+      color: #2563eb;
+      border: 1px solid #bfdbfe;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      letter-spacing: 0.02em;
+    }
+    .main-container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 32px 16px 64px 16px;
+    }
+    .page-header {
+      margin-bottom: 24px;
+      text-align: left;
+    }
+    .category-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: #2563eb;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+      display: inline-block;
+    }
+    .page-title {
+      font-size: 26px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+    .page-desc {
+      font-size: 14px;
+      color: #475569;
+      line-height: 1.55;
+      word-break: keep-all;
+    }
+    .calc-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-top: 3px solid #2563eb;
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+    }
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .form-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+    }
+    .form-input {
+      width: 100%;
+      height: 42px;
+      padding: 0 12px;
+      font-size: 14.5px;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .form-input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+    .form-input::placeholder {
+      color: #94a3b8;
+      font-size: 13.5px;
+    }
+    .step-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .step-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .step-badge {
+      font-size: 12px;
+      font-weight: 700;
+      color: #2563eb;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+    .toggle-section {
+      margin-top: 20px;
+      border-top: 1px dashed #e2e8f0;
+      padding-top: 16px;
+    }
+    .toggle-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: #475569;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .toggle-btn:hover {
+      color: #2563eb;
+    }
+    .toggle-content {
+      display: none;
+      margin-top: 14px;
+      padding: 16px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+    }
+    .toggle-content.open {
+      display: block;
+    }
+    .btn-group {
+      display: grid;
+      grid-template-columns: 1fr 2.2fr;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .btn {
+      height: 46px;
+      font-size: 14.5px;
+      font-weight: 700;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s, border-color 0.15s;
+      word-break: keep-all;
+    }
+    .btn-reset {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+    }
+    .btn-reset:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+    .btn-submit {
+      background: #2563eb;
+      color: #ffffff;
+    }
+    .btn-submit:hover {
+      background: #1d4ed8;
+    }
+    .results-wrap {
+      display: none;
+      margin-top: 28px;
+    }
+    .results-wrap.visible {
+      display: block;
+    }
+    .result-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .summary-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 16px;
+      text-align: left;
+    }
+    .summary-card.highlight {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+    }
+    .summary-title {
+      font-size: 12.5px;
+      color: #64748b;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+    .summary-card.highlight .summary-title {
+      color: #1e40af;
+    }
+    .summary-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: #0f172a;
+      white-space: nowrap;
+      letter-spacing: -0.02em;
+    }
+    .summary-card.highlight .summary-val {
+      color: #2563eb;
+    }
+    .summary-sub {
+      font-size: 11.5px;
+      color: #64748b;
+      margin-top: 4px;
+    }
+    .action-bar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .btn-action {
+      height: 34px;
+      padding: 0 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: #ffffff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      transition: all 0.15s;
+    }
+    .btn-action:hover {
+      background: #f8fafc;
+      border-color: #94a3b8;
+      color: #0f172a;
+    }
+    .table-container {
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+    .custom-table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    .custom-table th {
+      background: #f8fafc;
+      color: #475569;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 12px 10px;
+      border-bottom: 1px solid #e2e8f0;
+      white-space: nowrap;
+    }
+    .custom-table td {
+      padding: 12px 10px;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 13.5px;
+      color: #1e293b;
+      word-break: keep-all;
+    }
+    .custom-table tr:last-child td {
+      border-bottom: none;
+    }
+    .td-num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .th-num {
+      text-align: right;
+    }
+    .cell-sub {
+      display: block;
+      font-size: 11.5px;
+      color: #64748b;
+      margin-top: 2px;
+      font-weight: normal;
+    }
+    .guide-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 28px 24px;
+      margin-top: 36px;
+    }
+    .guide-card h2 {
+      font-size: 20px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-top: 24px;
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+      word-break: keep-all;
+    }
+    .guide-card h2:first-of-type {
+      margin-top: 0;
+    }
+    .guide-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1e293b;
+      margin-top: 18px;
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+    .guide-card p {
+      font-size: 14.5px;
+      color: #334155;
+      line-height: 1.7;
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+    .guide-card ul {
+      margin-left: 20px;
+      margin-bottom: 16px;
+      color: #334155;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+    .guide-card li {
+      margin-bottom: 6px;
+    }
+    .faq-item {
+      border-top: 1px solid #f1f5f9;
+      padding: 16px 0;
+    }
+    .faq-item:first-of-type {
+      border-top: none;
+      padding-top: 4px;
+    }
+    .faq-q {
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+    .faq-a {
+      font-size: 14px;
+      color: #475569;
+      line-height: 1.65;
+      word-break: keep-all;
+    }
+    .site-footer {
+      border-top: 1px solid #e2e8f0;
+      padding: 24px 16px;
+      text-align: center;
+      font-size: 12.5px;
+      color: #64748b;
+      margin-top: 48px;
+      background: #ffffff;
+    }
+    .toast-msg {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 20px;
+      font-size: 13.5px;
+      font-weight: 600;
+      border-radius: 6px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 1000;
+    }
+    .toast-msg.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    @media (max-width: 768px) {
+      .main-container {
+        padding: 20px 12px 48px 12px;
+      }
+      .calc-card {
+        padding: 18px 14px;
+      }
+      .result-summary-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .summary-card {
+        padding: 14px;
+      }
+      .summary-val {
+        font-size: 18px;
+      }
+    }
+    @media (max-width: 640px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .custom-table th, .custom-table td {
+        padding: 9px 6px;
+        font-size: 12px;
+      }
+      .cell-sub {
+        font-size: 10.5px;
+      }
+      .guide-card {
+        padding: 20px 14px;
+      }
+      .page-title {
+        font-size: 22px;
+      }
+    }
+  </style>
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon.png">
+</head>
+<body>
+  <header class="top-nav">
+    <a href="/" class="nav-left">← 베베그램 툴박스 홈</a>
+    <span class="nav-right-badge">Bebegram Toolbox</span>
+  </header>
+
+  <main class="main-container">
+    <div class="page-header">
+      <span class="category-tag">금융·직장 포트폴리오 유틸리티</span>
+      <h1 class="page-title">주식 물타기 평단가 계산기</h1>
+      <p class="page-desc">현재 보유 주식의 평단가와 수량, 단계별 추가 매수 계획을 입력하여 최종 평균 매입단가, 필요 투자원금, 제비용 반영 손익분기점 및 목표 매도가를 시뮬레이션하세요.</p>
+    </div>
+
+    <div class="calc-card">
+      <div class="section-title">
+        <span>현재 보유 주식 정보</span>
+      </div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label" for="curPrice">현재 보유 평단가 (원/달러)</label>
+          <input type="text" inputmode="decimal" id="curPrice" class="form-input num-format" placeholder="예: 75,000">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="curQty">현재 보유 수량 (주)</label>
+          <input type="text" inputmode="numeric" id="curQty" class="form-input num-format" placeholder="예: 100">
+        </div>
+      </div>
+
+      <div class="section-title">
+        <span>추가 매수(물타기) 계획</span>
+      </div>
+
+      <div class="step-box">
+        <div class="step-header">
+          <span class="step-badge">1차 추가 매수 (필수)</span>
+        </div>
+        <div class="form-grid" style="margin-bottom:0;">
+          <div class="form-group">
+            <label class="form-label" for="addPrice1">1차 매수 단가</label>
+            <input type="text" inputmode="decimal" id="addPrice1" class="form-input num-format" placeholder="예: 62,000">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="addQty1">1차 매수 수량</label>
+            <input type="text" inputmode="numeric" id="addQty1" class="form-input num-format" placeholder="예: 100">
+          </div>
+        </div>
+      </div>
+
+      <div class="step-box">
+        <div class="step-header">
+          <span class="step-badge">2차 추가 매수 (선택)</span>
+        </div>
+        <div class="form-grid" style="margin-bottom:0;">
+          <div class="form-group">
+            <label class="form-label" for="addPrice2">2차 매수 단가</label>
+            <input type="text" inputmode="decimal" id="addPrice2" class="form-input num-format" placeholder="미진행 시 빈칸 유지">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="addQty2">2차 매수 수량</label>
+            <input type="text" inputmode="numeric" id="addQty2" class="form-input num-format" placeholder="미진행 시 빈칸 유지">
+          </div>
+        </div>
+      </div>
+
+      <div class="step-box">
+        <div class="step-header">
+          <span class="step-badge">3차 추가 매수 (선택)</span>
+        </div>
+        <div class="form-grid" style="margin-bottom:0;">
+          <div class="form-group">
+            <label class="form-label" for="addPrice3">3차 매수 단가</label>
+            <input type="text" inputmode="decimal" id="addPrice3" class="form-input num-format" placeholder="미진행 시 빈칸 유지">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="addQty3">3차 매수 수량</label>
+            <input type="text" inputmode="numeric" id="addQty3" class="form-input num-format" placeholder="미진행 시 빈칸 유지">
+          </div>
+        </div>
+      </div>
+
+      <div class="toggle-section">
+        <button type="button" class="toggle-btn" id="btnToggleSettings">
+          <span>세부 설정 (수수료, 거래세, 목표수익률 시뮬레이션)</span>
+          <span id="toggleArrow">▼</span>
+        </button>
+        <div class="toggle-content" id="settingsContent">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="feeRate">증권사 거래수수료율 (편도 %)</label>
+              <input type="text" inputmode="decimal" id="feeRate" class="form-input" placeholder="현행 기본 0.015">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="taxRate">매도 증권거래세율 (%)</label>
+              <input type="text" inputmode="decimal" id="taxRate" class="form-input" placeholder="현행 기본 0.18">
+            </div>
+          </div>
+          <div class="form-grid" style="margin-bottom:0;">
+            <div class="form-group">
+              <label class="form-label" for="targetYield">희망 목표 수익률 (%)</label>
+              <input type="text" inputmode="decimal" id="targetYield" class="form-input" placeholder="예: 5.0">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="marketPrice">현재 시장 가격 (수익률 대조용)</label>
+              <input type="text" inputmode="decimal" id="marketPrice" class="form-input num-format" placeholder="현재 주가 입력 시 손익률 산출">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button type="button" class="btn btn-reset" id="btnReset">초기화</button>
+        <button type="button" class="btn btn-submit" id="btnCalculate">물타기 평단가 계산하기</button>
+      </div>
+    </div>
+
+    <div class="results-wrap" id="resultsWrap">
+      <div class="action-bar">
+        <button type="button" class="btn-action" id="btnCopyResult">텍스트 요약 복사</button>
+        <button type="button" class="btn-action" id="btnDownloadImage">결과 이미지 저장</button>
+      </div>
+
+      <div class="result-summary-grid">
+        <div class="summary-card highlight">
+          <div class="summary-title">최종 합산 평단가</div>
+          <div class="summary-val" id="resFinalAvg">0원</div>
+          <div class="summary-sub" id="resAvgDiff">평단가 변동: -0원 (-0.00%)</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-title">총 합산 매입금액</div>
+          <div class="summary-val" id="resTotalCost">0원</div>
+          <div class="summary-sub" id="resTotalQty">합산 수량: 0주</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-title">실질 손익분기 매도가</div>
+          <div class="summary-val" id="resBreakevenPrice">0원</div>
+          <div class="summary-sub" id="resTargetPrice">목표가 (+0%): 0원</div>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <table class="custom-table">
+          <colgroup>
+            <col style="width: 28%;">
+            <col style="width: 24%;">
+            <col style="width: 22%;">
+            <col style="width: 26%;">
+          </colgroup>
+          <thead>
+            <tr>
+              <th>구분</th>
+              <th class="th-num">매수가격</th>
+              <th class="th-num">수량</th>
+              <th class="th-num">매입금액</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <section class="guide-card">
+      <h2>주식 물타기 뜻과 주식 평단가 계산 핵심 원리</h2>
+      <p>주식 물타기(Averaging Down)란 매수한 종목의 주가가 하락했을 때 추가 자금을 투입하여 매수함으로써 전체 보유 주식의 평균 매입단가(평단가)를 낮추는 투자 기법을 의미합니다. 주가가 일시적으로 저평가되었거나 기업의 펀더멘털이 견고함에도 시장 변동성으로 인해 가격이 내려갔을 때, 평단가를 낮춰 놓으면 향후 기술적 반등이나 정상 주가 회복 시 훨씬 적은 상승폭으로도 원금 회복 및 수익 전환이 가능해집니다.</p>
+
+      <h3>주식 물타기 공식 및 계산법</h3>
+      <p>주식 평단가 계산의 기본 산출 공식은 단순 산술평균이 아닌 '가중평균 방식'을 따릅니다. 총 투입된 자본의 합계를 누적된 총 보유 수량으로 나누어 계산합니다.</p>
+      <ul>
+        <li><strong>기본 평단가 계산 공식:</strong> (기존 매입단가 × 기존 보유수량 + 추가 매수단가 × 추가 매수수량) ÷ (기존 수량 + 추가 수량)</li>
+        <li><strong>다차수 분할 매수 공식:</strong> (총 누적 매수금액의 합) ÷ (총 누적 수량의 합)</li>
+        <li><strong>수수료 반영 손익분기 매도가 공식:</strong> 최종 평단가 × (1 + 매수수수료율) ÷ (1 - 매도수수료율 - 매도증권거래세율)</li>
+      </ul>
+
+      <h3>현행 주식 매매 거래비용 기준 안내</h3>
+      <p>실제 주식 매매 시에는 단순 주가 외에도 증권사 위탁수수료와 관계 법령에 따른 증권거래세가 차감됩니다. 따라서 물타기 후 원금 회수를 목표로 할 때는 반드시 제비용이 합산된 손익분기 가격을 파악해야 합니다.</p>
+      <div class="table-container">
+        <table class="custom-table">
+          <colgroup>
+            <col style="width: 32%;">
+            <col style="width: 38%;">
+            <col style="width: 30%;">
+          </colgroup>
+          <thead>
+            <tr>
+              <th>시장 구분</th>
+              <th>적용 거래세율</th>
+              <th>매매 수수료율 기준</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>국내 코스피 (유가증권)</td>
+              <td>현행 기준 0.03%<br><span class="cell-sub">농어촌특별세 0.15% 별도</span></td>
+              <td>0.015% 수준<br><span class="cell-sub">증권사·협의수수료별 상이</span></td>
+            </tr>
+            <tr>
+              <td>국내 코스닥 (KOSDAQ)</td>
+              <td>현행 기준 0.18%<br><span class="cell-sub">거래세 단일 세율</span></td>
+              <td>0.015% 수준<br><span class="cell-sub">모바일 비대면 기준</span></td>
+            </tr>
+            <tr>
+              <td>미국 주식 및 해외 증권</td>
+              <td>SEC Fee 등 규제비용<br><span class="cell-sub">매도 시 극미량 부과</span></td>
+              <td>0.07% ~ 0.25%<br><span class="cell-sub">환전 스프레드 고려 필요</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>성공적인 주식 물타기 전략과 리스크 관리 기준</h2>
+      <p>주식 물타기는 평단가를 낮춰 탈출 기회를 만든다는 강력한 장점이 있으나, 하락 추세가 장기화될 경우 비중이 지나치게 커져 포트폴리오 전체를 위협하는 양날의 검입니다. 안전한 포지션 운용을 위해 다음 원칙을 권장합니다.</p>
+      <ul>
+        <li><strong>계획된 분할 매수:</strong> 감정적인 충동 매수를 지양하고, 지지선 확인 후 1차, 2차, 3차 비중을 사전에 설정(예: 1:2:4 배수 매수 또는 동일 금액 분할)해야 합니다.</li>
+        <li><strong>손절 한도 및 비중 제한:</strong> 개별 종목이 전체 운용 자산에서 차지하는 최대 한도(예: 25% 이하)를 정해두고, 해당 비중을 초과하는 물타기는 절대 금지해야 합니다.</li>
+        <li><strong>업황 및 기업 실적 확인:</strong> 단순 테마 소멸이나 횡령, 분식회계, 업황 악화로 인한 구조적 하락에는 물타기를 진행하지 않고 과감히 손절하는 판단이 필수적입니다.</li>
+      </ul>
+
+      <h2>주식 물타기 관련 실무 자주 묻는 질문 (FAQ)</h2>
+      <div class="faq-item">
+        <div class="faq-q">Q. 물타기를 진행할 때 수량을 얼마나 매수해야 평단가가 효과적으로 내려가나요?</div>
+        <div class="faq-a">A. 평단가를 대폭 낮추기 위해서는 기존 보유 주식 수량과 대등하거나 그 이상의 수량을 매수해야 합니다. 예를 들어 100주를 보유 중일 때 10주만 추가 매수하면 평단가 인하 효과는 극히 미미합니다. 본 시뮬레이터를 통해 1차~3차 수량을 조정해보면서 목표하는 평단가를 만드는 최적의 추가 주식 수를 점검해 보시기 바랍니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Q. 주식 물타기 계산기 엑셀 수식과 본 웹 계산기의 결과는 동일한가요?</div>
+        <div class="faq-a">A. 완전히 동일합니다. 엑셀에서 사용하는 SUMPRODUCT 및 SUM 함수 기반의 수량 가중평균 산출 방식을 그대로 브라우저 환경에 구현하였으며, 거래세와 위탁수수료까지 정밀 반영하여 별도의 수식 입력 없이도 실질 손익분기점을 간편히 확인할 수 있습니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Q. 미국 주식이나 해외 주식 물타기 계산 시 달러 단위 입력이 가능한가요?</div>
+        <div class="faq-a">A. 가능합니다. 본 계산기는 원화와 달러 등 화폐 단위에 구애받지 않고 동일한 수치 연산을 수행합니다. 단가 입력창에 소수점을 포함한 달러 가격을 입력하고 세부설정의 제비용 세율을 미국 기준에 맞게 조정하시면 해외 종목의 합산 평단가를 정확히 산출할 수 있습니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Q. 주식 물타기와 불타기의 차이점 및 장단점은 무엇인가요?</div>
+        <div class="faq-a">A. 물타기는 가격 하락 시 손실 회복을 위해 평단가를 낮추는 하향 매수 기법이며, 불타기(Pyramiding)는 가격 상승 추세에서 수익을 극대화하기 위해 포지션을 추가하는 상향 매수 기법입니다. 물타기는 반등 시 빠른 탈출이 가능하지만 추가 하락 시 손실 폭이 커지며, 불타기는 상승세를 타면 수익률은 줄어들지만 총 수익금은 비약적으로 증가하는 차이가 있습니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Q. 주식뿐만 아니라 비트코인 등 가상자산 코인 물타기에도 적용할 수 있나요?</div>
+        <div class="faq-a">A. 네, 코인 시장 역시 거래 메커니즘과 평단가 가중평균 산출 방식이 주식과 100% 동일합니다. 세부설정에서 증권거래세를 0%로 설정하고, 이용하시는 가상자산 거래소의 매매 수수료율(통상 0.05% 내외)만 입력하시면 가상자산 물타기 시뮬레이션으로 완벽하게 활용하실 수 있습니다.</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- BBG_FOOTER_START -->
+<style id="bbg-footer-style">
+  .bbg-site-footer {
+    margin-top: 48px !important;
+    padding: 28px 16px 36px !important;
+    background: transparent !important;
+    border-top: 1px solid #e2e8f0 !important;
+    color: #64748b !important;
+    text-align: center !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Malgun Gothic", sans-serif !important;
+    font-size: 13px !important;
+    line-height: 1.6 !important;
+    box-shadow: none !important;
+  }
+  .bbg-site-footer .bbg-footer-inner {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .bbg-site-footer .bbg-footer-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    margin-bottom: 10px;
+  }
+  .bbg-site-footer .bbg-footer-links a {
+    color: #475569 !important;
+    text-decoration: none !important;
+    font-weight: 500 !important;
+    font-size: 13.5px !important;
+  }
+  .bbg-site-footer .bbg-footer-links a.bbg-privacy-link {
+    color: #0f172a !important;
+    font-weight: 600 !important;
+  }
+  .bbg-site-footer .bbg-footer-links a:hover {
+    color: #2563eb !important;
+    text-decoration: underline !important;
+  }
+  .bbg-site-footer .bbg-footer-divider {
+    color: #cbd5e1 !important;
+    font-size: 12px !important;
+    user-select: none;
+  }
+  .bbg-site-footer .bbg-footer-notice {
+    margin: 0 0 4px 0 !important;
+    color: #64748b !important;
+    font-size: 12.5px !important;
+  }
+  .bbg-site-footer .bbg-footer-copy {
+    margin: 0 !important;
+    color: #94a3b8 !important;
+    font-size: 12px !important;
+  }
+</style>
+<footer class="bbg-site-footer">
+  <div class="bbg-footer-inner">
+    <nav class="bbg-footer-links" aria-label="사이트 하단 메뉴">
+      <a href="/">베베그램 툴박스 홈</a>
+      <span class="bbg-footer-divider">|</span>
+      <a href="/privacy.html" class="bbg-privacy-link">개인정보처리방침</a>
+      <span class="bbg-footer-divider">|</span>
+      <a href="/terms.html">이용약관</a>
+    </nav>
+    <p class="bbg-footer-notice">본 사이트에서 제공하는 계산 및 시뮬레이션 결과는 참고용이며 법적 효력을 갖지 않습니다.</p>
+    <p class="bbg-footer-copy">&copy; Bebegram Toolbox. All rights reserved.</p>
+  </div>
+</footer>
+<!-- BBG_FOOTER_END -->
+
+  <div class="toast-msg" id="toastMsg">복사되었습니다.</div>
+
+  <script>
+    (function () {
+      function parseNum(val) {
+        if (!val) return 0;
+        var clean = String(val).replace(/,/g, '').trim();
+        var num = parseFloat(clean);
+        return isNaN(num) ? 0 : num;
+      }
+
+      function formatNumber(num, decimals) {
+        if (num === null || num === undefined || isNaN(num)) return '0';
+        var parts = Number(num).toFixed(decimals !== undefined ? decimals : 0).split('.');
+        parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        if (decimals > 0 && parts[1]) {
+          return parts[0] + '.' + parts[1];
+        }
+        return parts[0];
+      }
+
+      function formatInputComma(input) {
+        var cursor = input.selectionStart;
+        var raw = input.value.replace(/[^0-9.]/g, '');
+        var dotIndex = raw.indexOf('.');
+        if (dotIndex !== -1) {
+          raw = raw.slice(0, dotIndex + 1) + raw.slice(dotIndex + 1).replace(/\./g, '');
+        }
+        var parts = raw.split('.');
+        var intPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        var formatted = parts.length > 1 ? intPart + '.' + parts[1] : intPart;
+        input.value = formatted;
+      }
+
+      var numInputs = document.querySelectorAll('.num-format');
+      numInputs.forEach(function (inp) {
+        inp.addEventListener('input', function () {
+          formatInputComma(this);
+        });
+      });
+
+      var btnToggleSettings = document.getElementById('btnToggleSettings');
+      var settingsContent = document.getElementById('settingsContent');
+      var toggleArrow = document.getElementById('toggleArrow');
+
+      btnToggleSettings.addEventListener('click', function () {
+        var isOpen = settingsContent.classList.contains('open');
+        if (isOpen) {
+          settingsContent.classList.remove('open');
+          toggleArrow.textContent = '▼';
+        } else {
+          settingsContent.classList.add('open');
+          toggleArrow.textContent = '▲';
+        }
+      });
+
+      var lastResultData = null;
+
+      function calculate() {
+        var curP = parseNum(document.getElementById('curPrice').value);
+        var curQ = parseNum(document.getElementById('curQty').value);
+
+        var p1 = parseNum(document.getElementById('addPrice1').value);
+        var q1 = parseNum(document.getElementById('addQty1').value);
+
+        var p2 = parseNum(document.getElementById('addPrice2').value);
+        var q2 = parseNum(document.getElementById('addQty2').value);
+
+        var p3 = parseNum(document.getElementById('addPrice3').value);
+        var q3 = parseNum(document.getElementById('addQty3').value);
+
+        if (curP <= 0 || curQ <= 0) {
+          showToast('현재 보유 평단가와 수량을 올바르게 입력해주세요.');
+          return;
+        }
+
+        if (p1 <= 0 || q1 <= 0) {
+          showToast('1차 추가 매수 단가와 수량을 입력해주세요.');
+          return;
+        }
+
+        var feeRateInput = document.getElementById('feeRate').value;
+        var taxRateInput = document.getElementById('taxRate').value;
+        var targetYieldInput = document.getElementById('targetYield').value;
+        var marketPriceInput = document.getElementById('marketPrice').value;
+
+        var feeRate = feeRateInput !== '' ? parseNum(feeRateInput) / 100 : 0.00015;
+        var taxRate = taxRateInput !== '' ? parseNum(taxRateInput) / 100 : 0.0018;
+        var targetYield = targetYieldInput !== '' ? parseNum(targetYieldInput) / 100 : 0.05;
+        var marketPrice = parseNum(marketPriceInput);
+
+        var steps = [
+          { name: '기존 보유분', price: curP, qty: curQ, cost: curP * curQ }
+        ];
+
+        if (p1 > 0 && q1 > 0) steps.push({ name: '1차 추가매수', price: p1, qty: q1, cost: p1 * q1 });
+        if (p2 > 0 && q2 > 0) steps.push({ name: '2차 추가매수', price: p2, qty: q2, cost: p2 * q2 });
+        if (p3 > 0 && q3 > 0) steps.push({ name: '3차 추가매수', price: p3, qty: q3, cost: p3 * q3 });
+
+        var totalQty = 0;
+        var totalCost = 0;
+
+        for (var i = 0; i < steps.length; i++) {
+          totalQty += steps[i].qty;
+          totalCost += steps[i].cost;
+        }
+
+        var finalAvg = totalCost / totalQty;
+        var priceDiff = finalAvg - curP;
+        var priceDiffRate = ((finalAvg - curP) / curP) * 100;
+
+        var denom = (1 - feeRate - taxRate);
+        var breakevenPrice = denom > 0 ? (finalAvg * (1 + feeRate)) / denom : finalAvg;
+        var targetPrice = denom > 0 ? (finalAvg * (1 + feeRate) * (1 + targetYield)) / denom : finalAvg * (1 + targetYield);
+
+        var isDecimalP = (curP % 1 !== 0) || (p1 % 1 !== 0);
+        var pDecimals = isDecimalP ? 2 : 0;
+
+        document.getElementById('resFinalAvg').textContent = formatNumber(finalAvg, pDecimals) + '원';
+        var sign = priceDiff <= 0 ? '' : '+';
+        document.getElementById('resAvgDiff').textContent = '평단가 변동: ' + sign + formatNumber(priceDiff, pDecimals) + '원 (' + sign + formatNumber(priceDiffRate, 2) + '%)';
+        document.getElementById('resTotalCost').textContent = formatNumber(totalCost, 0) + '원';
+        document.getElementById('resTotalQty').textContent = '합산 수량: ' + formatNumber(totalQty, 0) + '주';
+        document.getElementById('resBreakevenPrice').textContent = formatNumber(breakevenPrice, pDecimals) + '원';
+        document.getElementById('resTargetPrice').textContent = '목표가 (+' + (targetYield * 100).toFixed(1) + '%): ' + formatNumber(targetPrice, pDecimals) + '원';
+
+        var tbody = document.getElementById('tableBody');
+        tbody.innerHTML = '';
+
+        for (var j = 0; j < steps.length; j++) {
+          var s = steps[j];
+          var tr = document.createElement('tr');
+          var shareRate = ((s.qty / totalQty) * 100).toFixed(1);
+          tr.innerHTML = '<td><strong>' + s.name + '</strong><span class="cell-sub">비중 ' + shareRate + '%</span></td>' +
+            '<td class="td-num">' + formatNumber(s.price, pDecimals) + '원</td>' +
+            '<td class="td-num">' + formatNumber(s.qty, 0) + '주</td>' +
+            '<td class="td-num">' + formatNumber(s.cost, 0) + '원</td>';
+          tbody.appendChild(tr);
+        }
+
+        var totalTr = document.createElement('tr');
+        totalTr.style.background = '#f8fafc';
+        totalTr.style.fontWeight = '700';
+        totalTr.innerHTML = '<td>최종 합산 합계<span class="cell-sub">비중 100.0%</span></td>' +
+          '<td class="td-num" style="color:#2563eb;">' + formatNumber(finalAvg, pDecimals) + '원</td>' +
+          '<td class="td-num">' + formatNumber(totalQty, 0) + '주</td>' +
+          '<td class="td-num">' + formatNumber(totalCost, 0) + '원</td>';
+        tbody.appendChild(totalTr);
+
+        lastResultData = {
+          curP: curP,
+          curQ: curQ,
+          finalAvg: finalAvg,
+          totalQty: totalQty,
+          totalCost: totalCost,
+          priceDiff: priceDiff,
+          priceDiffRate: priceDiffRate,
+          breakevenPrice: breakevenPrice,
+          targetPrice: targetPrice,
+          targetYield: targetYield * 100,
+          decimals: pDecimals
+        };
+
+        var resultsWrap = document.getElementById('resultsWrap');
+        resultsWrap.classList.add('visible');
+        resultsWrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      document.getElementById('btnCalculate').addEventListener('click', calculate);
+
+      document.getElementById('btnReset').addEventListener('click', function () {
+        var inputs = document.querySelectorAll('.form-input');
+        inputs.forEach(function (inp) {
+          inp.value = '';
+        });
+        document.getElementById('resultsWrap').classList.remove('visible');
+        lastResultData = null;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      function showToast(msg) {
+        var toast = document.getElementById('toastMsg');
+        toast.textContent = msg;
+        toast.classList.add('show');
+        setTimeout(function () {
+          toast.classList.remove('show');
+        }, 2200);
+      }
+
+      document.getElementById('btnCopyResult').addEventListener('click', function () {
+        if (!lastResultData) return;
+        var d = lastResultData;
+        var text = '[주식 물타기 평단가 계산 결과 요약]\n' +
+          '- 기존 평단가: ' + formatNumber(d.curP, d.decimals) + '원 (' + formatNumber(d.curQ, 0) + '주)\n' +
+          '- 최종 합산 평단가: ' + formatNumber(d.finalAvg, d.decimals) + '원\n' +
+          '- 평단가 변동폭: ' + (d.priceDiff <= 0 ? '' : '+') + formatNumber(d.priceDiff, d.decimals) + '원 (' + (d.priceDiffRate <= 0 ? '' : '+') + d.priceDiffRate.toFixed(2) + '%)\n' +
+          '- 총 합산 투자금: ' + formatNumber(d.totalCost, 0) + '원 (총 ' + formatNumber(d.totalQty, 0) + '주)\n' +
+          '- 제비용 포함 손익분기 매도가: ' + formatNumber(d.breakevenPrice, d.decimals) + '원\n' +
+          '- 목표가 (+' + d.targetYield.toFixed(1) + '% 달성 시): ' + formatNumber(d.targetPrice, d.decimals) + '원\n\n' +
+          '출처: 베베그램 툴박스 (https://bebegram.com/tools/stock-average-calculator/)';
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast('계산 결과가 클립보드에 복사되었습니다.');
+          }).catch(function () {
+            fallbackCopy(text);
+          });
+        } else {
+          fallbackCopy(text);
+        }
+      });
+
+      function fallbackCopy(text) {
+        var textArea = document.createElement('textarea');
+        textArea.value = text;
+        textArea.style.position = 'fixed';
+        textArea.style.top = '-9999px';
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+        try {
+          document.execCommand('copy');
+          showToast('계산 결과가 클립보드에 복사되었습니다.');
+        } catch (err) {
+          showToast('복사에 실패했습니다. 수동으로 복사해주세요.');
+        }
+        document.body.removeChild(textArea);
+      }
+
+      document.getElementById('btnDownloadImage').addEventListener('click', function () {
+        if (!lastResultData) return;
+        var d = lastResultData;
+
+        var canvas = document.createElement('canvas');
+        canvas.width = 720;
+        canvas.height = 480;
+        var ctx = canvas.getContext('2d');
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = '#2563eb';
+        ctx.fillRect(0, 0, canvas.width, 6);
+
+        ctx.fillStyle = '#64748b';
+        ctx.font = 'bold 13px -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.fillText('BEBEGRAM TOOLBOX', 36, 42);
+
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 22px -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.fillText('주식 물타기 평단가 계산 결과 리포트', 36, 72);
+
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(36, 92);
+        ctx.lineTo(684, 92);
+        ctx.stroke();
+
+        ctx.fillStyle = '#eff6ff';
+        ctx.fillRect(36, 112, 648, 80);
+        ctx.strokeStyle = '#bfdbfe';
+        ctx.strokeRect(36, 112, 648, 80);
+
+        ctx.fillStyle = '#1e40af';
+        ctx.font = 'bold 13px -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.fillText('최종 합산 평단가 (가중평균)', 56, 138);
+
+        ctx.fillStyle = '#2563eb';
+        ctx.font = '800 28px -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.fillText(formatNumber(d.finalAvg, d.decimals) + ' 원', 56, 172);
+
+        var sign = d.priceDiff <= 0 ? '' : '+';
+        var changeText = '변동 폭: ' + sign + formatNumber(d.priceDiff, d.decimals) + '원 (' + sign + d.priceDiffRate.toFixed(2) + '%)';
+        ctx.fillStyle = '#475569';
+        ctx.font = '13px -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText(changeText, 664, 168);
+        ctx.textAlign = 'left';
+
+        var startY = 226;
+        var rowH = 40;
+        var items = [
+          ['기존 보유 평단가 및 수량', formatNumber(d.curP, d.decimals) + '원 (' + formatNumber(d.curQ, 0) + '주)'],
+          ['총 합산 매입 원금', formatNumber(d.totalCost, 0) + '원 (합산 ' + formatNumber(d.totalQty, 0) + '주)'],
+          ['실질 손익분기 매도가 (제비용 반영)', formatNumber(d.breakevenPrice, d.decimals) + '원'],
+          ['희망 목표 매도가 (+' + d.targetYield.toFixed(1) + '%)', formatNumber(d.targetPrice, d.decimals) + '원']
+        ];
+
+        for (var i = 0; i < items.length; i++) {
+          var y = startY + (i * rowH);
+          ctx.fillStyle = (i % 2 === 0) ? '#f8fafc' : '#ffffff';
+          ctx.fillRect(36, y, 648, rowH);
+          ctx.strokeStyle = '#f1f5f9';
+          ctx.strokeRect(36, y, 648, rowH);
+
+          ctx.fillStyle = '#475569';
+          ctx.font = '14px -apple-system, BlinkMacSystemFont, sans-serif';
+          ctx.fillText(items[i][0], 52, y + 25);
+
+          ctx.fillStyle = '#0f172a';
+          ctx.font = 'bold 14px -apple-system, BlinkMacSystemFont, sans-serif';
+          ctx.textAlign = 'right';
+          ctx.fillText(items[i][1], 664, y + 25);
+          ctx.textAlign = 'left';
+        }
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '11.5px -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.fillText('https://bebegram.com/tools/stock-average-calculator/', 36, 442);
+
+        var link = document.createElement('a');
+        link.download = 'stock-average-result.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        showToast('결과 이미지가 다운로드되었습니다.');
+      });
+    })();
+  </script>
+</body>
+</html>
