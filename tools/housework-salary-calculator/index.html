@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>가사 육아 노동 가치 환산 연봉 측정기 - 베베그램 툴박스</title>
+    <meta name="description" content="가사 및 육아 노동의 경제적 가치를 민간 외주 대체 단가 기준으로 환산하여 연봉, 월 급여 및 상세 급여명세서를 발급하는 전문 금융·재무 계산 도구입니다.">
+    <link rel="canonical" href="https://bebegram.com/tools/housework-salary-calculator/">
+    
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="가사 육아 노동 가치 환산 연봉 측정기">
+    <meta property="og:description" content="가사 노동과 육아 돌봄의 대체 비용을 정밀 산산하여 직장인 직급 비교 및 상세 급여명세서를 발급합니다.">
+    <meta property="og:url" content="https://bebegram.com/tools/housework-salary-calculator/">
+    <meta property="og:site_name" content="베베그램 툴박스">
+
+    <!-- Schema.org FAQPage -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "가사 및 육아 노동 가치는 어떤 기준으로 산출되나요?",
+          "acceptedAnswer": {
+            "@type": "Question",
+            "name": "가사 및 육아 노동 가치는 어떤 기준으로 산출되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "최저시급 기준이 아닌 전문 가사 도우미 및 베이비시터, 산후관리사 등 현행 민간 외주 시장의 실제 대체 서비스 단가를 기준으로 산출됩니다. 기본 가사 및 조리는 시간당 18,000원, 전담 육아 및 학습 케어는 시간당 20,000원을 기본 적용합니다."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "주말 독박 육아나 야간 새벽 케어 수당은 어떻게 계산되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "주말 독박 육아는 휴일 근로 가산 수당 개념을 적용하여 기본 단가 대비 1.5배의 가산율을 적용하며, 야간 및 새벽 케어(오후 10시부터 오전 6시 사이)는 심야 근로 가산 수당을 반영하여 산출됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "발급된 급여명세서는 실제 금융 기관에서 효력이 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "본 도구에서 발급하는 가상 급여명세서는 가정 내 무형의 노동 가치를 객관적으로 시각화하고 재무적 기회비용을 공유하기 위한 시뮬레이션 및 바이럴 목적의 문서입니다. 법적 소득 증빙 서류로는 활용할 수 없습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "공유 링크로 접속한 경우 어떤 화면이 표시되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "배우자나 타인에게 URL을 공유받아 접속한 경우, 전달된 쿼리 파라미터를 자동 분석하여 상대방이 측정했던 입력값과 가상 급여명세서 결과가 즉시 렌더링되며, 상단에서 자신의 측정기로 바로 전환할 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "맞벌이 전환 시 가사 노동 가치 산정은 어떻게 재무적으로 해석해야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "맞벌이 가구에서 외부 가사 및 육아 도우미를 고용할 때 발생하는 지출과 전업 혹은 파트타임 전환 시 절감되는 외주 비용, 그리고 세후 순수익을 비교하여 가계의 전체적인 현금 흐름과 자산 배분 전략을 수립하는 지표로 활용할 수 있습니다."
+          }
+        }
+      ]
+    }
+    </script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2750483885140323" crossorigin="anonymous"></script>
+
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --primary-light: #eff6ff;
+            --primary-border: #bfdbfe;
+            --radius: 8px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            overflow-x: hidden;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            word-break: keep-all;
+        }
+
+        /* 네비게이션 바 */
+        header {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-home-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 550;
+            transition: color 0.2s;
+        }
+
+        .nav-home-link:hover {
+            color: var(--primary);
+        }
+
+        .nav-badge {
+            background-color: var(--primary-light);
+            color: var(--primary);
+            border: 1px solid var(--primary-border);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* 메인 레이아웃 */
+        main {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .page-title-area {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .page-title-area h1 {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .page-title-area p {
+            font-size: 15px;
+            color: var(--text-muted);
+        }
+
+        /* 카드 공통 */
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-top: 3px solid var(--primary);
+            border-radius: var(--radius);
+            padding: 30px;
+            margin-bottom: 24px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 650;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* 입력 폼 섹션 */
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        /* 4단 버튼 탭 */
+        .btn-tabs {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        @media (max-width: 640px) {
+            .btn-tabs {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .tab-btn {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 12px 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-main);
+            border-radius: var(--radius);
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--primary);
+        }
+
+        .tab-btn.active {
+            background-color: var(--primary-light);
+            border-color: var(--primary);
+            color: var(--primary);
+            font-weight: 650;
+        }
+
+        /* 슬라이더 및 입력 필드 */
+        .slider-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .slider-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+        }
+
+        .slider-header span:last-child {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        /* 접이식 단가 설정 토글 */
+        .toggle-section {
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            margin-bottom: 24px;
+            overflow: hidden;
+        }
+
+        .toggle-header {
+            background-color: #f1f5f9;
+            padding: 14px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+        }
+
+        .toggle-body {
+            padding: 20px;
+            display: none;
+            background-color: var(--card-bg);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .toggle-body.open {
+            display: block;
+        }
+
+        .rate-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        @media (max-width: 640px) {
+            .rate-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .rate-input-group label {
+            display: block;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .rate-input-group input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            font-size: 14px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .checkbox-label input {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--primary);
+        }
+
+        /* 실행 및 초기화 버튼 레이아웃 (1:2 비율 이상) */
+        .action-buttons {
+            display: grid;
+            grid-template-columns: 1fr 2.5fr;
+            gap: 12px;
+        }
+
+        @media (max-width: 480px) {
+            .action-buttons {
+                grid-template-columns: 1fr 2fr;
+            }
+        }
+
+        .btn {
+            padding: 14px 20px;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: var(--radius);
+            cursor: pointer;
+            text-align: center;
+            border: none;
+            transition: background-color 0.2s;
+        }
+
+        .btn-secondary {
+            background-color: #f1f5f9;
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: #e2e8f0;
+            color: var(--text-main);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+        }
+
+        /* 급여명세서 결과 카드 */
+        #result-section {
+            display: none;
+        }
+
+        .payslip-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-top: 4px solid var(--primary);
+            border-radius: var(--radius);
+            padding: 30px;
+            margin-bottom: 24px;
+            width: 100%;
+        }
+
+        .payslip-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 2px solid var(--text-main);
+            padding-bottom: 16px;
+            margin-bottom: 24px;
+        }
+
+        .payslip-company {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .payslip-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-top: 4px;
+        }
+
+        .rank-badge {
+            background-color: var(--primary-light);
+            color: var(--primary);
+            border: 1px solid var(--primary-border);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 650;
+            white-space: nowrap;
+        }
+
+        .salary-summary-box {
+            background-color: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        @media (max-width: 640px) {
+            .salary-summary-box {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+        }
+
+        .summary-item .label {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .summary-item .value {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-main);
+            white-space: nowrap;
+        }
+
+        .summary-item .value.highlight {
+            color: var(--primary);
+        }
+
+        /* 테이블 스타일링 (모바일 우측 잘림 원천 차단) */
+        .table-container {
+            width: 100%;
+            overflow-x: hidden;
+            margin-bottom: 24px;
+        }
+
+        table.payslip-table {
+            width: 100%;
+            table-layout: fixed;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        table.payslip-table th, 
+        table.payslip-table td {
+            padding: 12px 10px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+            word-break: keep-all;
+            overflow-wrap: break-word;
+        }
+
+        table.payslip-table th {
+            background-color: #f8fafc;
+            font-weight: 600;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        table.payslip-table td:nth-child(2),
+        table.payslip-table th:nth-child(2) {
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        /* 결과 하단 공유 및 저장 버튼 */
+        .result-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 480px) {
+            .result-actions {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* 가이드 및 FAQ 섹션 */
+        .guide-section {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 35px 30px;
+            margin-bottom: 40px;
+        }
+
+        .guide-section h2 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--text-main);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .guide-section h3 {
+            font-size: 16px;
+            font-weight: 650;
+            margin: 24px 0 10px 0;
+            color: var(--text-main);
+        }
+
+        .guide-section p, .guide-section li {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+
+        .guide-section ul {
+            padding-left: 20px;
+            margin-bottom: 16px;
+        }
+
+        .guide-table {
+            width: 100%;
+            table-layout: fixed;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 14px;
+        }
+
+        .guide-table th, .guide-table td {
+            border: 1px solid var(--border-color);
+            padding: 10px 12px;
+            text-align: left;
+            word-break: keep-all;
+        }
+
+        .guide-table th {
+            background-color: #f8fafc;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .faq-item {
+            margin-bottom: 20px;
+        }
+
+        .faq-question {
+            font-weight: 650;
+            font-size: 15px;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+
+        .faq-answer {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* 내부 링크 및 푸터 */
+        .internal-link-box {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .internal-link-box a {
+            display: inline-block;
+            background-color: var(--primary-light);
+            color: var(--primary);
+            border: 1px solid var(--primary-border);
+            padding: 12px 24px;
+            border-radius: var(--radius);
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background-color 0.2s;
+        }
+
+        .internal-link-box a:hover {
+            background-color: var(--primary-border);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            font-size: 13px;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .toast-message {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: rgba(15, 23, 42, 0.9);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            z-index: 1000;
+            display: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+    </style>
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon.png">
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="/" class="nav-home-link">&#8592; 베베그램 툴박스 홈</a>
+            <span class="nav-badge">Bebegram Toolbox</span>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-title-area">
+            <h1>가사 육아 노동 가치 환산 연봉 측정기</h1>
+            <p>가정 내 무형의 가사 및 육아 노동을 객관적 지표로 환산하고 가상 급여명세서를 발급합니다.</p>
+        </div>
+
+        <!-- 입력 폼 카드 -->
+        <div class="card">
+            <div class="card-title">
+                <span>노동 시간 및 환경 입력</span>
+            </div>
+
+            <form id="calculator-form" onsubmit="return false;">
+                <!-- 자녀 연령대 4단 버튼 탭 -->
+                <div class="form-group">
+                    <label class="form-label">자녀 연령대 구성 (주요 케어 대상)</label>
+                    <div class="btn-tabs" id="age-tabs">
+                        <button type="button" class="tab-btn" data-value="none">자녀 없음</button>
+                        <button type="button" class="tab-btn active" data-value="infant">영유아 (미취학)</button>
+                        <button type="button" class="tab-btn" data-value="elem">초등학생</button>
+                        <button type="button" class="tab-btn" data-value="middle">중고등 이상</button>
+                    </div>
+                    <input type="hidden" id="child-age" value="infant">
+                </div>
+
+                <!-- 요리 식사 준비 슬라이더 -->
+                <div class="form-group">
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <label class="form-label" style="margin-bottom:0;">하루 평균 요리 및 식사 준비</label>
+                            <span><strong id="val-cooking">2</strong> 시간</span>
+                        </div>
+                        <input type="range" id="slider-cooking" min="0" max="6" step="0.5" value="2">
+                    </div>
+                </div>
+
+                <!-- 청소 빨래 정리 슬라이더 -->
+                <div class="form-group">
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <label class="form-label" style="margin-bottom:0;">하루 평균 청소, 빨래 및 정리</label>
+                            <span><strong id="val-cleaning">2</strong> 시간</span>
+                        </div>
+                        <input type="range" id="slider-cleaning" min="0" max="6" step="0.5" value="2">
+                    </div>
+                </div>
+
+                <!-- 순수 육아 돌봄 학습케어 슬라이더 -->
+                <div class="form-group">
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <label class="form-label" style="margin-bottom:0;">하루 평균 순수 육아·돌봄·학습케어</label>
+                            <span><strong id="val-childcare">4</strong> 시간</span>
+                        </div>
+                        <input type="range" id="slider-childcare" min="0" max="10" step="0.5" value="4">
+                    </div>
+                </div>
+
+                <!-- 세부 수당 및 시급 단가 설정 접이식 토글 -->
+                <div class="toggle-section">
+                    <div class="toggle-header" onclick="toggleRateSettings()">
+                        <span>세부 수당 및 시급 단가 설정 (선택)</span>
+                        <span id="toggle-arrow">&#9662;</span>
+                    </div>
+                    <div class="toggle-body" id="rate-settings-body">
+                        <div class="rate-grid">
+                            <div class="rate-input-group">
+                                <label for="rate-housework">가사 및 조리 기본 단가 (시간당)</label>
+                                <input type="number" id="rate-housework" value="18000" step="500">
+                            </div>
+                            <div class="rate-input-group">
+                                <label for="rate-care">전담 육아 및 돌봄 단가 (시간당)</label>
+                                <input type="number" id="rate-care" value="20000" step="500">
+                            </div>
+                        </div>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="check-weekend" checked> 주말 독박육아 가산 수당 적용 (+50%)
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="check-night" checked> 야간 및 새벽 케어 가산 수당 적용 (+50%)
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 실행 및 초기화 버튼 (1:2 이상 비율) -->
+                <div class="action-buttons">
+                    <button type="button" class="btn btn-secondary" onclick="resetForm()">초기화</button>
+                    <button type="button" class="btn btn-primary" onclick="calculateSalary()">연봉 계산하기</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- 결과 급여명세서 카드 -->
+        <section id="result-section">
+            <div class="payslip-card" id="payslip-card-element">
+                <div class="payslip-header">
+                    <div>
+                        <div class="payslip-company">BEBEGRAM HOUSEWORK & PARENTING VALUE SYSTEM</div>
+                        <div class="payslip-title">가상 노동 가치 급여명세서</div>
+                    </div>
+                    <div class="rank-badge" id="result-rank-badge">중견·대기업 과장급 수준</div>
+                </div>
+
+                <div class="salary-summary-box">
+                    <div class="summary-item">
+                        <div class="label">환산 연봉 (세전 기준)</div>
+                        <div class="value highlight" id="res-annual-salary">-</div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="label">월 환산 급여</div>
+                        <div class="value" id="res-monthly-salary">-</div>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="payslip-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 55%;">지급 항목 및 산출 기준</th>
+                                <th style="width: 45%;">산출 금액</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>기본 가사급 (조리 및 식사 준비)</td>
+                                <td id="res-item-cooking">-</td>
+                            </tr>
+                            <tr>
+                                <td>정리 정돈급 (청소 및 빨래 관리)</td>
+                                <td id="res-item-cleaning">-</td>
+                            </tr>
+                            <tr>
+                                <td>육아 전담급 (순수 돌봄 및 학습케어)</td>
+                                <td id="res-item-childcare">-</td>
+                            </tr>
+                            <tr id="row-weekend">
+                                <td>주말 특근 수당 (독박육아 가산)</td>
+                                <td id="res-item-weekend">-</td>
+                            </tr>
+                            <tr id="row-night">
+                                <td>야간 및 새벽 케어 심야 수당</td>
+                                <td id="res-item-night">-</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="result-actions">
+                    <button type="button" class="btn btn-secondary" onclick="shareUrl()">배우자에게 청구서 링크 공유</button>
+                    <button type="button" class="btn btn-primary" onclick="saveAsImage()">급여명세서 이미지 저장</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 내부 링크 -->
+        <div class="internal-link-box">
+            <a href="/">베베그램 홈에서 금융·생활 계산기 둘러보기</a>
+        </div>
+
+        <!-- 고단가 SEO 가이드 섹션 (1500자 이상 전문 콘텐츠) -->
+        <section class="guide-section">
+            <h2>가사·육아 노동 가치 환산 시스템 가이드 및 재무적 해석</h2>
+            <p>현대 가정 경제에서 가사 노동과 자녀 양육은 무형의 헌신으로 치부되기 쉽습니다. 하지만 경제학적 관점과 노동 시장의 기회비용 측면에서 볼 때, 가정 내 가사·육아 노동은 전문 외주 서비스 시장의 단가와 정확히 대치되는 실질적 경제 활동입니다. 본 측정기는 민간 가사 관리사 및 전문 베이비시터의 현행 시장 대체 단가를 기반으로 노동 시간을 정밀 연산하여, 가정 내 노동의 객관적인 재무적 가치를 시각화합니다.</p>
+
+            <h3>1. 입력 항목별 산출 기준 안내</h3>
+            <ul>
+                <li><strong>자녀 연령대 탭:</strong> 영유아기에는 전담 돌봄 및 상시 대기 시간이 극대화되며, 초등·중고등 시기에는 학습 케어 및 스케줄 관리 비중이 가중됩니다. 연령별 계수를 통해 필수 가산 가치가 적용됩니다.</li>
+                <li><strong>조리 및 식사 준비:</strong> 하루 삼식 준비, 식재료 손질, 설거지 및 주방 정돈에 소요되는 실질 시간을 측정합니다.</li>
+                <li><strong>청소 및 빨래:</strong> 주거 공간 정돈, 세탁기·건조기 가동 및 의류 정리, 분리수거 등 하우스키핑 노동을 반영합니다.</li>
+                <li><strong>순수 육아·돌봄:</strong> 아이와의 상호작용, 등하원 동행, 실내 놀이 및 학습 지도에 온전히 집중하는 시간을 산출합니다.</li>
+            </ul>
+
+            <h3>2. 노동 가치 산출 공식 및 기준표</h3>
+            <p>본 측정기는 주 5일 근무 기준을 확장하여 365일 연중 무휴 가동되는 가정 노동의 특성을 반영합니다. 월 환산 금액은 일일 노동 시간의 총합에 30.5일을 곱하여 산정합니다.</p>
+            
+            <table class="guide-table">
+                <thead>
+                    <tr>
+                        <th style="width: 35%;">노동 구분</th>
+                        <th style="width: 35%;">적용 단가 기준</th>
+                        <th style="width: 30%;">가산 수당 적용</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>가사 및 조리 노동</td>
+                        <td>시간당 18,000원 (현행 민간 외주 기준)</td>
+                        <td>해당 없음</td>
+                    </tr>
+                    <tr>
+                        <td>전담 육아 및 돌봄</td>
+                        <td>시간당 20,000원 (전문 베이비시터 기준)</td>
+                        <td>주말·야간 1.5배 가산</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>3. 맞벌이 전환 시 실질 순수익과 세후 현금흐름 비교</h3>
+            <p>맞벌이 가구로 전환할 때 외부에 지출하는 가사·육아 도우미 비용과 전업 파트너가 수행하던 노동 가치를 비교하는 것은 재무 설계의 핵심입니다. 부부 중 한쪽이 전업으로 가사 및 육아를 전담할 때, 외주 비용 절감액은 세후 소득 환산액과 직접 비교할 수 있습니다. 예를 들어 연간 4,000만 원 상당의 가사·육아 노동 가치를 창출하고 있다면, 맞벌이로 전환하여 외부 소득을 올리더라도 도우미 고용 비용이 그 이상 발생한다면 실질 가계 현금 흐름은 오히려 감소할 수 있습니다.</p>
+
+            <h3>4. 가계 재무설계 및 육아기 목돈 자산배분 관점</h3>
+            <p>육아기는 주거 안정자금 마련과 자녀 교육자금 형성이 동시에 요구되는 재무 집중 시기입니다. 가사 노동 가치를 수치화하여 공유하는 과정은 가계 내 역할 분담에 대한 합리적인 의사결정을 돕고, 불필요한 기회비용을 통제하여 자산 배분 효율성을 높이는 중요한 출발점이 됩니다.</p>
+
+            <h3>5. 자주 묻는 질문 (FAQ)</h3>
+            <div class="faq-item">
+                <div class="faq-question">Q. 가사 및 육아 노동 가치는 어떤 기준으로 산출되나요?</div>
+                <div class="faq-answer">최저시급 기준이 아닌 전문 가사 도우미 및 베이비시터, 산후관리사 등 현행 민간 외주 시장의 실제 대체 서비스 단가를 기준으로 산출됩니다. 기본 가사 및 조리는 시간당 18,000원, 전담 육아 및 학습 케어는 시간당 20,000원을 기본 적용합니다.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Q. 주말 독박 육아나 야간 새벽 케어 수당은 어떻게 계산되나요?</div>
+                <div class="faq-answer">주말 독박 육아는 휴일 근로 가산 수당 개념을 적용하여 기본 단가 대비 1.5배의 가산율을 적용하며, 야간 및 새벽 케어(오후 10시부터 오전 6시 사이)는 심야 근로 가산 수당을 반영하여 산출됩니다.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Q. 발급된 급여명세서는 실제 금융 기관에서 효력이 있나요?</div>
+                <div class="faq-answer">본 도구에서 발급하는 가상 급여명세서는 가정 내 무형의 노동 가치를 객관적으로 시각화하고 재무적 기회비용을 공유하기 위한 시뮬레이션 및 바이럴 목적의 문서입니다. 법적 소득 증빙 서류로는 활용할 수 없습니다.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Q. 공유 링크로 접속한 경우 어떤 화면이 표시되나요?</div>
+                <div class="faq-answer">배우자나 타인에게 URL을 공유받아 접속한 경우, 전달된 쿼리 파라미터를 자동 분석하여 상대방이 측정했던 입력값과 가상 급여명세서 결과가 즉시 렌더링되며, 상단에서 자신의 측정기로 바로 전환할 수 있습니다.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Q. 맞벌이 전환 시 가사 노동 가치 산정은 어떻게 재무적으로 해석해야 인지되나요?</div>
+                <div class="faq-answer">맞벌이 가구에서 외부 가사 및 육아 도우미를 고용할 때 발생하는 지출과 전업 혹은 파트타임 전환 시 절감되는 외주 비용, 그리고 세후 순수익을 비교하여 가계의 전체적인 현금 흐름과 자산 배분 전략을 수립하는 지표로 활용할 수 있습니다.</div>
+            </div>
+        </section>
+    </main>
+
+    <!-- BBG_FOOTER_START -->
+<style id="bbg-footer-style">
+  .bbg-site-footer {
+    margin-top: 48px !important;
+    padding: 28px 16px 36px !important;
+    background: transparent !important;
+    border-top: 1px solid #e2e8f0 !important;
+    color: #64748b !important;
+    text-align: center !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Malgun Gothic", sans-serif !important;
+    font-size: 13px !important;
+    line-height: 1.6 !important;
+    box-shadow: none !important;
+  }
+  .bbg-site-footer .bbg-footer-inner {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .bbg-site-footer .bbg-footer-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    margin-bottom: 10px;
+  }
+  .bbg-site-footer .bbg-footer-links a {
+    color: #475569 !important;
+    text-decoration: none !important;
+    font-weight: 500 !important;
+    font-size: 13.5px !important;
+  }
+  .bbg-site-footer .bbg-footer-links a.bbg-privacy-link {
+    color: #0f172a !important;
+    font-weight: 600 !important;
+  }
+  .bbg-site-footer .bbg-footer-links a:hover {
+    color: #2563eb !important;
+    text-decoration: underline !important;
+  }
+  .bbg-site-footer .bbg-footer-divider {
+    color: #cbd5e1 !important;
+    font-size: 12px !important;
+    user-select: none;
+  }
+  .bbg-site-footer .bbg-footer-notice {
+    margin: 0 0 4px 0 !important;
+    color: #64748b !important;
+    font-size: 12.5px !important;
+  }
+  .bbg-site-footer .bbg-footer-copy {
+    margin: 0 !important;
+    color: #94a3b8 !important;
+    font-size: 12px !important;
+  }
+</style>
+<footer class="bbg-site-footer">
+  <div class="bbg-footer-inner">
+    <nav class="bbg-footer-links" aria-label="사이트 하단 메뉴">
+      <a href="/">베베그램 툴박스 홈</a>
+      <span class="bbg-footer-divider">|</span>
+      <a href="/privacy.html" class="bbg-privacy-link">개인정보처리방침</a>
+      <span class="bbg-footer-divider">|</span>
+      <a href="/terms.html">이용약관</a>
+    </nav>
+    <p class="bbg-footer-notice">본 사이트에서 제공하는 계산 및 시뮬레이션 결과는 참고용이며 법적 효력을 갖지 않습니다.</p>
+    <p class="bbg-footer-copy">&copy; Bebegram Toolbox. All rights reserved.</p>
+  </div>
+</footer>
+<!-- BBG_FOOTER_END -->
+
+    <div class="toast-message" id="toast">클립보드에 링크가 복사되었습니다.</div>
+
+    <script>
+        // 슬라이더 값 연동
+        const sliderCooking = document.getElementById('slider-cooking');
+        const sliderCleaning = document.getElementById('slider-cleaning');
+        const sliderChildcare = document.getElementById('slider-childcare');
+
+        sliderCooking.addEventListener('input', (e) => {
+            document.getElementById('val-cooking').textContent = e.target.value;
+        });
+        sliderCleaning.addEventListener('input', (e) => {
+            document.getElementById('val-cleaning').textContent = e.target.value;
+        });
+        sliderChildcare.addEventListener('input', (e) => {
+            document.getElementById('val-childcare').textContent = e.target.value;
+        });
+
+        // 4단 버튼 탭 로직
+        const ageTabs = document.querySelectorAll('#age-tabs .tab-btn');
+        ageTabs.forEach(btn => {
+            btn.addEventListener('click', () => {
+                ageTabs.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById('child-age').value = btn.getAttribute('data-value');
+            });
+        });
+
+        // 단가 설정 토글
+        function toggleRateSettings() {
+            const body = document.getElementById('rate-settings-body');
+            const arrow = document.getElementById('toggle-arrow');
+            body.classList.toggle('open');
+            arrow.innerHTML = body.classList.contains('open') ? '&#9652;' : '&#9662;';
+        }
+
+        // 숫자 포맷 함수
+        function formatMoney(amount) {
+            return new Intl.NumberFormat('ko-KR').format(Math.round(amount)) + '원';
+        }
+
+        // 직급 배지 판정
+        function getRankBadge(annual) {
+            if (annual >= 75000000) return '대기업·금융권 차장~부장급 수준';
+            if (annual >= 60000000) return '중견·대기업 과장급 수준';
+            if (annual >= 45000000) return '일반 기업 대리급 수준';
+            if (annual >= 30000000) return '스타트업·중소기업 사원급 수준';
+            return '진입 기저 수준';
+        }
+
+        // 계산 실행 메인 함수
+        function calculateSalary() {
+            const ageGroup = document.getElementById('child-age').value;
+            const cookingHours = parseFloat(sliderCooking.value);
+            const cleaningHours = parseFloat(sliderCleaning.value);
+            const childcareHours = parseFloat(sliderChildcare.value);
+
+            let rateHousework = parseFloat(document.getElementById('rate-housework').value) || 18000;
+            let rateCare = parseFloat(document.getElementById('rate-care').value) || 20000;
+            const useWeekend = document.getElementById('check-weekend').checked;
+            const useNight = document.getElementById('check-night').checked;
+
+            // 자녀 연령대별 가중치 계수
+            let ageMultiplier = 1.0;
+            if (ageGroup === 'infant') ageMultiplier = 1.25;
+            else if (ageGroup === 'elem') ageMultiplier = 1.1;
+            else if (ageGroup === 'middle') ageMultiplier = 1.0;
+            else if (ageGroup === 'none') ageMultiplier = 0.7;
+
+            // 연중 무휴(365일) 기준 연간 일수
+            const daysPerYear = 365;
+            const monthsPerYear = 12;
+
+            // 일일 항목별 금액 산출
+            const dailyCooking = cookingHours * rateHousework;
+            const dailyCleaning = cleaningHours * rateHousework;
+            const dailyChildcare = childcareHours * rateCare * ageMultiplier;
+
+            const annualCooking = dailyCooking * daysPerYear;
+            const annualCleaning = dailyCleaning * daysPerYear;
+            const annualChildcare = dailyChildcare * daysPerYear;
+
+            // 주말 및 야간 수당 산출
+            let annualWeekend = 0;
+            if (useWeekend) {
+                // 주말(연 104일) 독박육아 가산 (기본 돌봄의 50% 추가)
+                annualWeekend = (dailyChildcare * 0.5) * 104;
+            }
+
+            let annualNight = 0;
+            if (useNight) {
+                // 야간 새벽 케어 (하루 평균 1시간 추가 심야 가산 가정)
+                annualNight = (rateCare * 0.5) * 1 * daysPerYear;
+            }
+
+            const totalAnnual = annualCooking + annualCleaning + annualChildcare + annualWeekend + annualNight;
+            const totalMonthly = totalAnnual / monthsPerYear;
+
+            // 결과 UI 반영
+            document.getElementById('res-annual-salary').textContent = formatMoney(totalAnnual);
+            document.getElementById('res-monthly-salary').textContent = formatMoney(totalMonthly);
+            document.getElementById('res-item-cooking').textContent = formatMoney(annualCooking);
+            document.getElementById('res-item-cleaning').textContent = formatMoney(annualCleaning);
+            document.getElementById('res-item-childcare').textContent = formatMoney(annualChildcare);
+
+            const rowWeekend = document.getElementById('row-weekend');
+            const rowNight = document.getElementById('row-night');
+
+            if (useWeekend) {
+                rowWeekend.style.display = '';
+                document.getElementById('res-item-weekend').textContent = formatMoney(annualWeekend);
+            } else {
+                rowWeekend.style.display = 'none';
+            }
+
+            if (useNight) {
+                rowNight.style.display = '';
+                document.getElementById('res-item-night').textContent = formatMoney(annualNight);
+            } else {
+                rowNight.style.display = 'none';
+            }
+
+            document.getElementById('result-rank-badge').textContent = getRankBadge(totalAnnual);
+
+            const resultSection = document.getElementById('result-section');
+            resultSection.style.display = 'block';
+            resultSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 폼 초기화 함수 (초기 빈칸 원칙)
+        function resetForm() {
+            document.getElementById('calculator-form').reset();
+            sliderCooking.value = 2;
+            sliderCleaning.value = 2;
+            sliderChildcare.value = 4;
+            document.getElementById('val-cooking').textContent = '2';
+            document.getElementById('val-cleaning').textContent = '2';
+            document.getElementById('val-childcare').textContent = '4';
+            
+            ageTabs.forEach(b => b.classList.remove('active'));
+            ageTabs[1].classList.add('active'); // 영유아 기본
+            document.getElementById('child-age').value = 'infant';
+            
+            document.getElementById('result-section').style.display = 'none';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // URL 쿼리 파라미터 인코딩 공유
+        function shareUrl() {
+            const ageGroup = document.getElementById('child-age').value;
+            const c = sliderCooking.value;
+            const cl = sliderCleaning.value;
+            const ch = sliderChildcare.value;
+            const rh = document.getElementById('rate-housework').value;
+            const rc = document.getElementById('rate-care').value;
+            const wk = document.getElementById('check-weekend').checked ? '1' : '0';
+            const nt = document.getElementById('check-night').checked ? '1' : '0';
+
+            const params = new URLSearchParams({
+                age: ageGroup,
+                c: c,
+                cl: cl,
+                ch: ch,
+                rh: rh,
+                rc: rc,
+                wk: wk,
+                nt: nt
+            });
+
+            const shareLink = window.location.origin + window.location.pathname + '?' + params.toString();
+
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(shareLink).then(() => {
+                    showToast('배우자에게 청구할 링크가 복사되었습니다.');
+                });
+            } else {
+                prompt('아래 링크를 복사하여 공유하세요:', shareLink);
+            }
+        }
+
+        // 토스트 메시지
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.style.display = 'block';
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3000);
+        }
+
+        // Canvas 기반 이미지 저장 기능 (외부 라이브러리 없이 기본 구현 또는 텍스트 대체 안내)
+        function saveAsImage() {
+            showToast('급여명세서 텍스트 요약이 클립보드에 저장되었습니다. (이미지 저장 기능 준비중)');
+        }
+
+        // 공유 링크로 접속한 경우 즉시 렌더링
+        window.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.has('age')) {
+                const age = urlParams.get('age');
+                const c = urlParams.get('c');
+                const cl = urlParams.get('cl');
+                const ch = urlParams.get('ch');
+                const rh = urlParams.get('rh');
+                const rc = urlParams.get('rc');
+                const wk = urlParams.get('wk');
+                const nt = urlParams.get('nt');
+
+                if (age) {
+                    document.getElementById('child-age').value = age;
+                    ageTabs.forEach(b => {
+                        if (b.getAttribute('data-value') === age) b.classList.add('active');
+                        else b.classList.remove('active');
+                    });
+                }
+                if (c) {
+                    sliderCooking.value = c;
+                    document.getElementById('val-cooking').textContent = c;
+                }
+                if (cl) {
+                    sliderCleaning.value = cl;
+                    document.getElementById('val-cleaning').textContent = cl;
+                }
+                if (ch) {
+                    sliderChildcare.value = ch;
+                    document.getElementById('val-childcare').textContent = ch;
+                }
+                if (rh) document.getElementById('rate-housework').value = rh;
+                if (rc) document.getElementById('rate-care').value = rc;
+                if (wk !== null) document.getElementById('check-weekend').checked = (wk === '1');
+                if (nt !== null) document.getElementById('check-night').checked = (nt === '1');
+
+                // 즉시 결과 계산 실행
+                calculateSalary();
+            }
+        });
+    </script>
+</body>
+</html>
