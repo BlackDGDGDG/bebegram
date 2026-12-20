@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>전세 월세 손익분기점 주거비 비교 계산기 - 베베그램 툴박스</title>
+    <meta name="description" content="전세보증금, 전세대출 금리, 월세 조건 및 기회비용을 비교하여 전세와 월세 중 실질 주거비가 더 유리한 조건을 산출하고 손익분기 금리를 계산합니다.">
+    <link rel="canonical" href="https://bebegram.com/tools/jeonse-wolse-breakeven/">
+    
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="전세 월세 손익분기점 주거비 비교 계산기 - 베베그램 툴박스">
+    <meta property="og:description" content="전세와 월세 중 어떤 조건이 더 유리할까요? 실질 월 주거비 차액과 손익분기 대출금리를 간편하게 비교하세요.">
+    <meta property="og:url" content="https://bebegram.com/tools/jeonse-wolse-breakeven/">
+    <meta property="og:site_name" content="베베그램 툴박스">
+
+    <!-- Structured Data (FAQPage) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "전세와 월세 실질 주거비는 어떻게 비교하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "전세는 전세대출 이자비용과 여유자금 예금 기회비용을 합산하여 산출하며, 월세는 월세액에 월세보증금 예금 기회비용과 전월세전환율 개념을 반영하여 비교합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "전세 손익분기 대출금리란 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "전세보증금 대출금리가 특정 금리를 초과할 경우, 월세로 거주하는 것과 주거 비용이 동일해지는 지점을 의미합니다. 이 금리보다 대출금리가 높으면 월세가 유리할 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "여유자금 기회비용이란 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "전세나 월세 보증금을 마련할 때 혹은 남은 현금을 안전한 예금 등에 예치했을 때 얻을 수 있는 이수익을 의미하며, 자금을 부동산에 묶어둠으로써 발생하는 기회비용으로 계산됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "보증보험료는 어떻게 반영되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "전세보증금 반환보증 보험료 등 주거 형태 유지에 부수적으로 발생하는 비용을 월 환산하여 실질 주거비에 포함시킵니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "계산 결과는 항상 정확한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "본 계산기는 입력하신 수치와 일반적인 금융 금리 산식을 바탕으로 산출된 추정치이므로 실제 계약 시 세무 비용, 중개보수, 대출 조건 등을 종합적으로 고려해야 합니다."
+          }
+        }
+      ]
+    }
+    </script>
+    
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2750483885140323" crossorigin="anonymous"></script>
+
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --primary-light: #eff6ff;
+            --primary-border: #bfdbfe;
+            --accent-green-bg: #f0fdf4;
+            --accent-green-border: #bbf7d0;
+            --accent-green-text: #166534;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            overflow-x: hidden;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            word-break: keep-all;
+        }
+
+        /* Layout */
+        .header-nav {
+            background-color: #ffffff;
+            border-bottom: 1px solid var(--border-color);
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-home-link {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-home-link:hover {
+            color: var(--primary);
+        }
+
+        .nav-badge {
+            background-color: var(--primary-light);
+            color: var(--primary);
+            border: 1px solid var(--primary-border);
+            padding: 4px 12px;
+            border-radius: 9999px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .page-title-area {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .page-title-area h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .page-title-area p {
+            font-size: 15px;
+            color: var(--text-muted);
+        }
+
+        /* Card System */
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-top: 3px solid var(--primary);
+            border-radius: 12px;
+            padding: 32px;
+            margin-bottom: 24px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* Form Controls */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .input-with-unit {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        input[type="text"], input[type="number"] {
+            width: 100%;
+            height: 48px;
+            padding: 0 44px 0 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 16px;
+            color: var(--text-main);
+            background-color: #ffffff;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        input::placeholder {
+            color: #cbd5e1;
+            font-weight: 400;
+        }
+
+        .unit {
+            position: absolute;
+            right: 16px;
+            color: var(--text-muted);
+            font-size: 14px;
+            font-weight: 500;
+            pointer-events: none;
+        }
+
+        /* Collapsible Settings */
+        .advanced-toggle-btn {
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 8px;
+            margin-bottom: 16px;
+        }
+
+        .advanced-toggle-btn:hover {
+            text-decoration: underline;
+        }
+
+        .advanced-section {
+            display: none;
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 8px;
+            margin-bottom: 20px;
+        }
+
+        .advanced-section.open {
+            display: block;
+        }
+
+        /* Action Buttons */
+        .action-container {
+            display: grid;
+            grid-template-columns: 1fr 3fr;
+            gap: 12px;
+            margin-top: 32px;
+        }
+
+        .btn {
+            height: 52px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s, border-color 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .btn-reset {
+            background-color: #ffffff;
+            border-color: var(--border-color);
+            color: var(--text-muted);
+        }
+
+        .btn-reset:hover {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+        }
+
+        .btn-submit {
+            background-color: var(--primary);
+            color: #ffffff;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--primary-hover);
+        }
+
+        /* Results Area */
+        .result-section {
+            display: none;
+        }
+
+        .result-section.visible {
+            display: block;
+        }
+
+        .winner-banner {
+            background-color: var(--accent-green-bg);
+            border: 1px solid var(--accent-green-border);
+            color: var(--accent-green-text);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+        .result-summary-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .summary-box {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .summary-box.highlight {
+            background-color: var(--primary-light);
+            border-color: var(--primary-border);
+        }
+
+        .summary-box .label {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        .summary-box .value {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-main);
+            white-space: nowrap;
+        }
+
+        .summary-box.highlight .value {
+            color: var(--primary);
+        }
+
+        /* Detail Table */
+        .detail-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 16px;
+            margin-bottom: 24px;
+            font-size: 14px;
+        }
+
+        .detail-table th, .detail-table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-color);
+            text-align: left;
+        }
+
+        .detail-table th {
+            background-color: var(--bg-color);
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .detail-table td:nth-child(2), .detail-table td:nth-child(3) {
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .copy-btn-container {
+            text-align: right;
+            margin-top: 12px;
+        }
+
+        .btn-copy {
+            background-color: #ffffff;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 8px 16px;
+            font-size: 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .btn-copy:hover {
+            background-color: var(--bg-color);
+        }
+
+        /* Guide & SEO Section */
+        .guide-section {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 32px;
+            margin-top: 40px;
+        }
+
+        .guide-section h2 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--text-main);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 12px;
+        }
+
+        .guide-section h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 24px;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        .guide-section p {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            line-height: 1.7;
+        }
+
+        .guide-section ul {
+            margin-left: 20px;
+            margin-bottom: 16px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .guide-section li {
+            margin-bottom: 6px;
+            line-height: 1.6;
+        }
+
+        .guide-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 14px;
+        }
+
+        .guide-table th, .guide-table td {
+            border: 1px solid var(--border-color);
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        .guide-table th {
+            background-color: var(--bg-color);
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            font-size: 13px;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-color);
+            margin-top: 60px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+            .form-group.full-width {
+                grid-column: span 1;
+            }
+            .result-summary-grid {
+                grid-template-columns: 1fr;
+            }
+            .container {
+                padding: 0 16px;
+                margin: 20px auto;
+            }
+            .card {
+                padding: 20px;
+            }
+        }
+    </style>
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon.png">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="header-nav">
+        <a href="/" class="nav-home-link">&#8592; 베베그램 툴박스 홈</a>
+        <div class="nav-badge">Bebegram Toolbox</div>
+    </header>
+
+    <main class="container">
+        <div class="page-title-area">
+            <h1>전세 월세 손익분기점 주거비 비교 계산기</h1>
+            <p>현행 기준 전세와 월세의 실질 주거비를 산출하고 유리한 조건을 비교합니다.</p>
+        </div>
+
+        <!-- Calculator Input Card -->
+        <div class="card">
+            <div class="card-title">기본 입력 정보</div>
+            
+            <form id="calcForm" onsubmit="return false;">
+                <div class="form-grid">
+                    <!-- 전세 관련 -->
+                    <div class="form-group">
+                        <label for="jeonseDeposit">전세 보증금</label>
+                        <div class="input-with-unit">
+                            <input type="text" id="jeonseDeposit" placeholder="예: 300,000,000" oninput="formatCurrency(this)">
+                            <span class="unit">원</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="jeonseLoanAmount">전세대출 금액</label>
+                        <div class="input-with-unit">
+                            <input type="text" id="jeonseLoanAmount" placeholder="예: 240,000,000" oninput="formatCurrency(this)">
+                            <span class="unit">원</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="jeonseLoanRate">전세대출 금리</label>
+                        <div class="input-with-unit">
+                            <input type="text" id="jeonseLoanRate" placeholder="예: 4.2" oninput="formatDecimal(this)">
+                            <span class="unit">%</span>
+                        </div>
+                    </div>
+
+                    <!-- 월세 관련 -->
+                    <div class="form-group">
+                        <label for="wolseDeposit">월세 보증금</label>
+                        <div class="input-with-unit">
+                            <input type="text" id="wolseDeposit" placeholder="예: 50,000,000" oninput="formatCurrency(this)">
+                            <span class="unit">원</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="wolseRent">월세액 (매월)</label>
+                        <div class="input-with-unit">
+                            <input type="text" id="wolseRent" placeholder="예: 800,000" oninput="formatCurrency(this)">
+                            <span class="unit">원</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 접이식 세부설정 토글 -->
+                <div>
+                    <button type="button" class="advanced-toggle-btn" onclick="toggleAdvancedSettings()">
+                        <span id="toggleIcon">&#9656;</span> 부대비용 및 기회비용 세부설정 (선택)
+                    </button>
+                </div>
+
+                <div id="advancedSection" class="advanced-section">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="opportunityRate">여유자금 예금 기회비용 금리</label>
+                            <div class="input-with-unit">
+                                <input type="text" id="opportunityRate" placeholder="예: 3.0" oninput="formatDecimal(this)">
+                                <span class="unit">%</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="insuranceFeeYear">연간 전세보증보험료 등 부대비용</label>
+                            <div class="input-with-unit">
+                                <input type="text" id="insuranceFeeYear" placeholder="예: 150,000" oninput="formatCurrency(this)">
+                                <span class="unit">원</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-container">
+                    <button type="button" class="btn btn-reset" onclick="resetCalculator()">초기화</button>
+                    <button type="button" class="btn btn-submit" onclick="calculateBreakeven()">비교 계산하기</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Result Section -->
+        <div id="resultSection" class="card result-section">
+            <div class="card-title">비교 계산 결과</div>
+
+            <div id="winnerBanner" class="winner-banner">
+                <!-- 결과 판정 배너 -->
+            </div>
+
+            <div class="result-summary-grid">
+                <div class="summary-box">
+                    <div class="label">전세 월 실질 주거비</div>
+                    <div class="value" id="resJeonseMonthly">-</div>
+                </div>
+                <div class="summary-box">
+                    <div class="label">월세 월 실질 주거비</div>
+                    <div class="value" id="resWolseMonthly">-</div>
+                </div>
+                <div class="summary-box highlight">
+                    <div class="label">월 실질 주거비 차액</div>
+                    <div class="value" id="resDiff">-</div>
+                </div>
+                <div class="summary-box">
+                    <div class="label">손익분기 전세대출 금리</div>
+                    <div class="value" id="resBreakevenRate">-</div>
+                </div>
+            </div>
+
+            <table class="detail-table">
+                <thead>
+                    <tr>
+                        <th>구분</th>
+                        <th>전세 조건</th>
+                        <th>월세 조건</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>보증금 / 대출금</td>
+                        <td id="tableJeonseDep">-</td>
+                        <td id="tableWolseDep">-</td>
+                    </tr>
+                    <tr>
+                        <td>월 고정 지출 (이자/월세)</td>
+                        <td id="tableJeonseFixed">-</td>
+                        <td id="tableWolseFixed">-</td>
+                    </tr>
+                    <tr>
+                        <td>현금 기회비용 (월 환산)</td>
+                        <td id="tableJeonseOpp">-</td>
+                        <td id="tableWolseOpp">-</td>
+                    </tr>
+                    <tr>
+                        <td>부대비용 (보험료 등)</td>
+                        <td id="tableJeonseExtra">-</td>
+                        <td id="tableWolseExtra">-</td>
+                    </tr>
+                    <tr style="font-weight: 600; background-color: var(--bg-color);">
+                        <td>합계 월 실질 주거비</td>
+                        <td id="tableJeonseTotal">-</td>
+                        <td id="tableWolseTotal">-</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="copy-btn-container">
+                <button type="button" class="btn-copy" onclick="copyResultText()">결과 텍스트 복사</button>
+            </div>
+        </div>
+
+        <!-- Guide & SEO Section -->
+        <div class="guide-section">
+            <h2>전세 vs 월세 주거비 비교 가이드</h2>
+            
+            <p>부동산 계약 시 전세와 월세 중 어떤 선택이 경제적으로 더 유리한지 판단하기 위해서는 단순한 월세 금액뿐만 아니라 대출 이자, 예금 기회비용, 보증보험료 등 숨겨진 부대 비용을 모두 종합하여 비교해야 합니다.</p>
+
+            <h3>이용 방법 및 입력 항목 안내</h3>
+            <ul>
+                <li><strong>전세보증금 및 대출금:</strong> 계약하려는 전세 보증금 총액과 그중 대출을 받는 금액을 각각 입력합니다.</li>
+                <li><strong>전세대출 금리:</strong> 현재 적용되거나 예상되는 연간 대출 이자율을 입력합니다.</li>
+                <li><strong>월세보증금 및 월세액:</strong> 비교할 월세 주택의 보증금과 매월 납부하는 월세액을 입력합니다.</li>
+                <li><strong>세부설정 (기회비용 및 부대비용):</strong> 내 자금을 전세나 월세 보증금으로 묶어둠으로써 발생하는 예금 이자 손실(기회비용)과 전세보증보험료를 정밀하게 반영합니다.</li>
+            </ul>
+
+            <h3>산출 공식 및 참고 기준 데이터</h3>
+            <p>본 계산기는 현행 금융 시장의 기회비용 산정 방식을 적용하여 매월 발생하는 실질적인 현금 유출액과 기회비용을 환산합니다.</p>
+            
+            <table class="guide-table">
+                <thead>
+                    <tr>
+                        <th>구분</th>
+                        <th>산출 항목</th>
+                        <th>계산 방식</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>전세 실질 주거비</td>
+                        <td>대출이자 + 자기자본 기회비용 + 부대비용</td>
+                        <td>(대출금 × 대출금리 / 12) + (자기자본 × 기회비용금리 / 12) + (연간보험료 / 12)</td>
+                    </tr>
+                    <tr>
+                        <td>월세 실질 주거비</td>
+                        <td>월세액 + 보증금 기회비용</td>
+                        <td>월세액 + (월세보증금 × 기회비용금리 / 12)</td>
+                    </tr>
+                    <tr>
+                        <td>손익분기 대출금리</td>
+                        <td>전세와 월세 총 주거비가 같아지는 금리</td>
+                        <td>(월세액 + 보증금기회비용 - 자기자본기회비용 - 부대비용) / 전세대출금 × 12</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>자주 묻는 질문 (FAQ)</h3>
+            
+            <h3>Q1. 전세와 월세 실질 주거비는 어떻게 비교하나요?</h3>
+            <p>전세는 전세대출 이자비용과 여유자금 예금 기회비용을 합산하여 산출하며, 월세는 월세액에 월세보증금 예금 기회비용을 반영하여 두 조건의 매월 실질 비용을 비교합니다.</p>
+
+            <h3>Q2. 전세 손익분기 대출금리란 무엇인가요?</h3>
+            <p>전세보증금 대출금리가 특정 금리를 초과할 경우, 월세로 거주하는 것과 실질 주거 비용이 동일해지는 지점을 의미합니다. 이 금리보다 실제 대출금리가 높으면 월세 유지가 더 유리할 수 있습니다.</p>
+
+            <h3>Q3. 여유자금 기회비용이란 무엇인가요?</h3>
+            <p>전세나 월세 보증금으로 묶인 목돈을 안전한 예금 등에 예치했을 때 얻을 수 있는 기대 이익을 의미하며, 주거 자금에 투입됨으로써 포기하게 되는 금융소득을 비용으로 산정합니다.</p>
+
+            <h3>Q4. 보증보험료는 어떻게 반영되나요?</h3>
+            <p>전세보증금 반환보증 보험료 등 주거 형태 유지에 부수적으로 발생하는 연간 비용을 12개월로 나누어 월 실질 주거비에 포함시킵니다.</p>
+
+            <h3>Q5. 계산 결과는 항상 정확한가요?</h3>
+            <p>본 계산기는 입력하신 수치와 금융 산식을 바탕으로 산출된 추정치입니다. 실제 계약 시에는 취득세, 중개보수, 세무상 유의사항 및 대출 한도 규제를 종합적으로 고려해야 합니다.</p>
+        </div>
+    </main>
+
+    <!-- BBG_FOOTER_START -->
+<style id="bbg-footer-style">
+  .bbg-site-footer {
+    margin-top: 48px !important;
+    padding: 28px 16px 36px !important;
+    background: transparent !important;
+    border-top: 1px solid #e2e8f0 !important;
+    color: #64748b !important;
+    text-align: center !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Malgun Gothic", sans-serif !important;
+    font-size: 13px !important;
+    line-height: 1.6 !important;
+    box-shadow: none !important;
+  }
+  .bbg-site-footer .bbg-footer-inner {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .bbg-site-footer .bbg-footer-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    margin-bottom: 10px;
+  }
+  .bbg-site-footer .bbg-footer-links a {
+    color: #475569 !important;
+    text-decoration: none !important;
+    font-weight: 500 !important;
+    font-size: 13.5px !important;
+  }
+  .bbg-site-footer .bbg-footer-links a.bbg-privacy-link {
+    color: #0f172a !important;
+    font-weight: 600 !important;
+  }
+  .bbg-site-footer .bbg-footer-links a:hover {
+    color: #2563eb !important;
+    text-decoration: underline !important;
+  }
+  .bbg-site-footer .bbg-footer-divider {
+    color: #cbd5e1 !important;
+    font-size: 12px !important;
+    user-select: none;
+  }
+  .bbg-site-footer .bbg-footer-notice {
+    margin: 0 0 4px 0 !important;
+    color: #64748b !important;
+    font-size: 12.5px !important;
+  }
+  .bbg-site-footer .bbg-footer-copy {
+    margin: 0 !important;
+    color: #94a3b8 !important;
+    font-size: 12px !important;
+  }
+</style>
+<footer class="bbg-site-footer">
+  <div class="bbg-footer-inner">
+    <nav class="bbg-footer-links" aria-label="사이트 하단 메뉴">
+      <a href="/">베베그램 툴박스 홈</a>
+      <span class="bbg-footer-divider">|</span>
+      <a href="/privacy.html" class="bbg-privacy-link">개인정보처리방침</a>
+      <span class="bbg-footer-divider">|</span>
+      <a href="/terms.html">이용약관</a>
+    </nav>
+    <p class="bbg-footer-notice">본 사이트에서 제공하는 계산 및 시뮬레이션 결과는 참고용이며 법적 효력을 갖지 않습니다.</p>
+    <p class="bbg-footer-copy">&copy; Bebegram Toolbox. All rights reserved.</p>
+  </div>
+</footer>
+<!-- BBG_FOOTER_END -->
+
+    <script>
+        // Number formatting helper
+        function formatCurrency(input) {
+            let value = input.value.replace(/[^0-9]/g, '');
+            if (value === '') {
+                input.value = '';
+                return;
+            }
+            input.value = Number(value).toLocaleString('ko-KR');
+        }
+
+        function formatDecimal(input) {
+            let value = input.value.replace(/[^0-9.]/g, '');
+            let parts = value.split('.');
+            if (parts.length > 2) {
+                value = parts[0] + '.' + parts.slice(1).join('');
+            }
+            input.value = value;
+        }
+
+        function parseNum(id) {
+            let val = document.getElementById(id).value;
+            if (!val) return 0;
+            return Number(val.replace(/,/g, ''));
+        }
+
+        // Toggle Advanced Settings
+        function toggleAdvancedSettings() {
+            const section = document.getElementById('advancedSection');
+            const icon = document.getElementById('toggleIcon');
+            if (section.classList.contains('open')) {
+                section.classList.remove('open');
+                icon.innerHTML = '&#9656;';
+            } else {
+                section.classList.add('open');
+                icon.innerHTML = '&#9662;';
+            }
+        }
+
+        // Reset Calculator
+        function resetCalculator() {
+            document.getElementById('calcForm').reset();
+            document.getElementById('resultSection').classList.remove('visible');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Main Calculation Logic
+        function calculateBreakeven() {
+            const jeonseDep = parseNum('jeonseDeposit');
+            const jeonseLoan = parseNum('jeonseLoanAmount');
+            const jeonseRate = parseNum('jeonseLoanRate');
+            const wolseDep = parseNum('wolseDeposit');
+            const wolseRent = parseNum('wolseRent');
+            
+            let oppRateInput = document.getElementById('opportunityRate').value;
+            let oppRate = oppRateInput ? Number(oppRateInput) : 3.0; // 기본 기회비용 금리 3.0%
+            
+            let insuranceYear = parseNum('insuranceFeeYear');
+
+            // Validation: 기본 입력값 필수 체크
+            if (jeonseDep === 0 || jeonseLoan === 0 || jeonseRate === 0 || wolseDep === 0 || wolseRent === 0) {
+                alert('전세 및 월세의 주요 필수 입력 정보를 모두 입력해주세요.');
+                return;
+            }
+
+            if (jeonseLoan > jeonseDep) {
+                alert('전세대출 금액은 전세보증금을 초과할 수 없습니다.');
+                return;
+            }
+
+            // 전세 자기자본
+            const jeonseOwn = jeonseDep - jeonseLoan;
+
+            // 월 비용 산출
+            // 1. 전세 월 이자
+            const jeonseMonthlyInterest = (jeonseLoan * (jeonseRate / 100)) / 12;
+            // 2. 전세 자기자본 기회비용
+            const jeonseMonthlyOpp = (jeonseOwn * (oppRate / 100)) / 12;
+            // 3. 전세 부대비용 월 환산
+            const jeonseMonthlyInsurance = insuranceYear / 12;
+
+            const jeonseTotalMonthly = jeonseMonthlyInterest + jeonseMonthlyOpp + jeonseMonthlyInsurance;
+
+            // 1. 월세 보증금 기회비용
+            const wolseMonthlyOpp = (wolseDep * (oppRate / 100)) / 12;
+            // 2. 월세 총 주거비
+            const wolseTotalMonthly = wolseRent + wolseMonthlyOpp;
+
+            // 차액 (월세 총비용 - 전세 총비용) > 0 이면 전세가 유리 (절감)
+            const diff = wolseTotalMonthly - jeonseTotalMonthly;
+
+            // 손익분기 전세대출 금리 산출
+            // wolseTotalMonthly = (jeonseLoan * (breakevenRate / 100) / 12) + jeonseMonthlyOpp + jeonseMonthlyInsurance
+            // (wolseTotalMonthly - jeonseMonthlyOpp - jeonseMonthlyInsurance) * 12 / jeonseLoan * 100
+            let breakevenRate = 0;
+            if (jeonseLoan > 0) {
+                let targetAnnualInterest = (wolseTotalMonthly - jeonseMonthlyOpp - jeonseMonthlyInsurance) * 12;
+                breakevenRate = (targetAnnualInterest / jeonseLoan) * 100;
+                if (breakevenRate < 0) breakevenRate = 0;
+            }
+
+            // 결과 렌더링
+            const winnerBanner = document.getElementById('winnerBanner');
+            if (diff > 0) {
+                winnerBanner.style.backgroundColor = 'var(--accent-green-bg)';
+                winnerBanner.style.borderColor = 'var(--accent-green-border)';
+                winnerBanner.style.color = 'var(--accent-green-text)';
+                winnerBanner.innerHTML = `전세 거주 시 월 약 ${Math.round(diff).toLocaleString('ko-KR')}원 더 경제적입니다.`;
+            } else if (diff < 0) {
+                winnerBanner.style.backgroundColor = '#fef2f2';
+                winnerBanner.style.borderColor = '#fecaca';
+                winnerBanner.style.color = '#991b1b';
+                winnerBanner.innerHTML = `월세 거주 시 월 약 ${Math.round(Math.abs(diff)).toLocaleString('ko-KR')}원 더 경제적입니다.`;
+            } else {
+                winnerBanner.style.backgroundColor = 'var(--primary-light)';
+                winnerBanner.style.borderColor = 'var(--primary-border)';
+                winnerBanner.style.color = 'var(--primary)';
+                winnerBanner.innerHTML = `전세와 월세의 실질 주거비가 동일합니다.`;
+            }
+
+            document.getElementById('resJeonseMonthly').innerText = Math.round(jeonseTotalMonthly).toLocaleString('ko-KR') + ' 원';
+            document.getElementById('resWolseMonthly').innerText = Math.round(wolseTotalMonthly).toLocaleString('ko-KR') + ' 원';
+            document.getElementById('resDiff').innerText = Math.abs(Math.round(diff)).toLocaleString('ko-KR') + ' 원';
+            document.getElementById('resBreakevenRate').innerText = breakevenRate.toFixed(2) + ' %';
+
+            // 상세 표 채우기
+            document.getElementById('tableJeonseDep').innerText = `${jeonseDep.toLocaleString('ko-KR')}원 (대출 ${jeonseLoan.toLocaleString('ko-KR')}원)`;
+            document.getElementById('tableWolseDep').innerText = `${wolseDep.toLocaleString('ko-KR')}원`;
+
+            document.getElementById('tableJeonseFixed').innerText = Math.round(jeonseMonthlyInterest).toLocaleString('ko-KR') + ' 원 (이자)';
+            document.getElementById('tableWolseFixed').innerText = wolseRent.toLocaleString('ko-KR') + ' 원 (월세)';
+
+            document.getElementById('tableJeonseOpp').innerText = Math.round(jeonseMonthlyOpp).toLocaleString('ko-KR') + ' 원';
+            document.getElementById('tableWolseOpp').innerText = Math.round(wolseMonthlyOpp).toLocaleString('ko-KR') + ' 원';
+
+            document.getElementById('tableJeonseExtra').innerText = Math.round(jeonseMonthlyInsurance).toLocaleString('ko-KR') + ' 원';
+            document.getElementById('tableWolseExtra').innerText = '0 원';
+
+            document.getElementById('tableJeonseTotal').innerText = Math.round(jeonseTotalMonthly).toLocaleString('ko-KR') + ' 원';
+            document.getElementById('tableWolseTotal').innerText = Math.round(wolseTotalMonthly).toLocaleString('ko-KR') + ' 원';
+
+            // 결과 섹션 노출
+            const resultSection = document.getElementById('resultSection');
+            resultSection.classList.add('visible');
+            resultSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Copy Result Text
+        function copyResultText() {
+            const jMonthly = document.getElementById('resJeonseMonthly').innerText;
+            const wMonthly = document.getElementById('resWolseMonthly').innerText;
+            const diff = document.getElementById('resDiff').innerText;
+            const bRate = document.getElementById('resBreakevenRate').innerText;
+
+            const text = `[전세 월세 주거비 비교 결과]\n- 전세 실질 월 주거비: ${jMonthly}\n- 월세 실질 월 주거비: ${wMonthly}\n- 월 주거비 차액: ${diff}\n- 손익분기 전세대출 금리: ${bRate}\n(출처: 베베그램 툴박스)`;
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => {
+                    alert('결과 내용이 클립보드에 복사되었습니다.');
+                }).catch(() => {
+                    fallbackCopyText(text);
+                });
+            } else {
+                fallbackCopyText(text);
+            }
+        }
+
+        function fallbackCopyText(text) {
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            textArea.style.position = "fixed";
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                alert('결과 내용이 클립보드에 복사되었습니다.');
+            } catch (err) {
+                alert('복사 실패. 브라우저 설정을 확인해주세요.');
+            }
+            document.body.removeChild(textArea);
+        }
+    </script>
+</body>
+</html>
