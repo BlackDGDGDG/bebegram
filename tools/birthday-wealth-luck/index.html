@@ -92,6 +92,8 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 .nav-back-link {
   font-size: 14px;
@@ -115,6 +117,8 @@ a {
   max-width: 840px;
   margin: 0 auto;
   padding: 32px 20px 60px;
+  width: 100%;
+  box-sizing: border-box;
 }
 .intro-section {
   text-align: center;
@@ -152,16 +156,21 @@ a {
   padding: 28px 24px;
   margin-bottom: 32px;
   box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 .input-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 18px;
   margin-bottom: 22px;
+  width: 100%;
 }
 .input-group {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 .input-group.full-width {
   grid-column: span 2;
@@ -171,9 +180,12 @@ a {
   font-weight: 600;
   color: #334155;
   margin-bottom: 6px;
+  word-break: keep-all;
 }
 .input-control {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   padding: 11px 13px;
   font-size: 14.5px;
   color: #0f172a;
@@ -181,6 +193,7 @@ a {
   border: 1px solid #cbd5e1;
   border-radius: 8px;
   outline: none;
+  box-sizing: border-box;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 .input-control:focus {
@@ -191,6 +204,7 @@ a {
   display: flex;
   gap: 12px;
   margin-top: 8px;
+  width: 100%;
 }
 .btn {
   appearance: none;
@@ -203,6 +217,7 @@ a {
   transition: all 0.15s ease;
   word-break: keep-all;
   text-align: center;
+  box-sizing: border-box;
 }
 .btn-reset {
   flex: 1;
@@ -228,6 +243,9 @@ a {
   display: none;
   margin-top: 10px;
   animation: fadeIn 0.25s ease-out;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(6px); }
@@ -240,14 +258,22 @@ a {
   padding: 28px 24px;
   margin-bottom: 24px;
   box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 .result-badge-wrap {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
   margin-bottom: 16px;
   padding-bottom: 12px;
   border-bottom: 1px solid #f1f5f9;
+  width: 100%;
+  box-sizing: border-box;
 }
 .result-tag {
   font-size: 12px;
@@ -257,23 +283,28 @@ a {
   border: 1px solid #bfdbfe;
   padding: 4px 10px;
   border-radius: 6px;
+  word-break: keep-all;
 }
 .result-sub-code {
   font-size: 12.5px;
   color: #64748b;
   font-weight: 500;
+  word-break: keep-all;
 }
 .hero-score-block {
   text-align: center;
   padding: 20px 10px 24px;
   border-bottom: 1px solid #f1f5f9;
   margin-bottom: 24px;
+  width: 100%;
+  box-sizing: border-box;
 }
 .hero-score-label {
   font-size: 13.5px;
   font-weight: 600;
   color: #64748b;
   margin-bottom: 6px;
+  word-break: keep-all;
 }
 .hero-score-value {
   font-size: 44px;
@@ -301,6 +332,8 @@ a {
   color: #475569;
   margin-top: 6px;
   word-break: keep-all;
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 
 /* Summary Grid */
@@ -309,24 +342,34 @@ a {
   grid-template-columns: repeat(2, 1fr);
   gap: 14px;
   margin-bottom: 24px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 .summary-item {
   background-color: #f8fafc;
   border: 1px solid #e2e8f0;
   border-radius: 8px;
   padding: 14px 16px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 .summary-label {
   font-size: 12px;
   font-weight: 600;
   color: #64748b;
   margin-bottom: 4px;
+  word-break: keep-all;
 }
 .summary-value {
   font-size: 15px;
   font-weight: 700;
   color: #0f172a;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: keep-all;
 }
 .summary-value.highlight {
   color: #2563eb;
@@ -339,17 +382,24 @@ a {
   border-radius: 8px;
   padding: 16px 18px;
   margin-bottom: 16px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 .detail-title {
   font-size: 14px;
   font-weight: 700;
   color: #1e293b;
   margin-bottom: 6px;
+  word-break: keep-all;
 }
 .detail-desc {
   font-size: 13.5px;
   color: #475569;
   word-break: keep-all;
+  white-space: normal;
+  overflow-wrap: break-word;
   line-height: 1.6;
 }
 
@@ -359,6 +409,8 @@ a {
   grid-template-columns: repeat(2, 1fr);
   gap: 12px;
   margin-top: 24px;
+  width: 100%;
+  box-sizing: border-box;
 }
 .btn-action {
   appearance: none;
@@ -373,6 +425,7 @@ a {
   transition: all 0.15s ease;
   text-align: center;
   word-break: keep-all;
+  box-sizing: border-box;
 }
 .btn-action:hover {
   background-color: #eff6ff;
@@ -390,6 +443,8 @@ a {
   margin-top: 48px;
   border-top: 1px solid #e2e8f0;
   padding-top: 40px;
+  width: 100%;
+  box-sizing: border-box;
 }
 .guide-section {
   margin-bottom: 36px;
@@ -421,9 +476,10 @@ a {
 .table-wrapper {
   width: 100%;
   margin: 16px 0 20px;
-  overflow: hidden;
+  overflow-x: auto;
   border: 1px solid #e2e8f0;
   border-radius: 8px;
+  box-sizing: border-box;
 }
 .data-table {
   width: 100%;
@@ -438,6 +494,7 @@ a {
   text-align: left;
   word-break: keep-all;
   vertical-align: middle;
+  box-sizing: border-box;
 }
 .data-table th {
   background-color: #f8fafc;
@@ -452,6 +509,7 @@ a {
   font-size: 11.5px;
   color: #64748b;
   margin-top: 3px;
+  word-break: keep-all;
 }
 
 /* FAQ Accordion */
@@ -460,12 +518,16 @@ a {
   flex-direction: column;
   gap: 12px;
   margin-top: 16px;
+  width: 100%;
+  box-sizing: border-box;
 }
 .faq-card {
   background: #ffffff;
   border: 1px solid #e2e8f0;
   border-radius: 8px;
   padding: 18px 20px;
+  width: 100%;
+  box-sizing: border-box;
 }
 .faq-q {
   font-size: 15px;
@@ -704,11 +766,11 @@ a {
             </tr>
             <tr>
               <td><strong>시스템 사업가형</strong><span class="table-sub">자동화 소득 지향</span></td>
-              <td>본인의 노동을 직접 투입하기보다 프로세스와 플랫폼을 구축해 레버리지</td>
+              <td>본인의 노동을 직접 투입하기보다 프로세스와 플랫폼을 구축해 효율 극대화</td>
               <td>프랜차이즈, 지식재산권,<br><span class="table-sub">무인 자동화 사업</span></td>
             </tr>
             <tr>
-              <td><strong>지식 현금화형</strong><span class="table-sub">무형 자산 레버리지</span></td>
+              <td><strong>지식 현금화형</strong><span class="table-sub">무형 자산 활용</span></td>
               <td>고유한 전문 기술, 전문 자격, 연구 성과를 시장 가치로 전환하는 능력</td>
               <td>전문 라이선스, 자문용역,<br><span class="table-sub">콘텐츠 로열티</span></td>
             </tr>
@@ -850,7 +912,7 @@ a {
       name: "횡재수 포착형",
       summary: "시장의 변곡점을 동물적으로 포착하는 민첩한 승부사",
       primeAge: "20대 후반 ~ 30대 중반",
-      leakPoint: "무리한 레버리지 활용 및 익절 시점 지연으로 인한 수익 반납",
+      leakPoint: "무리한 자금 운용 및 익절 시점 지연으로 인한 수익 반납",
       luckyNum: "3, 7",
       luckyColor: "스카이 블루, 실버",
       natureDesc: "남들이 눈치채지 못한 단기 변동성과 시장 트렌드를 빠르게 파악하는 직관을 갖추었습니다. 자산 흐름의 속도전에서 남다른 두각을 나타냅니다.",
@@ -900,7 +962,7 @@ a {
       name: "직관적 승부사형",
       summary: "미개척 시장과 신생 트렌드를 거침없이 선점하는 모험가",
       primeAge: "30대 초반 ~ 40대 초반",
-      leakPoint: "감정에 치우친 몰빵 베팅과 비체계적인 분산 부재",
+      leakPoint: "감정에 치우친 과감한 베팅과 비체계적인 분산 부재",
       luckyNum: "3, 9",
       luckyColor: "크림슨 레드, 제트 블랙",
       natureDesc: "남들이 주저하며 리스크를 두려워할 때 가장 먼저 기회를 선점하는 대담성을 보유했습니다. 시대가 변하는 길목에서 큰 부를 거머쥡니다.",
@@ -908,12 +970,12 @@ a {
     },
     {
       name: "현금흐름 마스터형",
-      summary: "매월 마르지 않는 마르지 않는 샘물 파이프라인 구축자",
-      primeAge: "30대 후반 ~ 50대 초반",
-      leakPoint: "공실 리스크 및 고금리 변동성을 간과한 레버리지 차입",
+      summary: "매월 끊이지 않고 들어오는 샘물 파이프라인 구축자",
+      primeAge: "30대 후반 ~ 50대 전반",
+      leakPoint: "공실 위험 및 금리 변동성을 간과한 무리한 대출",
       luckyNum: "4, 8",
       luckyColor: "에메랄드 그린, 펄 그레이",
-      natureDesc: "자산의 시세 차익(Capital Gain)보다 매월 끊이지 않고 계좌로 입금되는 배당 및 임대수익(Cash Flow)을 최우선으로 삼는 현명한 실속파입니다.",
+      natureDesc: "자산의 시세 차익보다 매월 끊이지 않고 계좌로 입금되는 배당 및 임대수익을 최우선으로 삼는 현명한 실속파입니다.",
       strategyDesc: "금리 변동기에도 마진이 확보되는 알짜 상가, 월배당 리츠, 우량 인컴 펀드를 결합해 어떠한 경기 침체에도 생활비를 방어하는 파이프라인을 다각화하세요."
     }
   ];
