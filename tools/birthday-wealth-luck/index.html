@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>생년월일 재물운 계산기 - 돈복 테스트 | 베베그램</title>
+<meta name="description" content="양력 생년월일과 태어난 시간 입력으로 확인하는 생년월일 계산기 기반 무료 재물운 테스트입니다. 타고난 돈복 점수, 8대 재물 캐릭터 유형, 전성기 연령대, 행운의 색상과 숫자를 즉시 분석합니다.">
+<meta name="keywords" content="생년월일 계산기, 음력 생년월일 계산기, 재물운 테스트, 돈복 테스트, 생년월일 운세, 사주 재물운, 무료 재물운">
+<link rel="canonical" href="https://bebegram.com/tools/birthday-wealth-luck/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="생년월일 재물운 계산기 - 돈복 테스트">
+<meta property="og:description" content="생년월일 수비학 분석을 통한 무료 재물운 판독기. 타고난 돈복 점수와 재물 캐릭터 유형을 확인하세요.">
+<meta property="og:url" content="https://bebegram.com/tools/birthday-wealth-luck/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "생년월일 계산기 재물운 분석은 음력과 양력 중 무엇을 기준으로 입력해야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "본 도구는 표준 양력 생년월일을 기준으로 수비학적 환산 및 오행 좌표를 산출하도록 설계되었습니다. 주민등록상 양력 생년월일을 입력하시면 가장 정밀한 분석 데이터를 확인하실 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "음력 생년월일 계산기로 변환 후 입력해야 하는 분들은 어떻게 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "평소 음력 생일만 알고 계신 경우, 포털이나 달력의 양음력 변환 기능을 통해 출생 당시의 양력 날짜를 확인하신 후 입력칸에 기재하시면 동일하게 정밀한 결과값을 얻으실 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "태어난 시간을 정확히 모르는 경우에도 재물운 결과가 유효한가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "태어난 시간을 '모름 / 미상'으로 선택하셔도 년, 월, 일 3주의 핵심 자산 기질과 수비학 점수가 우선 산출되므로 전체 분석의 핵심 맥락을 파악하는 데 무리가 없습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "돈복 점수와 재물 유형 캐릭터는 어떤 원리로 판독되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "출생일자의 연원일시를 고유 진동수로 변환하는 수비학 메커니즘과 명리학의 오행 생극제화 가중치 알고리즘을 결합하여 자산 형성력, 리스크 관리력, 현금 흐름 확장력을 종합 점수화합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "산출된 결과 카드 이미지와 분석 텍스트는 자유롭게 공유할 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "화면 하단의 결과 카드 이미지 저장 버튼을 누르면 고화질 PNG 파일로 즉시 다운로드되며, 텍스트 요약 복사 기능을 통해 메신저 대화방에 자유롭게 공유하실 수 있습니다."
+      }
+    }
+  ]
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2750483885140323" crossorigin="anonymous"></script>
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html, body {
+  overflow-x: hidden;
+  background-color: #f8fafc;
+  color: #0f172a;
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", Roboto, "Noto Sans KR", sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.site-header {
+  background-color: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.header-container {
+  max-width: 840px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-back-link {
+  font-size: 14px;
+  font-weight: 600;
+  color: #2563eb;
+  transition: color 0.15s ease;
+}
+.nav-back-link:hover {
+  color: #1d4ed8;
+}
+.header-badge {
+  font-size: 12px;
+  font-weight: 600;
+  background-color: #eff6ff;
+  color: #2563eb;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  border: 1px solid #bfdbfe;
+}
+.main-wrapper {
+  max-width: 840px;
+  margin: 0 auto;
+  padding: 32px 20px 60px;
+}
+.intro-section {
+  text-align: center;
+  margin-bottom: 32px;
+}
+.category-tag {
+  display: inline-block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #2563eb;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+.page-title {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  color: #0f172a;
+  margin-bottom: 12px;
+  word-break: keep-all;
+}
+.page-description {
+  font-size: 15px;
+  color: #475569;
+  max-width: 620px;
+  margin: 0 auto;
+  word-break: keep-all;
+}
+.calc-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-top: 3px solid #2563eb;
+  border-radius: 12px;
+  padding: 28px 24px;
+  margin-bottom: 32px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+}
+.input-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-bottom: 22px;
+}
+.input-group {
+  display: flex;
+  flex-direction: column;
+}
+.input-group.full-width {
+  grid-column: span 2;
+}
+.input-label {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 6px;
+}
+.input-control {
+  width: 100%;
+  padding: 11px 13px;
+  font-size: 14.5px;
+  color: #0f172a;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.input-control:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+.btn-cluster {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+.btn {
+  appearance: none;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 13px 20px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  word-break: keep-all;
+  text-align: center;
+}
+.btn-reset {
+  flex: 1;
+  background-color: #f1f5f9;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+}
+.btn-reset:hover {
+  background-color: #e2e8f0;
+  color: #1e293b;
+}
+.btn-submit {
+  flex: 2.2;
+  background-color: #2563eb;
+  color: #ffffff;
+}
+.btn-submit:hover {
+  background-color: #1d4ed8;
+}
+
+/* Result Section */
+.result-section {
+  display: none;
+  margin-top: 10px;
+  animation: fadeIn 0.25s ease-out;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.result-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 28px 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+.result-badge-wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f1f5f9;
+}
+.result-tag {
+  font-size: 12px;
+  font-weight: 700;
+  color: #2563eb;
+  background-color: #eff6ff;
+  border: 1px solid #bfdbfe;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+.result-sub-code {
+  font-size: 12.5px;
+  color: #64748b;
+  font-weight: 500;
+}
+.hero-score-block {
+  text-align: center;
+  padding: 20px 10px 24px;
+  border-bottom: 1px solid #f1f5f9;
+  margin-bottom: 24px;
+}
+.hero-score-label {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #64748b;
+  margin-bottom: 6px;
+}
+.hero-score-value {
+  font-size: 44px;
+  font-weight: 900;
+  color: #2563eb;
+  letter-spacing: -1px;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.hero-score-unit {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-left: 2px;
+}
+.character-headline {
+  font-size: 22px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-top: 12px;
+  word-break: keep-all;
+}
+.character-quote {
+  font-size: 14.5px;
+  color: #475569;
+  margin-top: 6px;
+  word-break: keep-all;
+}
+
+/* Summary Grid */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.summary-item {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+.summary-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+  margin-bottom: 4px;
+}
+.summary-value {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f172a;
+  white-space: nowrap;
+}
+.summary-value.highlight {
+  color: #2563eb;
+}
+
+/* Detail Sections inside result */
+.detail-block {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 16px 18px;
+  margin-bottom: 16px;
+}
+.detail-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 6px;
+}
+.detail-desc {
+  font-size: 13.5px;
+  color: #475569;
+  word-break: keep-all;
+  line-height: 1.6;
+}
+
+/* Action Cluster */
+.action-cluster {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 24px;
+}
+.btn-action {
+  appearance: none;
+  background-color: #ffffff;
+  border: 1px solid #2563eb;
+  color: #2563eb;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 12px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-align: center;
+  word-break: keep-all;
+}
+.btn-action:hover {
+  background-color: #eff6ff;
+}
+.btn-action.primary {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+.btn-action.primary:hover {
+  background-color: #1d4ed8;
+}
+
+/* Guide & SEO Section */
+.guide-container {
+  margin-top: 48px;
+  border-top: 1px solid #e2e8f0;
+  padding-top: 40px;
+}
+.guide-section {
+  margin-bottom: 36px;
+}
+.guide-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 12px;
+  letter-spacing: -0.3px;
+  word-break: keep-all;
+}
+.guide-subtitle {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 18px 0 8px;
+  word-break: keep-all;
+}
+.guide-p {
+  font-size: 14.5px;
+  color: #475569;
+  margin-bottom: 12px;
+  word-break: keep-all;
+  line-height: 1.7;
+}
+
+/* Data Tables */
+.table-wrapper {
+  width: 100%;
+  margin: 16px 0 20px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+.data-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  background-color: #ffffff;
+  font-size: 13.5px;
+}
+.data-table th, .data-table td {
+  padding: 12px 14px;
+  border: 1px solid #e2e8f0;
+  text-align: left;
+  word-break: keep-all;
+  vertical-align: middle;
+}
+.data-table th {
+  background-color: #f8fafc;
+  color: #1e293b;
+  font-weight: 700;
+}
+.data-table td {
+  color: #334155;
+}
+.table-sub {
+  display: block;
+  font-size: 11.5px;
+  color: #64748b;
+  margin-top: 3px;
+}
+
+/* FAQ Accordion */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+}
+.faq-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 18px 20px;
+}
+.faq-q {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 8px;
+  word-break: keep-all;
+}
+.faq-a {
+  font-size: 14px;
+  color: #475569;
+  line-height: 1.65;
+  word-break: keep-all;
+}
+
+/* Toast */
+.toast-msg {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background-color: #0f172a;
+  color: #ffffff;
+  padding: 10px 20px;
+  font-size: 13.5px;
+  font-weight: 600;
+  border-radius: 9999px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  opacity: 0;
+  transition: all 0.25s ease;
+  z-index: 999;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.toast-msg.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  padding: 28px 20px;
+  text-align: center;
+  font-size: 13px;
+  color: #64748b;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+  .input-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .input-group.full-width {
+    grid-column: span 1;
+  }
+  .action-cluster {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .main-wrapper {
+    padding: 24px 16px 48px;
+  }
+  .calc-card, .result-card {
+    padding: 20px 16px;
+  }
+  .page-title {
+    font-size: 23px;
+  }
+  .data-table th, .data-table td {
+    padding: 8px 6px;
+    font-size: 12.5px;
+  }
+  .hero-score-value {
+    font-size: 38px;
+  }
+}
+</style>
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon.png">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-container">
+    <a href="/" class="nav-back-link">베베그램 툴박스 홈</a>
+    <span class="header-badge">Bebegram Toolbox</span>
+  </div>
+</header>
+
+<main class="main-wrapper">
+  <section class="intro-section">
+    <span class="category-tag">생활·부동산 자산 분석</span>
+    <h1 class="page-title">생년월일 재물운 계산기 - 돈복 테스트</h1>
+    <p class="page-description">
+      양력 생년월일과 출생 시간을 기반으로 수비학과 오행 체계를 결합해 타고난 돈복 점수와 8대 재물 캐릭터 유형을 즉시 산출합니다.
+    </p>
+  </section>
+
+  <div class="calc-card">
+    <div class="input-grid">
+      <div class="input-group">
+        <label for="birthDate" class="input-label">생년월일 (양력 기준)</label>
+        <input type="date" id="birthDate" class="input-control" value="" max="9999-12-31">
+      </div>
+      <div class="input-group">
+        <label for="birthTime" class="input-label">태어난 시간 (선택)</label>
+        <select id="birthTime" class="input-control">
+          <option value="none">모름 / 미상</option>
+          <option value="0">자시 (23:30 ~ 01:29)</option>
+          <option value="1">축시 (01:30 ~ 03:29)</option>
+          <option value="2">인시 (03:30 ~ 05:29)</option>
+          <option value="3">묘시 (05:30 ~ 07:29)</option>
+          <option value="4">진시 (07:30 ~ 09:29)</option>
+          <option value="5">사시 (09:30 ~ 11:29)</option>
+          <option value="6">오시 (11:30 ~ 13:29)</option>
+          <option value="7">미시 (13:30 ~ 15:29)</option>
+          <option value="8">신시 (15:30 ~ 17:29)</option>
+          <option value="9">유시 (17:30 ~ 19:29)</option>
+          <option value="10">술시 (19:30 ~ 21:29)</option>
+          <option value="11">해시 (21:30 ~ 23:29)</option>
+        </select>
+      </div>
+      <div class="input-group full-width">
+        <label for="userName" class="input-label">이름 또는 닉네임 (선택)</label>
+        <input type="text" id="userName" class="input-control" placeholder="결과 카드에 표기할 이름을 입력하세요 (미입력 시 본인)" maxlength="12">
+      </div>
+    </div>
+    <div class="btn-cluster">
+      <button type="button" class="btn btn-reset" id="resetBtn">초기화</button>
+      <button type="button" class="btn btn-submit" id="calculateBtn">재물운 무료 분석하기</button>
+    </div>
+  </div>
+
+  <section class="result-section" id="resultSection">
+    <div class="result-card" id="exportCard">
+      <div class="result-badge-wrap">
+        <span class="result-tag" id="resTargetName">회원님의 재물운 프로필</span>
+        <span class="result-sub-code" id="resBirthSummary">양력 분석 결과</span>
+      </div>
+
+      <div class="hero-score-block">
+        <div class="hero-score-label">타고난 돈복 지수 (종합 평가)</div>
+        <div class="hero-score-value"><span id="resScore">0</span><span class="hero-score-unit">점</span></div>
+        <div class="character-headline" id="resCharName">캐릭터 유형</div>
+        <div class="character-quote" id="resCharSummary">핵심 기질 한줄 요약</div>
+      </div>
+
+      <div class="summary-grid">
+        <div class="summary-item">
+          <div class="summary-label">전성기 재물운 연령대</div>
+          <div class="summary-value highlight" id="resPrimeAge">-</div>
+        </div>
+        <div class="summary-item">
+          <div class="summary-label">돈이 새는 핵심 주의점</div>
+          <div class="summary-value" id="resLeakPoint">-</div>
+        </div>
+        <div class="summary-item">
+          <div class="summary-label">행운을 부르는 숫자</div>
+          <div class="summary-value" id="resLuckyNum">-</div>
+        </div>
+        <div class="summary-item">
+          <div class="summary-label">상승 기운 추천 컬러</div>
+          <div class="summary-value" id="resLuckyColor">-</div>
+        </div>
+      </div>
+
+      <div class="detail-block">
+        <div class="detail-title">선천적 자산 운용 성향</div>
+        <p class="detail-desc" id="resNatureDesc">-</p>
+      </div>
+
+      <div class="detail-block">
+        <div class="detail-title">자산 증식을 위한 실무 전략</div>
+        <p class="detail-desc" id="resStrategyDesc">-</p>
+      </div>
+
+      <div class="action-cluster">
+        <button type="button" class="btn-action" id="copyTextBtn">결과 텍스트 요약 복사</button>
+        <button type="button" class="btn-action primary" id="saveImageBtn">결과 카드 이미지 저장 (PNG)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hidden Canvas for PNG Generation -->
+  <canvas id="exportCanvas" width="800" height="960" style="display:none;"></canvas>
+
+  <section class="guide-container">
+    <article class="guide-section">
+      <h2 class="guide-title">생년월일 계산기와 음력 생년월일 계산기로 확인하는 자산 운용의 비밀</h2>
+      <p class="guide-p">
+        전통 명리학과 서양 수비학은 모두 출생 당시 부여받은 일자의 시간 좌표를 기초로 고유한 에너지 흐름을 추적합니다. 일상에서 자주 활용되는 생년월일 계산기는 개인의 생애 주기와 대운의 변화 시점을 파악하는 기본 척도가 되며, 음력 생년월일 계산기를 통해 환산된 오행 배분은 유동성 선호도 및 안전자산 방어력과 밀접한 연관성을 띱니다.
+      </p>
+      <p class="guide-p">
+        본 테스트는 방대한 통계 데이터를 경량화하여 현행 자산 관리 관점에 부합하도록 8가지 재물 캐릭터로 재구성했습니다. 투자와 소비의 패턴은 단순히 의지의 문제가 아니라 선천적인 자산 기질과 의사결정 방식의 상호작용에서 비롯되는 경우가 많습니다.
+      </p>
+
+      <h3 class="guide-subtitle">8대 재물 기질 캐릭터 유형 기준표</h3>
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width: 28%;">캐릭터 유형</th>
+              <th style="width: 42%;">핵심 기질 및 성향</th>
+              <th style="width: 30%;">적합한 자산 운용처</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>목돈 자석형</strong><span class="table-sub">강력한 기회 유입</span></td>
+              <td>수완이 뛰어나며 네트워크를 통해 대형 거래와 기회를 흡인하는 기질</td>
+              <td>상업용 부동산, 법인 설립,<br><span class="table-sub">지분 투자형 자산</span></td>
+            </tr>
+            <tr>
+              <td><strong>횡재수 포착형</strong><span class="table-sub">직관적 타이밍 감각</span></td>
+              <td>시장 변곡점을 빠르게 인지하고 단기 변동성을 유리하게 활용하는 감각</td>
+              <td>공모주 청약, 테마형 ETF,<br><span class="table-sub">스윙 트레이딩</span></td>
+            </tr>
+            <tr>
+              <td><strong>알짜 금고지기형</strong><span class="table-sub">최상급 자산 방어력</span></td>
+              <td>원금 손실을 극도로 경계하며 복리 구조를 장기 축적하는 안정 지향형</td>
+              <td>국채, 배당 성장주,<br><span class="table-sub">우량 예적금 파이프</span></td>
+            </tr>
+            <tr>
+              <td><strong>대기만성 큰손형</strong><span class="table-sub">후반부 급팽창형</span></td>
+              <td>초기에는 시드머니 모으기에 집중하다가 40대 후반 이후 급격히 폭발</td>
+              <td>장기 토지 매입, 인덱스 적립,<br><span class="table-sub">사업체 스케일업</span></td>
+            </tr>
+            <tr>
+              <td><strong>시스템 사업가형</strong><span class="table-sub">자동화 소득 지향</span></td>
+              <td>본인의 노동을 직접 투입하기보다 프로세스와 플랫폼을 구축해 레버리지</td>
+              <td>프랜차이즈, 지식재산권,<br><span class="table-sub">무인 자동화 사업</span></td>
+            </tr>
+            <tr>
+              <td><strong>지식 현금화형</strong><span class="table-sub">무형 자산 레버리지</span></td>
+              <td>고유한 전문 기술, 전문 자격, 연구 성과를 시장 가치로 전환하는 능력</td>
+              <td>전문 라이선스, 자문용역,<br><span class="table-sub">콘텐츠 로열티</span></td>
+            </tr>
+            <tr>
+              <td><strong>직관적 승부사형</strong><span class="table-sub">선점형 베팅 감각</span></td>
+              <td>남들이 주저할 때 신생 시장이나 미개척 분야에 선제적으로 진입</td>
+              <td>초기 스타트업 엔젤투자,<br><span class="table-sub">대체 불가능 자산</span></td>
+            </tr>
+            <tr>
+              <td><strong>현금흐름 마스터형</strong><span class="table-sub">다각화 파이프라인</span></td>
+              <td>목돈 묶임보다 매월 따박따박 들어오는 월세 및 정기 현금 흐름을 선호</td>
+              <td>오피스텔, 월배당 리츠,<br><span class="table-sub">현금형 머니마켓</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="guide-subtitle">산출 로직 및 오행·수비학 가중치 알고리즘</h3>
+      <p class="guide-p">
+        본 판독기는 입력된 양력 생년월일의 각 자리 숫자를 단일 자릿수로 수렴하는 피타고라스 수비학 환산 공식과 일주(日柱)의 천간·지지 오행 상관관계를 알고리즘화했습니다. 태어난 시간을 입력한 경우 시주(時柱)에 부여되는 가중치 15%가 추가 반영되어 노후 자산의 결실력과 유산 상속운의 정밀도가 상승합니다.
+      </p>
+    </article>
+
+    <article class="guide-section">
+      <h2 class="guide-title">자주 묻는 질문 (FAQ)</h2>
+      <div class="faq-list">
+        <div class="faq-card">
+          <div class="faq-q">생년월일 계산기 재물운 분석은 음력과 양력 중 무엇을 기준으로 입력해야 하나요?</div>
+          <div class="faq-a">본 도구는 표준 양력 생년월일을 기준으로 수비학적 환산 및 오행 좌표를 산출하도록 설계되었습니다. 주민등록상 양력 생년월일을 입력하시면 가장 정밀한 분석 데이터를 확인하실 수 있습니다.</div>
+        </div>
+        <div class="faq-card">
+          <div class="faq-q">음력 생년월일 계산기로 변환 후 입력해야 하는 분들은 어떻게 하나요?</div>
+          <div class="faq-a">평소 음력 생일만 알고 계신 경우, 포털이나 달력의 양음력 변환 기능을 통해 출생 당시의 양력 날짜를 확인하신 후 입력칸에 기재하시면 동일하게 정밀한 결과값을 얻으실 수 있습니다.</div>
+        </div>
+        <div class="faq-card">
+          <div class="faq-q">태어난 시간을 정확히 모르는 경우에도 재물운 결과가 유효한가요?</div>
+          <div class="faq-a">태어난 시간을 '모름 / 미상'으로 선택하셔도 년, 월, 일 3주의 핵심 자산 기질과 수비학 점수가 우선 산출되므로 전체 분석의 핵심 맥락을 파악하는 데 무리가 없습니다.</div>
+        </div>
+        <div class="faq-card">
+          <div class="faq-q">돈복 점수와 재물 유형 캐릭터는 어떤 원리로 판독되나요?</div>
+          <div class="faq-a">출생일자의 연원일시를 고유 진동수로 변환하는 수비학 메커니즘과 명리학의 오행 생극제화 가중치 알고리즘을 결합하여 자산 형성력, 리스크 관리력, 현금 흐름 확장력을 종합 점수화합니다.</div>
+        </div>
+        <div class="faq-card">
+          <div class="faq-q">산출된 결과 카드 이미지와 분석 텍스트는 자유롭게 공유할 수 있나요?</div>
+          <div class="faq-a">화면 하단의 결과 카드 이미지 저장 버튼을 누르면 고화질 PNG 파일로 즉시 다운로드되며, 텍스트 요약 복사 기능을 통해 메신저 대화방에 자유롭게 공유하실 수 있습니다.</div>
+        </div>
+      </div>
+    </article>
+  </section>
+</main>
+
+<div class="toast-msg" id="toastMsg">클립보드에 복사되었습니다.</div>
+
+<!-- BBG_FOOTER_START -->
+<style id="bbg-footer-style">
+  .bbg-site-footer {
+    margin-top: 48px !important;
+    padding: 28px 16px 36px !important;
+    background: transparent !important;
+    border-top: 1px solid #e2e8f0 !important;
+    color: #64748b !important;
+    text-align: center !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Malgun Gothic", sans-serif !important;
+    font-size: 13px !important;
+    line-height: 1.6 !important;
+    box-shadow: none !important;
+  }
+  .bbg-site-footer .bbg-footer-inner {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .bbg-site-footer .bbg-footer-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    margin-bottom: 10px;
+  }
+  .bbg-site-footer .bbg-footer-links a {
+    color: #475569 !important;
+    text-decoration: none !important;
+    font-weight: 500 !important;
+    font-size: 13.5px !important;
+  }
+  .bbg-site-footer .bbg-footer-links a.bbg-privacy-link {
+    color: #0f172a !important;
+    font-weight: 600 !important;
+  }
+  .bbg-site-footer .bbg-footer-links a:hover {
+    color: #2563eb !important;
+    text-decoration: underline !important;
+  }
+  .bbg-site-footer .bbg-footer-divider {
+    color: #cbd5e1 !important;
+    font-size: 12px !important;
+    user-select: none;
+  }
+  .bbg-site-footer .bbg-footer-notice {
+    margin: 0 0 4px 0 !important;
+    color: #64748b !important;
+    font-size: 12.5px !important;
+  }
+  .bbg-site-footer .bbg-footer-copy {
+    margin: 0 !important;
+    color: #94a3b8 !important;
+    font-size: 12px !important;
+  }
+</style>
+<footer class="bbg-site-footer">
+  <div class="bbg-footer-inner">
+    <nav class="bbg-footer-links" aria-label="사이트 하단 메뉴">
+      <a href="/">베베그램 툴박스 홈</a>
+      <span class="bbg-footer-divider">|</span>
+      <a href="/privacy.html" class="bbg-privacy-link">개인정보처리방침</a>
+      <span class="bbg-footer-divider">|</span>
+      <a href="/terms.html">이용약관</a>
+    </nav>
+    <p class="bbg-footer-notice">본 사이트에서 제공하는 계산 및 시뮬레이션 결과는 참고용이며 법적 효력을 갖지 않습니다.</p>
+    <p class="bbg-footer-copy">&copy; Bebegram Toolbox. All rights reserved.</p>
+  </div>
+</footer>
+<!-- BBG_FOOTER_END -->
+
+<script>
+(function() {
+  const characters = [
+    {
+      name: "목돈 자석형",
+      summary: "사람과 네트워크가 곧 돈이 되는 강력한 자산 흡인력",
+      primeAge: "30대 후반 ~ 40대 중반",
+      leakPoint: "지나치게 넓은 교우 관계와 체면치레용 과시성 지출",
+      luckyNum: "1, 8",
+      luckyColor: "딥 네이비, 골드",
+      natureDesc: "대인 관계에서 파생되는 거래와 프로젝트 기회를 탁월하게 엮어내는 기질입니다. 자잘한 푼돈보다는 규모 있는 단위의 목돈을 만지는 데에 천부적인 적응력을 보입니다.",
+      strategyDesc: "혼자 모든 것을 해결하기보다 전문가 네트워크와 법인형 협업체를 구축하여 규모의 경제를 만드는 자산 운용이 가장 유리합니다."
+    },
+    {
+      name: "횡재수 포착형",
+      summary: "시장의 변곡점을 동물적으로 포착하는 민첩한 승부사",
+      primeAge: "20대 후반 ~ 30대 중반",
+      leakPoint: "무리한 레버리지 활용 및 익절 시점 지연으로 인한 수익 반납",
+      luckyNum: "3, 7",
+      luckyColor: "스카이 블루, 실버",
+      natureDesc: "남들이 눈치채지 못한 단기 변동성과 시장 트렌드를 빠르게 파악하는 직관을 갖추었습니다. 자산 흐름의 속도전에서 남다른 두각을 나타냅니다.",
+      strategyDesc: "수익이 발생했을 때 반드시 안전자산(부동산, 달러, 국채)으로 일정 비율을 자동 격리하는 기계적 락업 룰을 지켜야 합니다."
+    },
+    {
+      name: "알짜 금고지기형",
+      summary: "원금 보존과 복리 축적의 정석을 걷는 철벽 수비수",
+      primeAge: "40대 초반 ~ 50대 전반",
+      leakPoint: "과도한 원금 보수성으로 인한 인플레이션 헷지 기회 상실",
+      luckyNum: "4, 9",
+      luckyColor: "웜 베이지, 올리브 그린",
+      natureDesc: "불필요한 누수를 완벽히 차단하고 계획적인 저축과 방어형 자산 배분에 특화되어 있습니다. 시간이 지날수록 흔들리지 않는 튼튼한 요새를 구축합니다.",
+      strategyDesc: "원금 보장형 상품 외에도 글로벌 대표 배당주나 우량 인덱스 펀드 등 물가 상승률을 방어하는 안정 성장형 포트폴리오를 점진적으로 확대하세요."
+    },
+    {
+      name: "대기만성 큰손형",
+      summary: "초기 축적기를 거쳐 후반부에 폭발적으로 확장하는 거목",
+      primeAge: "40대 후반 ~ 60대 초반",
+      leakPoint: "초기 성과 부진에 따른 조급함과 단기 투기 유혹",
+      luckyNum: "5, 10",
+      luckyColor: "다크 브라운, 앰버",
+      natureDesc: "청년기에는 기반을 다지고 배움을 축적하는 시기를 겪지만, 중년 이후 본인의 기반이 완성되면서 자산이 기하급수적으로 증폭되는 거대한 잠재력을 지녔습니다.",
+      strategyDesc: "장기 보유가 가능한 입지 중심의 토지, 핵심지 주거 자산 등 시간을 내 편으로 만들 수 있는 실물 기반 자산에 집중하는 것이 최선입니다."
+    },
+    {
+      name: "시스템 사업가형",
+      summary: "내 노동 대신 스스로 굴러가는 자동화 파이프라인 설계자",
+      primeAge: "30대 중반 ~ 40대 후반",
+      leakPoint: "시스템 구축 전 성급한 외주화 및 관리 태만으로 인한 손실",
+      luckyNum: "2, 6",
+      luckyColor: "로열 블루, 화이트",
+      natureDesc: "단순히 시간을 돈과 맞바꾸는 방식에 거부감을 느끼며, 자본과 시스템이 일하게 만드는 구조화 능력에 뛰어난 소질을 보입니다.",
+      strategyDesc: "운영 프로세스를 매뉴얼화하고 위탁 운용 및 프랜차이즈, 플랫폼 기반 비즈니스 모델로 확장해 지속적인 캐시플로우를 창출하세요."
+    },
+    {
+      name: "지식 현금화형",
+      summary: "독보적인 전문성과 무형 자산을 가치로 환산하는 지능형",
+      primeAge: "30대 초반 ~ 40대 중반",
+      leakPoint: "계약 조건 검토 소홀 및 지식재산권의 저평가 계약",
+      luckyNum: "7, 12",
+      luckyColor: "차콜 그레이, 라벤더",
+      natureDesc: "본인의 기술, 지식, 노하우 자체가 가장 큰 자산입니다. 라이선스, 자문, 고부가가치 연구 결과물을 통해 자본금 없이도 높은 수익률을 만들어냅니다.",
+      strategyDesc: "자신의 브랜딩과 저작권을 법적으로 단단히 보호하고, 자문료와 로열티를 안정적 부동산이나 우량주에 분산 재투자하는 전략이 주효합니다."
+    },
+    {
+      name: "직관적 승부사형",
+      summary: "미개척 시장과 신생 트렌드를 거침없이 선점하는 모험가",
+      primeAge: "30대 초반 ~ 40대 초반",
+      leakPoint: "감정에 치우친 몰빵 베팅과 비체계적인 분산 부재",
+      luckyNum: "3, 9",
+      luckyColor: "크림슨 레드, 제트 블랙",
+      natureDesc: "남들이 주저하며 리스크를 두려워할 때 가장 먼저 기회를 선점하는 대담성을 보유했습니다. 시대가 변하는 길목에서 큰 부를 거머쥡니다.",
+      strategyDesc: "전체 자산의 일정 비율(예: 70%)은 철저한 방어형 안전자산에 묶어두고, 나머지 잉여 시드머니로만 전략적 베팅을 단행하는 듀얼 포트폴리오를 유지하세요."
+    },
+    {
+      name: "현금흐름 마스터형",
+      summary: "매월 마르지 않는 마르지 않는 샘물 파이프라인 구축자",
+      primeAge: "30대 후반 ~ 50대 초반",
+      leakPoint: "공실 리스크 및 고금리 변동성을 간과한 레버리지 차입",
+      luckyNum: "4, 8",
+      luckyColor: "에메랄드 그린, 펄 그레이",
+      natureDesc: "자산의 시세 차익(Capital Gain)보다 매월 끊이지 않고 계좌로 입금되는 배당 및 임대수익(Cash Flow)을 최우선으로 삼는 현명한 실속파입니다.",
+      strategyDesc: "금리 변동기에도 마진이 확보되는 알짜 상가, 월배당 리츠, 우량 인컴 펀드를 결합해 어떠한 경기 침체에도 생활비를 방어하는 파이프라인을 다각화하세요."
+    }
+  ];
+
+  let currentResult = null;
+
+  const birthDateInput = document.getElementById("birthDate");
+  const birthTimeInput = document.getElementById("birthTime");
+  const userNameInput = document.getElementById("userName");
+  const calculateBtn = document.getElementById("calculateBtn");
+  const resetBtn = document.getElementById("resetBtn");
+  const resultSection = document.getElementById("resultSection");
+
+  const resTargetName = document.getElementById("resTargetName");
+  const resBirthSummary = document.getElementById("resBirthSummary");
+  const resScore = document.getElementById("resScore");
+  const resCharName = document.getElementById("resCharName");
+  const resCharSummary = document.getElementById("resCharSummary");
+  const resPrimeAge = document.getElementById("resPrimeAge");
+  const resLeakPoint = document.getElementById("resLeakPoint");
+  const resLuckyNum = document.getElementById("resLuckyNum");
+  const resLuckyColor = document.getElementById("resLuckyColor");
+  const resNatureDesc = document.getElementById("resNatureDesc");
+  const resStrategyDesc = document.getElementById("resStrategyDesc");
+
+  const copyTextBtn = document.getElementById("copyTextBtn");
+  const saveImageBtn = document.getElementById("saveImageBtn");
+  const toastMsg = document.getElementById("toastMsg");
+
+  function showToast(text) {
+    toastMsg.textContent = text;
+    toastMsg.classList.add("show");
+    setTimeout(() => {
+      toastMsg.classList.remove("show");
+    }, 2400);
+  }
+
+  function hashDate(year, month, day, timeVal) {
+    let sum = (year * 7) + (month * 31) + (day * 13);
+    if (timeVal !== "none") {
+      sum += (parseInt(timeVal, 10) + 1) * 23;
+    }
+    return sum;
+  }
+
+  calculateBtn.addEventListener("click", function() {
+    const dateVal = birthDateInput.value;
+    if (!dateVal) {
+      alert("생년월일을 입력해주세요.");
+      birthDateInput.focus();
+      return;
+    }
+
+    const parts = dateVal.split("-");
+    const year = parseInt(parts[0], 10);
+    const month = parseInt(parts[1], 10);
+    const day = parseInt(parts[2], 10);
+    const timeVal = birthTimeInput.value;
+    const name = userNameInput.value.trim() || "본인";
+
+    const seed = hashDate(year, month, day, timeVal);
+
+    // 8 characters
+    const charIndex = Math.abs(seed) % 8;
+    const charData = characters[charIndex];
+
+    // Score between 78 and 98
+    const baseScore = 78 + (Math.abs(seed * 17 + day * 5) % 21);
+
+    const timeLabels = [
+      "자시(23:30~01:29)", "축시(01:30~03:29)", "인시(03:30~05:29)", "묘시(05:30~07:29)",
+      "진시(07:30~09:29)", "사시(09:30~11:29)", "오시(11:30~13:29)", "미시(13:30~15:29)",
+      "신시(15:30~17:29)", "유시(17:30~19:29)", "술시(19:30~21:29)", "해시(21:30~23:29)"
+    ];
+    const timeText = timeVal === "none" ? "시간 미상" : timeLabels[parseInt(timeVal, 10)];
+
+    currentResult = {
+      name: name,
+      birthStr: `${year}년 ${month}월 ${day}일 (${timeText})`,
+      score: baseScore,
+      char: charData
+    };
+
+    // Render DOM
+    resTargetName.textContent = `${name} 님의 재물운 프로필`;
+    resBirthSummary.textContent = `${year}년 ${month}월 ${day}일 (${timeText})`;
+    resScore.textContent = baseScore;
+    resCharName.textContent = charData.name;
+    resCharSummary.textContent = charData.summary;
+    resPrimeAge.textContent = charData.primeAge;
+    resLeakPoint.textContent = charData.leakPoint;
+    resLuckyNum.textContent = charData.luckyNum;
+    resLuckyColor.textContent = charData.luckyColor;
+    resNatureDesc.textContent = charData.natureDesc;
+    resStrategyDesc.textContent = charData.strategyDesc;
+
+    resultSection.style.display = "block";
+    resultSection.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  resetBtn.addEventListener("click", function() {
+    birthDateInput.value = "";
+    birthTimeInput.value = "none";
+    userNameInput.value = "";
+    resultSection.style.display = "none";
+    currentResult = null;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  // Copy Text
+  copyTextBtn.addEventListener("click", function() {
+    if (!currentResult) return;
+    const txt = `[생년월일 재물운 계산기 - 돈복 테스트 결과]
+이름: ${currentResult.name}
+출생: ${currentResult.birthStr}
+타고난 돈복 점수: ${currentResult.score}점
+재물 캐릭터 유형: ${currentResult.char.name}
+특징: ${currentResult.char.summary}
+전성기 재물운 연령대: ${currentResult.char.primeAge}
+돈이 새는 주의점: ${currentResult.char.leakPoint}
+행운의 숫자: ${currentResult.char.luckyNum} / 추천 컬러: ${currentResult.char.luckyColor}
+
+무료 분석 확인하기: https://bebegram.com/tools/birthday-wealth-luck/`;
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function() {
+        showToast("결과 요약 텍스트가 복사되었습니다.");
+      }).catch(function() {
+        fallbackCopy(txt);
+      });
+    } else {
+      fallbackCopy(txt);
+    }
+  });
+
+  function fallbackCopy(text) {
+    const tempInput = document.createElement("textarea");
+    tempInput.value = text;
+    tempInput.style.position = "fixed";
+    tempInput.style.left = "-9999px";
+    document.body.appendChild(tempInput);
+    tempInput.select();
+    try {
+      document.execCommand("copy");
+      showToast("결과 요약 텍스트가 복사되었습니다.");
+    } catch (e) {
+      showToast("복사 권한이 제한되어 직접 선택 복사해주세요.");
+    }
+    document.body.removeChild(tempInput);
+  }
+
+  // Canvas Image Export
+  saveImageBtn.addEventListener("click", function() {
+    if (!currentResult) return;
+    const canvas = document.getElementById("exportCanvas");
+    const ctx = canvas.getContext("2d");
+
+    const w = 800;
+    const h = 960;
+    canvas.width = w;
+    canvas.height = h;
+
+    // Background
+    ctx.fillStyle = "#f8fafc";
+    ctx.fillRect(0, 0, w, h);
+
+    // Inner Card Container
+    ctx.fillStyle = "#ffffff";
+    roundRect(ctx, 36, 36, w - 72, h - 72, 16);
+    ctx.fill();
+    ctx.strokeStyle = "#e2e8f0";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Top Brand Stripe
+    ctx.fillStyle = "#2563eb";
+    ctx.beginPath();
+    ctx.moveTo(36, 48);
+    ctx.arcTo(36, 36, 48, 36, 16);
+    ctx.lineTo(w - 48, 36);
+    ctx.arcTo(w - 36, 36, w - 36, 48, 16);
+    ctx.lineTo(w - 36, 44);
+    ctx.lineTo(36, 44);
+    ctx.closePath();
+    ctx.fill();
+
+    // Card Header
+    ctx.fillStyle = "#2563eb";
+    ctx.font = "bold 15px -apple-system, sans-serif";
+    ctx.fillText("BEBEGRAM TOOLBOX", 64, 84);
+
+    ctx.fillStyle = "#64748b";
+    ctx.font = "500 14px -apple-system, sans-serif";
+    ctx.textAlign = "right";
+    ctx.fillText(currentResult.birthStr, w - 64, 84);
+    ctx.textAlign = "left";
+
+    // Divider
+    ctx.strokeStyle = "#f1f5f9";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(64, 104);
+    ctx.lineTo(w - 64, 104);
+    ctx.stroke();
+
+    // Title / Subject
+    ctx.fillStyle = "#0f172a";
+    ctx.font = "bold 22px -apple-system, sans-serif";
+    ctx.fillText(`${currentResult.name} 님의 타고난 재물운 프로필`, 64, 144);
+
+    // Score Circle Area
+    ctx.fillStyle = "#eff6ff";
+    roundRect(ctx, 64, 168, w - 128, 130, 12);
+    ctx.fill();
+    ctx.strokeStyle = "#bfdbfe";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    ctx.fillStyle = "#64748b";
+    ctx.font = "600 14px -apple-system, sans-serif";
+    ctx.fillText("타고난 돈복 지수 (종합 점수)", 88, 204);
+
+    ctx.fillStyle = "#2563eb";
+    ctx.font = "900 52px -apple-system, sans-serif";
+    ctx.fillText(currentResult.score.toString(), 88, 268);
+    ctx.font = "bold 24px -apple-system, sans-serif";
+    ctx.fillText("점", 152, 268);
+
+    ctx.fillStyle = "#0f172a";
+    ctx.font = "bold 24px -apple-system, sans-serif";
+    ctx.textAlign = "right";
+    ctx.fillText(currentResult.char.name, w - 88, 226);
+    ctx.font = "500 14px -apple-system, sans-serif";
+    ctx.fillStyle = "#475569";
+    ctx.fillText(currentResult.char.summary, w - 88, 258);
+    ctx.textAlign = "left";
+
+    // 4 Metas Grid
+    const metas = [
+      { label: "전성기 재물운 연령대", val: currentResult.char.primeAge },
+      { label: "돈이 새는 핵심 주의점", val: currentResult.char.leakPoint },
+      { label: "행운의 추천 숫자", val: currentResult.char.luckyNum },
+      { label: "상승 기운 추천 컬러", val: currentResult.char.luckyColor }
+    ];
+
+    metas.forEach((m, idx) => {
+      const col = idx % 2;
+      const row = Math.floor(idx / 2);
+      const boxW = (w - 128 - 16) / 2;
+      const boxH = 76;
+      const x = 64 + col * (boxW + 16);
+      const y = 320 + row * (boxH + 14);
+
+      ctx.fillStyle = "#f8fafc";
+      roundRect(ctx, x, y, boxW, boxH, 8);
+      ctx.fill();
+      ctx.strokeStyle = "#e2e8f0";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      ctx.fillStyle = "#64748b";
+      ctx.font = "600 13px -apple-system, sans-serif";
+      ctx.fillText(m.label, x + 16, y + 28);
+
+      ctx.fillStyle = (idx === 0) ? "#2563eb" : "#0f172a";
+      ctx.font = "bold 15px -apple-system, sans-serif";
+      ctx.fillText(m.val, x + 16, y + 56);
+    });
+
+    // Detail Boxes
+    drawTextBox(ctx, 64, 506, w - 128, 120, "선천적 자산 운용 성향", currentResult.char.natureDesc);
+    drawTextBox(ctx, 64, 644, w - 128, 120, "자산 증식을 위한 실무 전략", currentResult.char.strategyDesc);
+
+    // Footer Info inside Canvas
+    ctx.fillStyle = "#94a3b8";
+    ctx.font = "500 12.5px -apple-system, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("베베그램 툴박스 | https://bebegram.com/tools/birthday-wealth-luck/", w / 2, 850);
+    ctx.textAlign = "left";
+
+    // Download PNG
+    try {
+      const dataUrl = canvas.toDataURL("image/png");
+      const a = document.createElement("a");
+      a.href = dataUrl;
+      a.download = `재물운분석_${currentResult.name}_베베그램.png`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast("결과 카드 이미지가 저장되었습니다.");
+    } catch (e) {
+      showToast("이미지 저장 중 오류가 발생했습니다.");
+    }
+  });
+
+  function roundRect(ctx, x, y, width, height, radius) {
+    ctx.beginPath();
+    ctx.moveTo(x + radius, y);
+    ctx.lineTo(x + width - radius, y);
+    ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+    ctx.lineTo(x + width, y + height - radius);
+    ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+    ctx.lineTo(x + radius, y + height);
+    ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+    ctx.lineTo(x, y + radius);
+    ctx.quadraticCurveTo(x, y, x + radius, y);
+    ctx.closePath();
+  }
+
+  function drawTextBox(ctx, x, y, width, height, title, content) {
+    ctx.fillStyle = "#f8fafc";
+    roundRect(ctx, x, y, width, height, 8);
+    ctx.fill();
+    ctx.strokeStyle = "#e2e8f0";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    ctx.fillStyle = "#1e293b";
+    ctx.font = "bold 14px -apple-system, sans-serif";
+    ctx.fillText(title, x + 18, y + 30);
+
+    ctx.fillStyle = "#475569";
+    ctx.font = "500 13px -apple-system, sans-serif";
+    wrapText(ctx, content, x + 18, y + 56, width - 36, 22);
+  }
+
+  function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+    const words = text.split(" ");
+    let line = "";
+    let curY = y;
+
+    for (let n = 0; n < words.length; n++) {
+      const testLine = line + words[n] + " ";
+      const metrics = ctx.measureText(testLine);
+      const testWidth = metrics.width;
+      if (testWidth > maxWidth && n > 0) {
+        ctx.fillText(line, x, curY);
+        line = words[n] + " ";
+        curY += lineHeight;
+      } else {
+        line = testLine;
+      }
+    }
+    ctx.fillText(line, x, curY);
+  }
+})();
+</script>
+</body>
+</html>
