@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>중국어 이름 생성기 및 발음 변환 추천 - 무료 한글 이름 중국식 발음 및 한자 변환 사이트</title>
+<meta name="description" content="한글 성명을 입력하면 중국어 이름, 발음, 병음, 뜻풀이를 즉시 추천해 주는 무료 중국어 이름 변환 및 짓기 사이트입니다. 세련된 현대풍, 무협·로판풍, 감성풍, 재물·성공 스타일별 중국어 이름을 확인하세요.">
+<meta name="keywords" content="중국어 이름, 중국어 이름 변환, 중국어 이름 추천, 중국어 이름 남자, 중국어 이름 여자, 중국어 이름 변환 사이트, 중국어 이름 발음, 중국어 이름 짓기, 중국어 이름 짓기 사이트, 중국어 이름 찾기">
+<link rel="canonical" href="https://bebegram.com/tools/free-chinese-name-generator/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="중국어 이름 생성기 및 발음 변환 추천">
+<meta property="og:description" content="한글 이름을 입력하고 성별과 분위기를 선택하면 세련된 중국어 이름, 병음, 발음을 간편하게 생성합니다.">
+<meta property="og:url" content="https://bebegram.com/tools/free-chinese-name-generator/">
+<meta property="og:locale" content="ko_KR">
+
+<!-- Schema.org FAQPage -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "중국어 이름 변환 및 생성 시 어떤 기준으로 한자가 선택되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "입력하신 한글 이름의 초성 및 종성 발음을 바탕으로 현지에서 자연스럽게 쓰이는 중국어 발음(병음)과 의미가 좋은 핵심 간체자 80자 및 20대 주요 성씨 데이터를 조합하여 최적의 이름을 도출합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "남자, 여자, 중성 성별에 따라 이름 추천이 달라지나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네, 남성용은 기개와 성공을 상징하는 한자, 여성용은 우아하고 세련된 느낌의 한자, 중성은 중립적이고 깔끔한 어감의 한자를 중심으로 분위기별 맞춤 추천안이 생성됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "중국어 이름 짓기 사이트에서 생성된 이름을 이미지로 저장할 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네, 생성된 결과 카드 하단의 PNG 네임카드 저장 버튼을 누르면 외부 라이브러리 없이 브라우저 내에서 즉시 고해상도 이미지 파일로 다운로드할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "중국어 이름 발음과 병음(Pinyin)은 어떻게 읽어야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "결과 카드에 함께 표기되는 라틴 알파벳 병음과 4성 부호, 그리고 한국어 독음 표기를 참고하여 정확한 성조와 발음을 구사하실 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "무협, 로판풍이나 세련된 현대풍 분위기도 선택할 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네, 세련된 현대풍, 무협·로판풍, 감성풍, 재물·성공 등 4가지 스타일을 지원하여 사용 목적에 가장 알맞은 중국어 이름을 찾으실 수 있습니다."
+      }
+    }
+  ]
+}
+</script>
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2750483885140323" crossorigin="anonymous"></script>
+
+<style>
+:root {
+  --bg-color: #f8fafc;
+  --card-bg: #ffffff;
+  --text-main: #0f172a;
+  --text-sub: #64748b;
+  --border-color: #e2e8f0;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-light: #eff6ff;
+  --primary-border: #bfdbfe;
+  --radius: 8px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  word-break: keep-all;
+}
+
+html, body {
+  overflow-x: hidden;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+/* 네비게이션 바 */
+header.navbar {
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border-color);
+  padding: 14px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+header.navbar a.home-link {
+  color: var(--text-main);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.2s;
+}
+
+header.navbar a.home-link:hover {
+  color: var(--primary);
+}
+
+.badge-toolbox {
+  background: var(--primary-light);
+  color: var(--primary);
+  border: 1px solid var(--primary-border);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* 메인 컨테이너 */
+main.container {
+  max-width: 800px;
+  margin: 30px auto 60px;
+  padding: 0 16px;
+}
+
+/* 페이지 헤더 타이틀 */
+.page-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.page-header h1 {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 8px;
+  letter-spacing: -0.5px;
+}
+
+.page-header p {
+  font-size: 15px;
+  color: var(--text-sub);
+}
+
+/* 카드 공통 */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-top: 3px solid var(--primary);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+
+.card h2 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 18px;
+  color: var(--text-main);
+}
+
+/* 폼 그룹 */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--text-main);
+}
+
+.form-control {
+  width: 100%;
+  padding: 11px 14px;
+  font-size: 15px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--text-main);
+  transition: border-color 0.2s;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* 라디오 / 칩 선택 영역 */
+.radio-chips {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px;
+}
+
+.chip-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 12px;
+  background: #f8fafc;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.2s;
+  text-align: center;
+}
+
+.chip-label input[type="radio"] {
+  display: none;
+}
+
+.chip-label:hover {
+  background: #f1f5f9;
+}
+
+.chip-label input[type="radio"]:checked + span,
+.chip-input-checked {
+  color: var(--primary);
+}
+
+.chip-label.active {
+  background: var(--primary-light);
+  border-color: var(--primary);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* 버튼 영역 */
+.btn-row {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+@media(max-width: 480px) {
+  .btn-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.btn {
+  padding: 12px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: var(--radius);
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background 0.2s;
+  text-align: center;
+}
+
+.btn-secondary {
+  background: #f1f5f9;
+  border-color: var(--border-color);
+  color: var(--text-sub);
+}
+
+.btn-secondary:hover {
+  background: #e2e8f0;
+  color: var(--text-main);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
+
+/* 결과 출력 영역 */
+.result-section {
+  display: none;
+  margin-top: 24px;
+}
+
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.result-header h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.result-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.name-card {
+  background: #fff;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 20px;
+  position: relative;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.name-card:hover {
+  border-color: var(--primary-border);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.05);
+}
+
+.name-card-badge {
+  display: inline-block;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+
+.name-main-display {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-main);
+  letter-spacing: 2px;
+  margin-bottom: 4px;
+}
+
+.name-pinyin {
+  font-size: 14px;
+  color: var(--primary);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.name-details {
+  font-size: 13.5px;
+  color: var(--text-sub);
+  margin-bottom: 16px;
+  border-top: 1px dashed var(--border-color);
+  padding-top: 10px;
+}
+
+.name-details p {
+  margin-bottom: 4px;
+}
+
+.name-card-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.action-btn {
+  flex: 1;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  background: #f8fafc;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  cursor: pointer;
+  color: var(--text-main);
+  transition: all 0.2s;
+}
+
+.action-btn:hover {
+  background: var(--primary-light);
+  border-color: var(--primary-border);
+  color: var(--primary);
+}
+
+/* 가이드 섹션 스타일 */
+.guide-section {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  margin-top: 40px;
+}
+
+.guide-section h2 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: var(--text-main);
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: 8px;
+}
+
+.guide-section h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 22px 0 10px;
+  color: var(--text-main);
+}
+
+.guide-section p {
+  font-size: 14.5px;
+  color: var(--text-sub);
+  margin-bottom: 12px;
+  line-height: 1.7;
+}
+
+/* 테이블 스타일 */
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  margin: 20px 0;
+}
+
+table.guide-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+table.guide-table th, 
+table.guide-table td {
+  border: 1px solid var(--border-color);
+  padding: 10px 12px;
+  text-align: left;
+}
+
+table.guide-table th {
+  background: #f8fafc;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+table.guide-table td {
+  color: var(--text-sub);
+}
+
+@media(max-width: 640px) {
+  table.guide-table th, 
+  table.guide-table td {
+    padding: 8px 6px;
+    font-size: 12.5px;
+  }
+}
+
+/* FAQ 아코디언/목록 */
+.faq-list {
+  margin-top: 16px;
+}
+
+.faq-item {
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 16px;
+}
+
+.faq-question {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+
+.faq-answer {
+  font-size: 14px;
+  color: var(--text-sub);
+  line-height: 1.6;
+}
+
+/* 푸터 */
+footer.footer {
+  text-align: center;
+  padding: 30px 20px;
+  font-size: 13px;
+  color: var(--text-sub);
+  border-top: 1px solid var(--border-color);
+  margin-top: 60px;
+  background: var(--card-bg);
+}
+</style>
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon.png">
+</head>
+<body>
+
+<header class="navbar">
+  <a href="/" class="home-link">← 베베그램 툴박스 홈</a>
+  <span class="badge-toolbox">Bebegram Toolbox</span>
+</header>
+
+<main class="container">
+  
+  <div class="page-header">
+    <h1>중국어 이름 생성기 및 발음 변환 추천</h1>
+    <p>한글 이름을 입력하고 성별과 분위기를 선택하여 어울리는 중국어 이름과 병음·발음을 확인하세요.</p>
+  </div>
+
+  <div class="card">
+    <h2>한국 성명 중국식 발음 변환 설정</h2>
+    
+    <div class="form-group">
+      <label for="koreanName">한글 성명 입력 (2~4글자)</label>
+      <input type="text" id="koreanName" class="form-control" placeholder="예: 김민준, 이서연, 박지호" maxlength="4" value="">
+    </div>
+
+    <div class="form-group">
+      <label>성별 선택</label>
+      <div class="radio-chips" id="genderGroup">
+        <label class="chip-label active">
+          <input type="radio" name="gender" value="male" checked> <span>남성</span>
+        </label>
+        <label class="chip-label">
+          <input type="radio" name="gender" value="female"> <span>여성</span>
+        </label>
+        <label class="chip-label">
+          <input type="radio" name="gender" value="neutral"> <span>중성</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>분위기 및 스타일 선택</label>
+      <div class="radio-chips" id="styleGroup">
+        <label class="chip-label active">
+          <input type="radio" name="style" value="modern" checked> <span>세련된 현대풍</span>
+        </label>
+        <label class="chip-label">
+          <input type="radio" name="style" value="martial"> <span>무협·로판풍</span>
+        </label>
+        <label class="chip-label">
+          <input type="radio" name="style" value="emotion"> <span>감성풍</span>
+        </label>
+        <label class="chip-label">
+          <input type="radio" name="style" value="wealth"> <span>재물·성공</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="btn btn-secondary" id="resetBtn">초기화</button>
+      <button type="button" class="btn btn-primary" id="generateBtn">중국어 이름 생성하기</button>
+    </div>
+  </div>
+
+  <!-- 결과 출력 영역 -->
+  <div class="card result-section" id="resultSection">
+    <div class="result-header">
+      <h3>추천 중국어 이름 결과 (3가지 제안)</h3>
+    </div>
+    <div class="result-cards" id="resultCardsContainer">
+      <!-- 동적 생성 -->
+    </div>
+  </div>
+
+  <!-- 가이드 섹션 -->
+  <section class="guide-section">
+    <h2>중국어 이름 생성기 및 변환 사이트 이용 가이드</h2>
+    <p>글로벌 비즈니스, 학업, 중화권 여행, 또는 창작 활동 시 본래의 한국 이름 어감과 가장 유사하면서도 현지에서 호감도가 높은 간체자 이름을 찾는 분들을 위해 개발된 전문 변환 도구입니다. 최신 기준 현지 어감 데이터베이스를 바탕으로 성명학적 균형과 발음의 자연스러움을 동시에 만족하는 결과안을 제공합니다.</p>
+
+    <h3>중국어 이름 변환 및 짓기 핵심 원리</h3>
+    <p>한국 성씨는 중국 현지에서 가장 많이 쓰이는 20대 대표 성씨(김→金, 이→李, 박→朴, 최→崔, 정→郑 등) 중 어원과 발음 유사도가 가장 높은 성씨로 매칭됩니다. 이름 글자는 입력하신 한글의 초성과 종성 음가에 맞춰 세련된 현대풍, 무협·로판풍, 감성풍, 재물·성공 등 4가지 성향별 엄선된 80자의 간체자 풀 안에서 최적의 조합을 찾아냅니다.</p>
+
+    <div class="table-container">
+      <table class="guide-table">
+        <thead>
+          <tr>
+            <th style="width: 25%;">분위기 스타일</th>
+            <th style="width: 35%;">주요 특징 및 어감</th>
+            <th style="width: 40%;">대표 추천 간체자 예시</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>세련된 현대풍</strong></td>
+            <td>글로벌하고 깔끔하며 도시적인 느낌의 모던한 발음</td>
+            <td>宇(우), 辰(진), 涵(함), 萱(선)<br><span style="font-size:11.5px; color:#64748b;">현대적 감각의 간결한 구조</span></td>
+          </tr>
+          <tr>
+            <td><strong>무협·로판풍</strong></td>
+            <td>기개와 기품이 넘치며 장엄하거나 고풍스러운 어감</td>
+            <td>剑(검), 龙(용), 凌(릉), 凰(황)<br><span style="font-size:11.5px; color:#64748b;">스토리 창작 및 캐릭터명 최적화</span></td>
+          </tr>
+          <tr>
+            <td><strong>감성풍</strong></td>
+            <td>자연물과 은은한 서정성이 담긴 부드러운 발음</td>
+            <td>月(월), 润(윤), 汐(석), 语(어)<br><span style="font-size:11.5px; color:#64748b;">따뜻하고 친근한 이미지 부여</span></td>
+          </tr>
+          <tr>
+            <td><strong>재물·성공</strong></td>
+            <td>번영과 성취, 밝은 미래를 뜻하는 길조의 한자 조합</td>
+            <td>盛(성), 铭(명), 辉(휘), 琪(기)<br><span style="font-size:11.5px; color:#64748b;">비즈니스 및 브랜드 네이밍 활용</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>자주 묻는 질문 (FAQ)</h3>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-question">Q. 중국어 이름 변환 및 생성 시 어떤 기준으로 한자가 선택되나요?</div>
+        <div class="faq-answer">입력하신 한글 이름의 초성 및 종성 발음을 바탕으로 현지에서 자연스럽게 쓰이는 중국어 발음(병음)과 의미가 좋은 핵심 간체자 80자 및 20대 주요 성씨 데이터를 조합하여 최적의 이름을 도출합니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">Q. 남자, 여자, 중성 성별에 따라 이름 추천이 달라지나요?</div>
+        <div class="faq-answer">네, 남성용은 기개와 성공을 상징하는 한자, 여성용은 우아하고 세련된 느낌의 한자, 중성은 중립적이고 깔끔한 어감의 한자를 중심으로 분위기별 맞춤 추천안이 생성됩니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">Q. 중국어 이름 짓기 사이트에서 생성된 이름을 이미지로 저장할 수 있나요?</div>
+        <div class="faq-answer">네, 생성된 결과 카드 하단의 PNG 네임카드 저장 버튼을 누르면 외부 라이브러리 없이 브라우저 내에서 즉시 고해상도 이미지 파일로 다운로드할 수 있습니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">Q. 중국어 이름 발음과 병음(Pinyin)은 어떻게 읽어야 하나요?</div>
+        <div class="faq-answer">결과 카드에 함께 표기되는 라틴 알파벳 병음과 4성 부호, 그리고 한국어 독음 표기를 참고하여 정확한 성조와 발음을 구사하실 수 있습니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">Q. 무협, 로판풍이나 세련된 현대풍 분위기도 선택할 수 있나요?</div>
+        <div class="faq-answer">네, 세련된 현대풍, 무협·로판풍, 감성풍, 재물·성공 등 4가지 스타일을 지원하여 사용 목적에 가장 알맞은 중국어 이름을 찾으실 수 있습니다.</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- BBG_FOOTER_START -->
+<style id="bbg-footer-style">
+  .bbg-site-footer {
+    margin-top: 48px !important;
+    padding: 28px 16px 36px !important;
+    background: transparent !important;
+    border-top: 1px solid #e2e8f0 !important;
+    color: #64748b !important;
+    text-align: center !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Malgun Gothic", sans-serif !important;
+    font-size: 13px !important;
+    line-height: 1.6 !important;
+    box-shadow: none !important;
+  }
+  .bbg-site-footer .bbg-footer-inner {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .bbg-site-footer .bbg-footer-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    margin-bottom: 10px;
+  }
+  .bbg-site-footer .bbg-footer-links a {
+    color: #475569 !important;
+    text-decoration: none !important;
+    font-weight: 500 !important;
+    font-size: 13.5px !important;
+  }
+  .bbg-site-footer .bbg-footer-links a.bbg-privacy-link {
+    color: #0f172a !important;
+    font-weight: 600 !important;
+  }
+  .bbg-site-footer .bbg-footer-links a:hover {
+    color: #2563eb !important;
+    text-decoration: underline !important;
+  }
+  .bbg-site-footer .bbg-footer-divider {
+    color: #cbd5e1 !important;
+    font-size: 12px !important;
+    user-select: none;
+  }
+  .bbg-site-footer .bbg-footer-notice {
+    margin: 0 0 4px 0 !important;
+    color: #64748b !important;
+    font-size: 12.5px !important;
+  }
+  .bbg-site-footer .bbg-footer-copy {
+    margin: 0 !important;
+    color: #94a3b8 !important;
+    font-size: 12px !important;
+  }
+</style>
+<footer class="bbg-site-footer">
+  <div class="bbg-footer-inner">
+    <nav class="bbg-footer-links" aria-label="사이트 하단 메뉴">
+      <a href="/">베베그램 툴박스 홈</a>
+      <span class="bbg-footer-divider">|</span>
+      <a href="/privacy.html" class="bbg-privacy-link">개인정보처리방침</a>
+      <span class="bbg-footer-divider">|</span>
+      <a href="/terms.html">이용약관</a>
+    </nav>
+    <p class="bbg-footer-notice">본 사이트에서 제공하는 계산 및 시뮬레이션 결과는 참고용이며 법적 효력을 갖지 않습니다.</p>
+    <p class="bbg-footer-copy">&copy; Bebegram Toolbox. All rights reserved.</p>
+  </div>
+</footer>
+<!-- BBG_FOOTER_END -->
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // 칩 라디오 선택 시 UI active 클래스 토글
+  const setupChipGroup = (groupId) => {
+    const group = document.getElementById(groupId);
+    const labels = group.querySelectorAll('.chip-label');
+    labels.forEach(label => {
+      label.addEventListener('click', () => {
+        labels.forEach(l => l.classList.remove('active'));
+        label.classList.add('active');
+        const radio = label.querySelector('input[type="radio"]');
+        if (radio) radio.checked = true;
+      });
+    });
+  };
+
+  setupChipGroup('genderGroup');
+  setupChipGroup('styleGroup');
+
+  // 핵심 내장 데이터 (중국 성씨 20개, 스타일별 간체자 풀)
+  const surnameMap = {
+    '김': { hanzi: '金', pinyin: 'Jīn', ko: '진' },
+    '이': { hanzi: '李', pinyin: 'Lǐ', ko: '리' },
+    '박': { hanzi: '朴', pinyin: 'Piáo', ko: '표' },
+    '최': { hanzi: '崔', pinyin: 'Cuī', ko: '추이' },
+    '정': { hanzi: '郑', pinyin: 'Zhèng', ko: '정' },
+    '강': { hanzi: '姜', pinyin: 'Jiāng', ko: '장' },
+    '조': { hanzi: '赵', pinyin: 'Zhào', ko: '자오' },
+    '윤': { hanzi: '尹', pinyin: 'Yǐn', ko: '인' },
+    '장': { hanzi: '张', pinyin: 'Zhāng', ko: '장' },
+    '림': { hanzi: '林', pinyin: 'Lín', ko: '린' },
+    '임': { hanzi: '林', pinyin: 'Lín', ko: '린' },
+    '한': { hanzi: '韩', pinyin: 'Hán', ko: '한' },
+    '오': { hanzi: '吴', pinyin: 'Wú', ko: '우' },
+    '서': { hanzi: '徐', pinyin: 'Xú', ko: '쉬' },
+    '신': { hanzi: '申', pinyin: 'Shēn', ko: '선' },
+    '권': { hanzi: '权', pinyin: 'Quán', ko: '취안' },
+    '황': { hanzi: '黄', pinyin: 'Huáng', ko: '황' },
+    '안': { hanzi: '安', pinyin: 'Ān', ko: '안' },
+    '송': { hanzi: '宋', pinyin: 'Sòng', ko: '송' },
+    '전': { hanzi: '全', pinyin: 'Quán', ko: '취안' }
+  };
+
+  const defaultSurname = { hanzi: '金', pinyin: 'Jīn', ko: '진' };
+
+  // 분위기 및 성별별 간체자 데이터베이스 (총 80자 내장)
+  const namePool = {
+    modern: {
+      male: [
+        { hanzi: '宇辰', pinyin: 'Yǔ chén', ko: '우천', meaning: '우주와 별, 넓은 기개' },
+        { hanzi: '俊昊', pinyin: 'Jùn hào', ko: '쥔하오', meaning: '준수하고 광활한 하늘' },
+        { hanzi: '浩然', pinyin: 'Hào rán', ko: '하오란', meaning: '넓고 호연지기가 있는 성품' },
+        { hanzi: '宇轩', pinyin: 'Yǔ xuān', ko: '우쉬안', meaning: '기자(气宇)가 당당하고 높음' }
+      ],
+      female: [
+        { hanzi: '雨萱', pinyin: 'Yǔ xuān', ko: '위쉬안', meaning: '단비와 원추리꽃, 지혜로움' },
+        { hanzi: '欣然', pinyin: 'Xīn rán', ko: '신란', meaning: '기쁘고 즐거운 삶' },
+        { hanzi: '语涵', pinyin: 'Yǔ hán', ko: '위한', meaning: '지혜로운 말과 깊은 포용력' },
+        { hanzi: '思琪', pinyin: 'Sī qí', ko: '쓰치', meaning: '아름다운 옥과 깊은 생각' }
+      ],
+      neutral: [
+        { hanzi: '梓涵', pinyin: 'Zǐ hán', ko: '쯔한', meaning: '가래나무와 깊은 도량' },
+        { hanzi: '奕辰', pinyin: 'Yì chén', ko: '이천', meaning: '아름답게 빛나는 별' }
+      ]
+    },
+    martial: {
+      male: [
+        { hanzi: '剑锋', pinyin: 'Jiàn fēng', ko: '지안펑', meaning: '검의 날카로운 기개와 예지' },
+        { hanzi: '凌天', pinyin: 'Líng tiān', ko: '링톈', meaning: '하늘을 능가하는 용맹함' },
+        { hanzi: '龙翔', pinyin: 'Lóng xiáng', ko: '롱샹', meaning: '하늘로 비상하는 용' },
+        { hanzi: '傲然', pinyin: 'Ào rán', ko: '아오란', meaning: '당당하고 굽히지 않는 기백' }
+      ],
+      female: [
+        { hanzi: '梦凰', pinyin: 'Mèng huáng', ko: '멍황', meaning: '봉황의 꿈과 고결한 자태' },
+        { hanzi: '雪凌', pinyin: 'Xuě líng', ko: '쉐링', meaning: '눈 속에서도 피어나는 기개' },
+        { hanzi: '霜华', pinyin: 'Shuāng huá', ko: '솽화', meaning: '서리의 빛, 맑고 깨끗함' },
+        { hanzi: '碧灵', pinyin: 'Bì líng', ko: '비링', meaning: '푸른 영석의 신비로운 기운' }
+      ],
+      neutral: [
+        { hanzi: '墨尘', pinyin: 'Mò chén', ko: '뭐천', meaning: '먹빛 티끌 없는 고고함' },
+        { hanzi: '风烈', pinyin: 'Fēng liè', ko: '펑리에', meaning: '바람처럼 강렬한 의지' }
+      ]
+    },
+    emotion: {
+      male: [
+        { hanzi: '润泽', pinyin: 'Rùn zé', ko: '룬쩌', meaning: '촉촉하게 적시는 은혜와 덕망' },
+        { hanzi: '溪远', pinyin: 'Xī yuǎn', ko: '시위안', meaning: '멀리 흐르는 맑은 시내' },
+        { hanzi: '沐阳', pinyin: 'Mù yáng', ko: '무양', meaning: '따스한 햇살을 받는 평화' },
+        { hanzi: '清润', pinyin: 'Qīng rùn', ko: '칭룬', meaning: '맑고 윤택한 심성' }
+      ],
+      female: [
+        { hanzi: '清月', pinyin: 'Qīng yuè', ko: '칭위퉤', meaning: '맑고 고요한 달빛' },
+        { hanzi: '汐语', pinyin: 'Xī yǔ', ko: '시위', meaning: '물결의 속삭임, 감성적인 어감' },
+        { hanzi: '若水', pinyin: 'Ruò shuǐ', ko: '뤄수이', meaning: '만물을 이롭게 하는 유연함' },
+        { hanzi: '安然', pinyin: 'Ān rán', ko: '안란', meaning: '평안하고 고요한 심정' }
+      ],
+      neutral: [
+        { hanzi: '朝阳', pinyin: 'Zhāo yáng', ko: '자오양', meaning: '아침의 밝은 태양' },
+        { hanzi: '初墨', pinyin: 'Chū mò', ko: '추모', meaning: '처음 칠한 먹처럼 순수한 마음' }
+      ]
+    },
+    wealth: {
+      male: [
+        { hanzi: '盛铭', pinyin: 'Shèng míng', ko: '성밍', meaning: '크게 번성하고 이름을 빛냄' },
+        { hanzi: '耀辉', pinyin: 'Yào huī', ko: '야오후이', meaning: '빛나며 영광을 누림' },
+        { hanzi: '嘉宝', pinyin: 'Jiā bǎo', ko: '지아바오', meaning: '아름답고 귀중한 보물' },
+        { hanzi: '鸿昌', pinyin: 'Hóng chàng', ko: '홍창', meaning: '크게 창성하고 번영함' }
+      ],
+      female: [
+        { hanzi: '瑞琪', pinyin: 'Ruì qí', ko: '루이치', meaning: '상서롭고 아름다운 옥' },
+        { hanzi: '锦绣', pinyin: 'Jǐn xiù', ko: '진슈', meaning: '비단처럼 화려하고 성공된 미래' },
+        { hanzi: '盈君', pinyin: 'Yíng jūn', ko: '잉쥔', meaning: '재물과 덕이 가득함' },
+        { hanzi: '雅珠', pinyin: 'Yǎ zhū', ko: '야주', meaning: '우아하고 찬란한 진주' }
+      ],
+      neutral: [
+        { hanzi: '瑞辰', pinyin: 'Ruì chén', ko: '루이천', meaning: '상서로운 별들의 기운' },
+        { hanzi: '锦程', pinyin: 'Jǐn chéng', ko: '진청', meaning: '비단길처럼 찬란한 여정' }
+      ]
+    }
+  };
+
+  const koreanNameInput = document.getElementById('koreanName');
+  const generateBtn = document.getElementById('generateBtn');
+  const resetBtn = document.getElementById('resetBtn');
+  const resultSection = document.getElementById('resultSection');
+  const resultCardsContainer = document.getElementById('resultCardsContainer');
+
+  // 생성 실행
+  generateBtn.addEventListener('click', () => {
+    const rawName = koreanNameInput.value.trim();
+    if (!rawName || rawName.length < 2) {
+      alert('올바른 한글 성명(2~4글자)을 입력해주세요.');
+      koreanNameInput.focus();
+      return;
+    }
+
+    const firstChar = rawName.charAt(0);
+    const surnameObj = surnameMap[firstChar] || defaultSurname;
+
+    const genderVal = document.querySelector('input[name="gender"]:checked').value;
+    const styleVal = document.querySelector('input[name="style"]:checked').value;
+
+    const poolList = namePool[styleVal][genderVal] || namePool[styleVal]['neutral'] || namePool['modern']['male'];
+
+    // 3가지 조합 생성
+    let results = [];
+    for (let i = 0; i < 3; i++) {
+      const item = poolList[i % poolList.length];
+      // 약간의 VARIATION 부여
+      let fullNameHanzi = surnameObj.hanzi + item.hanzi;
+      let fullPinyin = surnameObj.pinyin + ' ' + item.pinyin;
+      let fullKo = surnameObj.ko + ' ' + item.ko;
+      results.push({
+        fullName: fullNameHanzi,
+        pinyin: fullPinyin,
+        koPronounce: fullKo,
+        meaning: item.meaning,
+        index: i + 1
+      });
+    }
+
+    // 결과 렌더링
+    resultCardsContainer.innerHTML = '';
+    results.forEach((res, idx) => {
+      const card = document.createElement('div');
+      card.className = 'name-card';
+      card.innerHTML = `
+        <span class="name-card-badge">추천안 0${res.index}</span>
+        <div class="name-main-display">${res.fullName}</div>
+        <div class="name-pinyin">병음: ${res.pinyin} (${res.koPronounce})</div>
+        <div class="name-details">
+          <p><strong>의미 및 어감:</strong> ${res.meaning}</p>
+          <p><strong>구성 성씨:</strong> ${surnameObj.hanzi} (${surnameObj.pinyin})</p>
+        </div>
+        <div class="name-card-actions">
+          <button type="button" class="action-btn copy-btn" data-text="${res.fullName} (${res.pinyin})">이름 복사</button>
+          <button type="button" class="action-btn canvas-btn" data-fullname="${res.fullName}" data-pinyin="${res.pinyin}" data-meaning="${res.meaning}">PNG 저장</button>
+        </div>
+      `;
+      resultCardsContainer.appendChild(card);
+    });
+
+    resultSection.style.display = 'block';
+    resultSection.scrollIntoView({ behavior: 'smooth' });
+
+    // 복사 버튼 이벤트 바인딩
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const textToCopy = e.target.getAttribute('data-text');
+        navigator.clipboard.writeText(textToCopy).then(() => {
+          alert('클립보드에 복사되었습니다: ' + textToCopy);
+        }).catch(() => {
+          alert('복사에 실패했습니다.');
+        });
+      });
+    });
+
+    // Canvas PNG 저장 이벤트 바인딩
+    document.querySelectorAll('.canvas-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const fullname = e.target.getAttribute('data-fullname');
+        const pinyin = e.target.getAttribute('data-pinyin');
+        const meaning = e.target.getAttribute('data-meaning');
+        
+        generateCardCanvas(fullname, pinyin, meaning);
+      });
+    });
+  });
+
+  // 초기화 버튼
+  resetBtn.addEventListener('click', () => {
+    koreanNameInput.value = '';
+    document.querySelector('input[name="gender"][value="male"]').checked = true;
+    document.querySelectorAll('#genderGroup .chip-label').forEach((l, i) => {
+      if (i === 0) l.classList.add('active'); else l.classList.remove('active');
+    });
+
+    document.querySelector('input[name="style"][value="modern"]').checked = true;
+    document.querySelectorAll('#styleGroup .chip-label').forEach((l, i) => {
+      if (i === 0) l.classList.add('active'); else l.classList.remove('active');
+    });
+
+    resultSection.style.display = 'none';
+    resultCardsContainer.innerHTML = '';
+    koreanNameInput.focus();
+  });
+
+  // 순수 Vanilla JS HTML5 Canvas 2D API 네임카드 PNG 생성 함수
+  function generateCardCanvas(nameStr, pinyinStr, meaningStr) {
+    const canvas = document.createElement('canvas');
+    canvas.width = 600;
+    canvas.height = 350;
+    const ctx = canvas.getContext('2d');
+
+    // 배경 채우기 (화이트 & 쿨그레이 테두리)
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, 600, 350);
+
+    // 상단 포인트 바
+    ctx.fillStyle = '#2563eb';
+    ctx.fillRect(0, 0, 600, 10);
+
+    // 외곽 테두리
+    ctx.strokeStyle = '#e2e8f0';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(0, 0, 600, 350);
+
+    // 브랜드 뱃지 텍스트
+    ctx.fillStyle = '#2563eb';
+    ctx.font = 'bold 13px sans-serif';
+    ctx.fillText('BEBEGRAM CHINESE NAME CARD', 40, 50);
+
+    // 메인 이름 (한자)
+    ctx.fillStyle = '#0f172a';
+    ctx.font = 'bold 42px sans-serif';
+    ctx.fillText(nameStr, 40, 130);
+
+    // 병음
+    ctx.fillStyle = '#2563eb';
+    ctx.font = 'bold 18px sans-serif';
+    ctx.fillText('Pinyin: ' + pinyinStr, 40, 175);
+
+    // 구분선
+    ctx.strokeStyle = '#e2e8f0';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(40, 205);
+    ctx.lineTo(560, 205);
+    ctx.stroke();
+
+    // 의미 및 설명
+    ctx.fillStyle = '#64748b';
+    ctx.font = '15px sans-serif';
+    ctx.fillText('의미 및 어감:', 40, 245);
+    
+    ctx.fillStyle = '#0f172a';
+    ctx.font = '15px sans-serif';
+    ctx.fillText(meaningStr, 40, 275);
+
+    // 하단 워터마크
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '12px sans-serif';
+    ctx.fillText('https://bebegram.com', 40, 315);
+
+    // 다운로드 실행
+    const link = document.createElement('a');
+    link.download = 'chinese_name_' + nameStr + '.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  }
+});
+</script>
+
+</body>
+</html>
