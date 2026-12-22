@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://bebegram.com/tools/free-brain-age-test/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="두뇌 나이 테스트 및 순발력 기억력 측정기">
-  <meta property="og:description" content="순발력 16타일 스피드 터치 및 순간 공간기억력 3단계를 수행하고 종합 두뇌 나이 분석 리포트를 확인하세요.">
+  <meta property="og:description" content="순발력 16타일 스피드 터치 및 순간 공간기억력 단계를 수행하고 종합 두뇌 나이 분석 리포트를 확인하세요.">
   <meta property="og:url" content="https://bebegram.com/tools/free-brain-age-test/">
   <meta property="og:site_name" content="베베그램 툴박스">
   <script type="application/ld+json">
@@ -234,6 +234,44 @@
       width: 100%;
       max-width: 360px;
       margin: 0 auto 16px;
+      position: relative;
+    }
+    .board-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.92);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      border-radius: 6px;
+      padding: 16px;
+      text-align: center;
+      border: 1px dashed #cbd5e1;
+    }
+    .overlay-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 12px;
+    }
+    .overlay-btn {
+      background-color: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+    .overlay-btn:hover {
+      background-color: #1d4ed8;
     }
     .grid-4x4 {
       display: grid;
@@ -268,19 +306,25 @@
       cursor: default;
       pointer-events: none;
     }
+    .tile-btn.memory-hidden {
+      background-color: #e2e8f0 !important;
+      color: transparent !important;
+      border-color: #cbd5e1 !important;
+    }
     .tile-btn.memory-active {
       background-color: #2563eb !important;
       border-color: #1d4ed8 !important;
+      color: #ffffff !important;
     }
     .tile-btn.memory-correct {
       background-color: #10b981 !important;
       border-color: #059669 !important;
-      color: #ffffff;
+      color: #ffffff !important;
     }
     .tile-btn.memory-wrong {
       background-color: #ef4444 !important;
       border-color: #dc2626 !important;
-      color: #ffffff;
+      color: #ffffff !important;
     }
     .target-banner {
       background-color: #eff6ff;
@@ -567,7 +611,7 @@
       </div>
       <div class="btn-row">
         <button type="button" class="btn-secondary" onclick="resetForm()">초기화</button>
-        <button type="button" class="btn-primary" onclick="startTestFlow()">측정 시작하기</button>
+        <button type="button" class="btn-primary" onclick="moveToTestScreen()">측정 화면으로 이동</button>
       </div>
     </div>
 
@@ -578,10 +622,14 @@
         <span class="status-timer" id="timerR1">소요 시간: 0.00초</span>
       </div>
       <div class="target-banner" id="targetBannerR1">다음에 누를 숫자: 1</div>
-      <div class="game-board-container">
+      <div class="game-board-container" id="boardContainerR1">
+        <div class="board-overlay" id="overlayR1">
+          <div class="overlay-title">1라운드 준비 대기 상태</div>
+          <button type="button" class="overlay-btn" onclick="startRound1Game()">1라운드 시작</button>
+        </div>
         <div class="grid-4x4" id="boardR1"></div>
       </div>
-      <p style="font-size: 12px; color: #64748b; text-align: center;">1부터 16까지 오름차순으로 가장 빠르게 터치하세요.</p>
+      <p style="font-size: 12px; color: #64748b; text-align: center;">시작 버튼을 누른 후 1부터 16까지 오름차순으로 가장 빠르게 터치하세요.</p>
     </div>
 
     <!-- 2단계: 공간 순간 기억력 -->
@@ -590,11 +638,15 @@
         <span class="status-badge" id="r2StageBadge">2라운드: 단기 기억력 (1/3회)</span>
         <span class="status-timer" id="timerR2">남은 기억 시간: 3초</span>
       </div>
-      <div class="target-banner" id="targetBannerR2">파란색 타일의 위치를 기억하세요.</div>
-      <div class="game-board-container">
+      <div class="target-banner" id="targetBannerR2">2라운드 기억력 측정 대기 중입니다.</div>
+      <div class="game-board-container" id="boardContainerR2">
+        <div class="board-overlay" id="overlayR2">
+          <div class="overlay-title" id="r2OverlayTitle">1라운드 완료! 기록: 0.00초</div>
+          <button type="button" class="overlay-btn" onclick="startRound2Game()">2라운드 기억력 측정 시작</button>
+        </div>
         <div class="grid-4x4" id="boardR2"></div>
       </div>
-      <p style="font-size: 12px; color: #64748b; text-align: center;" id="r2SubText">타일이 사라지면 표시되었던 위치를 차례대로 선택하세요.</p>
+      <p style="font-size: 12px; color: #64748b; text-align: center;" id="r2SubText">버튼을 누르면 3초간 파란색 타일이 점등됩니다.</p>
     </div>
 
     <!-- 결과 리포트 카드 -->
@@ -870,7 +922,7 @@
       showToast('입력값이 초기화되었습니다.');
     }
 
-    function startTestFlow() {
+    function moveToTestScreen() {
       var ageInput = document.getElementById('userAge').value;
       if (!ageInput || isNaN(ageInput) || ageInput < 10 || ageInput > 99) {
         showToast('만 나이(10~99세)를 올바르게 입력해주세요.');
@@ -879,15 +931,37 @@
       state.baseAge = parseInt(ageInput, 10);
       document.getElementById('readyCard').style.display = 'none';
       document.getElementById('round1Card').style.display = 'block';
-      initRound1();
+      
+      // 준비 대기 상태 셋업
+      prepareRound1Board();
+      
+      document.getElementById('round1Card').scrollIntoView({ behavior: 'smooth' });
     }
 
-    /* 1라운드: 숫자 순차 터치 */
-    function initRound1() {
+    /* 1라운드 준비 대기 상태 설정 */
+    function prepareRound1Board() {
+      clearInterval(state.r1TimerInterval);
       state.r1CurrentTarget = 1;
       state.r1MissCount = 0;
       document.getElementById('targetBannerR1').innerText = '다음에 누를 숫자: 1';
       document.getElementById('timerR1').innerText = '소요 시간: 0.00초';
+
+      var board = document.getElementById('boardR1');
+      board.innerHTML = '';
+      for (var i = 1; i <= 16; i++) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tile-btn memory-hidden';
+        btn.innerText = '?';
+        board.appendChild(btn);
+      }
+      
+      document.getElementById('overlayR1').style.display = 'flex';
+    }
+
+    /* 1라운드 실제 시작 */
+    function startRound1Game() {
+      document.getElementById('overlayR1').style.display = 'none';
 
       var nums = [];
       for (var i = 1; i <= 16; i++) nums.push(i);
@@ -925,7 +999,10 @@
           state.r1Elapsed = ((endTime - state.r1StartTime) / 1000) + (state.r1MissCount * 0.6);
           document.getElementById('round1Card').style.display = 'none';
           document.getElementById('round2Card').style.display = 'block';
-          initRound2();
+          
+          // 2라운드 첫 진입 대기 상태
+          setupRound2Ready(1, state.r1Elapsed.toFixed(2));
+          document.getElementById('round2Card').scrollIntoView({ behavior: 'smooth' });
         }
       } else {
         state.r1MissCount++;
@@ -936,6 +1013,38 @@
           }
         }, 200);
       }
+    }
+
+    /* 2라운드 준비 대기 상태 설정 */
+    function setupRound2Ready(stageIndex, recordStr) {
+      state.r2Stage = stageIndex;
+      state.r2CanClick = false;
+      document.getElementById('r2StageBadge').innerText = '2라운드: 단기 기억력 (' + stageIndex + '/3회)';
+      document.getElementById('timerR2').innerText = '남은 기억 시간: 3초';
+      document.getElementById('targetBannerR2').innerText = '2라운드 기억력 측정 대기 중입니다.';
+      document.getElementById('r2SubText').innerText = '버튼을 누르면 3초간 파란색 타일이 점등됩니다.';
+
+      var titleText = stageIndex === 1 
+        ? '1라운드 완료! 기록: ' + recordStr + '초' 
+        : (stageIndex - 1) + '라운드 완료!';
+      
+      document.getElementById('r2OverlayTitle').innerText = titleText;
+      document.getElementById('overlayR2').style.display = 'flex';
+
+      var board = document.getElementById('boardR2');
+      board.innerHTML = '';
+      for (var i = 0; i < 16; i++) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tile-btn memory-hidden';
+        btn.innerText = '?';
+        board.appendChild(btn);
+      }
+    }
+
+    function startRound2Game() {
+      document.getElementById('overlayR2').style.display = 'none';
+      startR2Stage(state.r2Stage);
     }
 
     /* 2라운드: 순간 공간 기억력 */
@@ -1015,8 +1124,7 @@
         state.r2CanClick = false;
         setTimeout(function() {
           if (stageIndex < 3) {
-            state.r2Stage++;
-            startR2Stage(state.r2Stage);
+            setupRound2Ready(stageIndex + 1);
           } else {
             document.getElementById('round2Card').style.display = 'none';
             renderFinalResults();
@@ -1031,13 +1139,11 @@
       var r2Hits = state.r2CorrectCount;
       var r2Acc = Math.round((r2Hits / state.r2TotalTargetCount) * 100);
 
-      // 점수 계산: 순발력(최적 7.5초 이하 100점, 20초 이상 30점), 기억력(13개 만점)
       var scoreR1 = Math.max(30, Math.min(100, Math.round(100 - ((r1Sec - 7.5) * 5.6))));
       var scoreR2 = Math.round((r2Hits / 13) * 100);
       var totalScore = Math.round((scoreR1 * 0.5) + (scoreR2 * 0.5));
       state.finalScore = totalScore;
 
-      // 두뇌 나이 환산 편차
       var ageDiff = 0;
       if (totalScore >= 92) ageDiff = -7;
       else if (totalScore >= 84) ageDiff = -5;
@@ -1116,15 +1222,12 @@
       var canvas = document.getElementById('certCanvas');
       var ctx = canvas.getContext('2d');
 
-      // 배경
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, 600, 760);
 
-      // 상단 테두리 포인트
       ctx.fillStyle = '#2563eb';
       ctx.fillRect(0, 0, 600, 8);
 
-      // 헤더
       ctx.fillStyle = '#64748b';
       ctx.font = '600 13px sans-serif';
       ctx.fillText('BEBEGRAM TOOLBOX COGNITIVE REPORT', 40, 50);
@@ -1140,7 +1243,6 @@
       ctx.lineTo(560, 108);
       ctx.stroke();
 
-      // 메인 결과 영역 박스
       ctx.fillStyle = '#f8fafc';
       ctx.fillRect(40, 130, 520, 140);
       ctx.strokeStyle = '#cbd5e1';
@@ -1158,7 +1260,6 @@
       ctx.font = '700 14px sans-serif';
       ctx.fillText('상위 ' + state.finalPercentile + '% 등급 (BGI 지수: ' + state.finalScore + '점)', 220, 218);
 
-      // 세부 지표 리스트 박스
       var metrics = [
         { label: '실제 기준 연령', val: state.baseAge + '세' },
         { label: '1라운드 순발 반응 속도', val: state.r1Elapsed.toFixed(2) + '초' },
@@ -1185,13 +1286,11 @@
         ctx.textAlign = 'left';
       });
 
-      // 안내 문구
       ctx.fillStyle = '#64748b';
       ctx.font = '400 12px sans-serif';
       ctx.fillText('* 본 지표는 4x4 순발력 반응 및 단기 기억 패턴 검사를 통해 산출되었습니다.', 40, 585);
       ctx.fillText('* 규칙적인 인지 트레이닝과 숙면은 두뇌 건강 유지에 긍정적인 도움을 줍니다.', 40, 605);
 
-      // 하단 워터마크
       ctx.strokeStyle = '#e2e8f0';
       ctx.beginPath();
       ctx.moveTo(40, 640);
@@ -1200,9 +1299,8 @@
 
       ctx.fillStyle = '#94a3b8';
       ctx.font = '600 12px sans-serif';
-      ctx.fillText('https://bebegram.com/tools/free-brain-age-test/', 40, 675);
+      ctx.fillText('https://bebebram.com/tools/free-brain-age-test/', 40, 675);
 
-      // PNG 다운로드 트리거
       var dataUrl = canvas.toDataURL('image/png');
       var a = document.createElement('a');
       a.href = dataUrl;
