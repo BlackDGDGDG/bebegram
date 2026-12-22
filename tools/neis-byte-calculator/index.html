@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>나이스 생기부 바이트 글자수 계산기 | 학교생활기록부 세특 분량 최적화 도구</title>
+  <meta name="description" content="나이스(NEIS) 학교생활기록부 바이트 규격을 정밀하게 반영한 생기부 글자수 계산기입니다. 한글 3바이트, 영문·공백 1바이트, 줄바꿈 2바이트를 정확히 산출하며 교과세특, 자율활동, 동아리, 진로, 행특 항목별 바이트 한도 초과 검사 및 원클릭 바이트 다이어트 정리 기능을 지원합니다.">
+  <meta name="keywords" content="생기부 나이스, 나이스 생기부 바이트 계산기, 생기부 바이트 계산기, 생기부 글자 수 계산기, 생기부 나이스 글자수, 나이스 생기부 계산기, 고등학교 생기부 나이스, 중학교 생기부 나이스, 세특 바이트 계산기, 생기부 글자수, 생기부 바이트">
+  <link rel="canonical" href="https://bebegram.com/tools/neis-byte-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="나이스 생기부 바이트 글자수 계산기">
+  <meta property="og:description" content="한글 3바이트, 줄바꿈 2바이트 등 NEIS 입력 규격에 맞춘 정밀 생기부 바이트 글자수 계산기 및 분량 다이어트 도구">
+  <meta property="og:url" content="https://bebegram.com/tools/neis-byte-calculator/">
+  <meta property="og:site_name" content="베베그램 툴박스">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "나이스(NEIS) 생기부 바이트 계산 시 줄바꿈(엔터)은 몇 바이트인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "나이스 시스템에서 줄바꿈(Enter)은 윈도우 개행 규격인 CR LF(2문자)로 처리되어 2바이트를 차지합니다. 일반 공백 1바이트보다 1바이트를 더 소모하므로 분량이 빠듯할 경우 줄바꿈을 띄어쓰기로 바꾸면 바이트를 절약할 수 있습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "한글과 영문, 특수문자의 나이스 바이트 기준은 어떻게 되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "현행 나이스 시스템은 UTF-8 인코딩을 기반으로 합니다. 한글 음절 및 완성형 글자는 3바이트, 영문 알파벳 대소문자, 숫자, 기본 반각 기호, 띄어쓰기는 1바이트로 계산됩니다. 가운뎃점이나 둥근따옴표 등 유니코드 전각 기호는 3바이트로 처리됩니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "과목별 교과 세특과 개인별 세특의 바이트 한도는 각각 얼마인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "현행 학교생활기록부 기재요령 기준, 과목별 세부능력 및 특기사항(세특)은 과목당 1,500바이트(한글 기준 약 500자)입니다. 개인별 세부능력 및 특기사항 역시 연간 1,500바이트 한도로 입력할 수 있습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "진로활동과 행동특성 및 종합의견의 최대 바이트 제한은 얼마인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "창의적 체험활동 중 진로활동은 연간 2,100바이트(한글 기준 약 700자)이며, 행동특성 및 종합의견은 학년당 1,500바이트(한글 기준 약 500자)로 제한됩니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "바이트 제한을 초과하면 나이스 시스템에서 어떻게 되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "나이스 시스템에서는 항목별 지정 바이트를 단 1바이트라도 초과할 경우 저장이 차단되거나 초과된 텍스트가 잘려 저장되지 않습니다. 따라서 작성 단계에서 정확한 바이트 한도를 확인하고 여유를 두어 최적화하는 것이 필수적입니다."
+        }
+      }
+    ]
+  }
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2750483885140323" crossorigin="anonymous"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html, body {
+      overflow-x: hidden;
+      width: 100%;
+      background-color: #f8fafc;
+      color: #0f172a;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+    .nav-header {
+      background-color: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      width: 100%;
+    }
+    .nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-back {
+      font-size: 14px;
+      font-weight: 600;
+      color: #2563eb;
+      display: inline-flex;
+      align-items: center;
+      word-break: keep-all;
+    }
+    .nav-back:hover {
+      color: #1d4ed8;
+      text-decoration: underline;
+    }
+    .nav-badge {
+      font-size: 12px;
+      font-weight: 600;
+      color: #2563eb;
+      background-color: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      letter-spacing: 0.02em;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px 64px 16px;
+      min-width: 0;
+    }
+    .page-header {
+      margin-bottom: 24px;
+    }
+    .category-tag {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #2563eb;
+      margin-bottom: 6px;
+      letter-spacing: -0.01em;
+    }
+    .page-title {
+      font-size: 26px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.03em;
+      line-height: 1.3;
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+    .page-desc {
+      font-size: 14.5px;
+      color: #475569;
+      word-break: keep-all;
+    }
+    .card {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-top: 3px solid #2563eb;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      min-width: 0;
+    }
+    .section-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+      display: block;
+    }
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .preset-btn {
+      background-color: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 10px 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+      word-break: keep-all;
+      line-height: 1.35;
+    }
+    .preset-btn span.byte-sub {
+      display: block;
+      font-size: 11px;
+      color: #64748b;
+      margin-top: 3px;
+      font-weight: 500;
+    }
+    .preset-btn:hover {
+      background-color: #e2e8f0;
+      border-color: #94a3b8;
+    }
+    .preset-btn.active {
+      background-color: #eff6ff;
+      border-color: #2563eb;
+      color: #2563eb;
+      font-weight: 700;
+    }
+    .preset-btn.active span.byte-sub {
+      color: #2563eb;
+    }
+    .target-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 14px;
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      margin-bottom: 16px;
+      font-size: 13px;
+    }
+    .target-title {
+      font-weight: 600;
+      color: #334155;
+    }
+    .target-value-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .target-input {
+      width: 80px;
+      padding: 4px 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      text-align: right;
+    }
+    .textarea-wrapper {
+      position: relative;
+      margin-bottom: 16px;
+    }
+    .main-textarea {
+      width: 100%;
+      height: 240px;
+      padding: 14px;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: #0f172a;
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      resize: vertical;
+      outline: none;
+      font-family: inherit;
+      transition: border-color 0.15s ease;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+    .main-textarea:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .main-textarea::placeholder {
+      color: #94a3b8;
+    }
+    .tools-wrap {
+      margin-bottom: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .diet-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .diet-btn {
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      word-break: keep-all;
+    }
+    .diet-btn:hover {
+      background-color: #eff6ff;
+      border-color: #93c5fd;
+      color: #1d4ed8;
+    }
+    .main-actions-grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 10px;
+    }
+    .btn-secondary {
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #475569;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 12px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+      word-break: keep-all;
+    }
+    .btn-secondary:hover {
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    .btn-primary {
+      background-color: #2563eb;
+      border: 1px solid #2563eb;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 12px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color 0.15s ease;
+      word-break: keep-all;
+    }
+    .btn-primary:hover {
+      background-color: #1d4ed8;
+      border-color: #1d4ed8;
+    }
+    .status-card {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 16px;
+      margin-top: 16px;
+    }
+    .progress-outer {
+      width: 100%;
+      height: 10px;
+      background-color: #e2e8f0;
+      border-radius: 9999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .progress-inner {
+      height: 100%;
+      width: 0%;
+      background-color: #2563eb;
+      transition: width 0.2s ease, background-color 0.2s ease;
+    }
+    .progress-inner.danger {
+      background-color: #dc2626;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .stat-box {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+    .stat-title {
+      font-size: 11.5px;
+      color: #64748b;
+      margin-bottom: 4px;
+      font-weight: 600;
+      word-break: keep-all;
+    }
+    .stat-val {
+      font-size: 18px;
+      font-weight: 800;
+      color: #0f172a;
+      white-space: nowrap;
+    }
+    .stat-val.primary {
+      color: #2563eb;
+    }
+    .stat-val.danger {
+      color: #dc2626;
+    }
+    .stat-val.success {
+      color: #059669;
+    }
+    .warning-box {
+      display: none;
+      background-color: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 6px;
+      padding: 12px;
+      margin-top: 12px;
+      font-size: 13px;
+      color: #991b1b;
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+    .safe-box {
+      display: block;
+      background-color: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 6px;
+      padding: 12px;
+      margin-top: 12px;
+      font-size: 13px;
+      color: #166534;
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+    .toast-msg {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background-color: #0f172a;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 100;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      opacity: 0;
+      pointer-events: none;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+    }
+    .toast-msg.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+    .guide-card {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 24px;
+      margin-bottom: 24px;
+      min-width: 0;
+    }
+    .guide-card h2 {
+      font-size: 20px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+      word-break: keep-all;
+    }
+    .guide-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1e293b;
+      margin: 20px 0 10px 0;
+      letter-spacing: -0.01em;
+      word-break: keep-all;
+    }
+    .guide-card p {
+      font-size: 14px;
+      color: #334155;
+      line-height: 1.7;
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+    .table-container {
+      width: 100%;
+      overflow-x: hidden;
+      margin: 16px 0 24px 0;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+    }
+    .guide-table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+    .guide-table th {
+      background-color: #f8fafc;
+      color: #334155;
+      font-weight: 700;
+      padding: 10px 12px;
+      border-bottom: 1px solid #e2e8f0;
+      border-right: 1px solid #e2e8f0;
+    }
+    .guide-table th:last-child {
+      border-right: none;
+    }
+    .guide-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #e2e8f0;
+      border-right: 1px solid #e2e8f0;
+      color: #0f172a;
+      vertical-align: middle;
+      word-break: keep-all;
+    }
+    .guide-table td:last-child {
+      border-right: none;
+    }
+    .guide-table tr:last-child td {
+      border-bottom: none;
+    }
+    .sub-note {
+      font-size: 11.5px;
+      color: #64748b;
+      display: block;
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+    .faq-list {
+      margin-top: 16px;
+    }
+    .faq-item {
+      border-bottom: 1px solid #e2e8f0;
+      padding: 14px 0;
+    }
+    .faq-item:last-child {
+      border-bottom: none;
+    }
+    .faq-q {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+    .faq-a {
+      font-size: 13.5px;
+      color: #475569;
+      line-height: 1.65;
+      word-break: keep-all;
+    }
+    .footer {
+      border-top: 1px solid #e2e8f0;
+      padding: 24px 16px;
+      text-align: center;
+      font-size: 12.5px;
+      color: #64748b;
+      background-color: #ffffff;
+      width: 100%;
+    }
+    @media (max-width: 768px) {
+      .preset-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .main-textarea {
+        height: 200px;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-title {
+        font-size: 22px;
+      }
+      .card {
+        padding: 16px;
+      }
+      .guide-card {
+        padding: 16px;
+      }
+      .preset-btn {
+        padding: 8px 6px;
+        font-size: 12.5px;
+      }
+      .guide-table th, .guide-table td {
+        padding: 8px 6px;
+        font-size: 12.5px;
+      }
+      .stat-val {
+        font-size: 16px;
+      }
+    }
+  </style>
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon.png">
+</head>
+<body>
+
+  <header class="nav-header">
+    <div class="nav-inner">
+      <a href="/" class="nav-back">&larr; 베베그램 툴박스 홈</a>
+      <span class="nav-badge">Bebegram Toolbox</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <span class="category-tag">유틸·변환</span>
+      <h1 class="page-title">나이스 생기부 바이트 글자수 계산기</h1>
+      <p class="page-desc">한글 3바이트, 줄바꿈(엔터) 2바이트 규격을 적용한 교육행정정보시스템(NEIS) 맞춤형 실시간 생기부 바이트 계산 및 글자수 최적화 도구입니다.</p>
+    </div>
+
+    <section class="card">
+      <span class="section-label">생기부 항목 선택 (목표 바이트 자동 설정)</span>
+      <div class="preset-grid">
+        <button type="button" class="preset-btn active" data-byte="1500" data-name="교과·개인 세특">
+          교과·개인 세특
+          <span class="byte-sub">1,500 Byte (약 500자)</span>
+        </button>
+        <button type="button" class="preset-btn" data-byte="1500" data-name="자율·동아리활동">
+          자율·동아리활동
+          <span class="byte-sub">1,500 Byte (약 500자)</span>
+        </button>
+        <button type="button" class="preset-btn" data-byte="2100" data-name="진로활동">
+          진로활동
+          <span class="byte-sub">2,100 Byte (약 700자)</span>
+        </button>
+        <button type="button" class="preset-btn" data-byte="1500" data-name="행동특성 종합의견">
+          행특 및 종합의견
+          <span class="byte-sub">1,500 Byte (약 500자)</span>
+        </button>
+      </div>
+
+      <div class="target-bar">
+        <span class="target-title" id="currentPresetName">선택 항목: 교과·개인 세특</span>
+        <div class="target-value-box">
+          <span>목표 기준:</span>
+          <input type="number" id="targetByteInput" class="target-input" value="1500" min="10" max="10000" step="10">
+          <span>Byte</span>
+        </div>
+      </div>
+
+      <div class="textarea-wrapper">
+        <textarea id="mainText" class="main-textarea" placeholder="생기부 세특 또는 활동 내용을 여기에 입력하거나 붙여넣으세요. 입력 즉시 실시간 바이트와 글자수가 정밀 계산되며 자동 임시저장됩니다."></textarea>
+      </div>
+
+      <div class="tools-wrap">
+        <span class="section-label">바이트 다이어트 & 텍스트 정제 도구</span>
+        <div class="diet-btn-group">
+          <button type="button" class="diet-btn" id="btnCompressSpaces">연속 공백 1칸 압축</button>
+          <button type="button" class="diet-btn" id="btnEnterToSpace">줄바꿈을 공백으로 변환 (1Byte 절약)</button>
+          <button type="button" class="diet-btn" id="btnNormalizeSymbols">3바이트 특수기호 일반화</button>
+          <button type="button" class="diet-btn" id="btnTrimOuter">양쪽 끝 불필요 여백 제거</button>
+        </div>
+      </div>
+
+      <div class="main-actions-grid">
+        <button type="button" class="btn-secondary" id="btnReset">초기화</button>
+        <button type="button" class="btn-primary" id="btnCopyText">정리된 텍스트 전체 복사</button>
+      </div>
+
+      <div class="status-card">
+        <div class="progress-outer">
+          <div class="progress-inner" id="progressBar"></div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-title">현재 바이트 / 목표</div>
+            <div class="stat-val primary" id="byteCurrentDisplay">0 / 1,500 B</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-title">남은 / 초과 바이트</div>
+            <div class="stat-val success" id="byteRemainDisplay">1,500 B</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-title">글자수 (공백 포함)</div>
+            <div class="stat-val" id="charWithSpacesDisplay">0 자</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-title">글자수 (공백 제외)</div>
+            <div class="stat-val" id="charNoSpacesDisplay">0 자</div>
+          </div>
+        </div>
+
+        <div id="safeStatusBox" class="safe-box">
+          현재 입력된 분량은 설정된 나이스 목표 바이트 규격 이내이며 안전하게 등록 가능합니다.
+        </div>
+        <div id="dangerStatusBox" class="warning-box">
+          목표 용량을 초과하였습니다. 나이스 입력 오류를 방지하기 위해 텍스트를 줄여주세요.
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-card">
+      <h2>생기부 나이스 바이트 계산 원리와 글자수 기준 안내</h2>
+      <p>
+        초등학교, 중학교, 고등학교 학교생활기록부는 교육부의 교육행정정보시스템(NEIS, 나이스)에 입력되어 관리됩니다. 포털 검색기나 일반 워드프로세서의 단순 글자수와 달리, 나이스 시스템은 문자 인코딩(UTF-8)을 기준으로 정밀한 바이트 단위를 산출합니다. 분량 한도를 초과하면 나이스 창에서 저장이 거부되거나 내용이 강제로 잘리는 문제가 발생하므로 기재 기준을 명확히 숙지하는 것이 필수적입니다.
+      </p>
+
+      <h3>항목별 나이스 바이트 기재 한도 기준표</h3>
+      <div class="table-container">
+        <table class="guide-table">
+          <colgroup>
+            <col style="width: 32%;">
+            <col style="width: 28%;">
+            <col style="width: 40%;">
+          </colgroup>
+          <thead>
+            <tr>
+              <th>기재 영역</th>
+              <th>제한 바이트</th>
+              <th>권장 분량 (한글 기준)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>과목별 세부능력 및 특기사항</td>
+              <td>1,500 Byte</td>
+              <td>약 500자<br><span class="sub-note">과목당 기준, 방과후 미반영</span></td>
+            </tr>
+            <tr>
+              <td>개인별 세부능력 및 특기사항</td>
+              <td>1,500 Byte</td>
+              <td>약 500자<br><span class="sub-note">연간 1인당 배정 분량</span></td>
+            </tr>
+            <tr>
+              <td>자율활동</td>
+              <td>1,500 Byte</td>
+              <td>약 500자<br><span class="sub-note">학년당 연간 기재 한도</span></td>
+            </tr>
+            <tr>
+              <td>동아리활동</td>
+              <td>1,500 Byte</td>
+              <td>약 500자<br><span class="sub-note">정규 동아리 기준</span></td>
+            </tr>
+            <tr>
+              <td>진로활동</td>
+              <td>2,100 Byte</td>
+              <td>약 700자<br><span class="sub-note">창의적 체험활동 중 최대</span></td>
+            </tr>
+            <tr>
+              <td>행동특성 및 종합의견</td>
+              <td>1,500 Byte</td>
+              <td>약 500자<br><span class="sub-note">담임교사 추천서 성격</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>나이스 바이트 산출 공식 및 세부 계산 원칙</h3>
+      <p>
+        나이스 시스템의 바이트 계산은 유니코드 표준 UTF-8 바이트 규칙과 운영체제 줄바꿈 규격을 따릅니다.
+      </p>
+      <div class="table-container">
+        <table class="guide-table">
+          <colgroup>
+            <col style="width: 25%;">
+            <col style="width: 20%;">
+            <col style="width: 55%;">
+          </colgroup>
+          <thead>
+            <tr>
+              <th>문자 유형</th>
+              <th>소모 바이트</th>
+              <th>상세 예시 및 주의사항</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>한글 완성형</td>
+              <td>3 Byte</td>
+              <td>가~힣, ㄳ 등 모든 한글 1음절당 3바이트 소모</td>
+            </tr>
+            <tr>
+              <td>영문 및 숫자</td>
+              <td>1 Byte</td>
+              <td>A~Z, a~z, 0~9 반각 문자</td>
+            </tr>
+            <tr>
+              <td>일반 공백 (띄어쓰기)</td>
+              <td>1 Byte</td>
+              <td>기본 스페이스바 공백 1칸</td>
+            </tr>
+            <tr>
+              <td>줄바꿈 (Enter)</td>
+              <td>2 Byte</td>
+              <td>윈도우 CR LF 규격으로 인해 개행 1회당 2바이트 계산</td>
+            </tr>
+            <tr>
+              <td>특수 기호</td>
+              <td>1~3 Byte</td>
+              <td>반각 따옴표, 쉼표, 마침표는 1바이트 / 가운뎃점(&middot;), 둥근따옴표(&ldquo;&rdquo;)는 3바이트</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>바이트 절약 및 세특 분량 최적화 팁</h3>
+      <p>
+        1. 줄바꿈을 공백으로 전환: 줄바꿈 1개는 2바이트를 소비하지만, 띄어쓰기는 1바이트만 소비합니다. 문맥을 해치지 않는 범위에서 줄바꿈을 공백으로 바꾸면 문장당 1바이트를 절약할 수 있습니다.<br>
+        2. 특수문자 다이어트: 워드나 한글 프로그램에서 자동 변환되는 곡선형 큰따옴표(&ldquo;&rdquo;)와 가운뎃점(&middot;)은 각각 3바이트를 차지합니다. 이를 일반 직선 따옴표(&quot;)나 쉼표(,), 슬래시(/) 등 1바이트 반각 기호로 치환하면 중요한 설명 문장을 1~2글자 더 넣을 수 있습니다.<br>
+        3. 중복 공백 제거: 편집 과정에서 우발적으로 들어간 연속 공백(스페이스 2칸 이상)을 1칸으로 정리하여 불필요한 바이트 낭비를 막을 수 있습니다.
+      </p>
+
+      <h2>자주 묻는 질문 (FAQ)</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-q">Q. 학생 및 학부모가 나이스 생기부 조회를 통해 바이트를 직접 확인할 수 있나요?</div>
+          <div class="faq-a">정부24 또는 나이스 대국민서비스(학부모/학생 서비스)를 통해 학교생활기록부 열람 및 발급이 가능합니다. 다만 열람용 PDF 문서에는 총 글자수나 바이트가 수치로 표기되지 않으므로, 본 계산기 도구에 내용을 복사하여 입력하면 현재 기재된 바이트와 공백 포함/제외 글자수를 정확히 파악할 수 있습니다.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Q. 고등학교 3학년 1학기 수시 원서 접수 시 세특 바이트 제한을 넘기면 어떻게 되나요?</div>
+          <div class="faq-a">교무업무 시스템상 제한 바이트를 1바이트라도 초과하면 전산 저장이 실행되지 않습니다. 따라서 교사는 규격 한도 내로 문장을 편집해야 합니다. 수시 학생부종합전형 평가 시 한도가 꽉 찬 완성도 높은 세특을 구성하려면 바이트 한도에 근접하게 맞추되 절대 넘치지 않도록 관리해야 합니다.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Q. 중학교 생기부와 고등학교 생기부의 바이트 규격에 차이가 있나요?</div>
+          <div class="faq-a">기본적인 나이스 시스템의 바이트 계산 로직(한글 3바이트, 공백 1바이트, 엔터 2바이트)은 초등학교, 중학교, 고등학교 모두 동일합니다. 세부 기재 항목별 글자수 한도 역시 현행 학교생활기록부 기재요령 표준 규격에 따라 동일하게 적용됩니다.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Q. 일반 포털 글자수 계산기와 나이스 바이트 계산기의 결과가 다른 이유는 무엇인가요?</div>
+          <div class="faq-a">일반 포털 계산기는 한글을 2바이트(EUC-KR 기준)로 계산하는 경우가 많습니다. 반면 나이스 시스템은 웹 국제 표준인 UTF-8 체계를 채택하여 한글 1자를 3바이트로 처리합니다. 또한 엔터 줄바꿈 역시 일반 에디터와 달리 2바이트로 계산되므로, 반드시 나이스 전용 바이트 계산기를 사용해야 입력 오류를 방지할 수 있습니다.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Q. 작성 중인 글이 브라우저를 닫아도 안전하게 유지되나요?</div>
+          <div class="faq-a">본 계산기는 사용자의 텍스트를 웹 브라우저의 안전한 로컬 저장소(localStorage)에 실시간으로 보관합니다. 외부 서버로 텍스트를 전송하지 않아 개인정보 유출 위험이 없으며, 페이지를 새로고침하거나 실수로 창을 닫아도 이전 작성 내용이 즉시 복원됩니다.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- BBG_FOOTER_START -->
+<style id="bbg-footer-style">
+  .bbg-site-footer {
+    margin-top: 48px !important;
+    padding: 28px 16px 36px !important;
+    background: transparent !important;
+    border-top: 1px solid #e2e8f0 !important;
+    color: #64748b !important;
+    text-align: center !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Malgun Gothic", sans-serif !important;
+    font-size: 13px !important;
+    line-height: 1.6 !important;
+    box-shadow: none !important;
+  }
+  .bbg-site-footer .bbg-footer-inner {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .bbg-site-footer .bbg-footer-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    margin-bottom: 10px;
+  }
+  .bbg-site-footer .bbg-footer-links a {
+    color: #475569 !important;
+    text-decoration: none !important;
+    font-weight: 500 !important;
+    font-size: 13.5px !important;
+  }
+  .bbg-site-footer .bbg-footer-links a.bbg-privacy-link {
+    color: #0f172a !important;
+    font-weight: 600 !important;
+  }
+  .bbg-site-footer .bbg-footer-links a:hover {
+    color: #2563eb !important;
+    text-decoration: underline !important;
+  }
+  .bbg-site-footer .bbg-footer-divider {
+    color: #cbd5e1 !important;
+    font-size: 12px !important;
+    user-select: none;
+  }
+  .bbg-site-footer .bbg-footer-notice {
+    margin: 0 0 4px 0 !important;
+    color: #64748b !important;
+    font-size: 12.5px !important;
+  }
+  .bbg-site-footer .bbg-footer-copy {
+    margin: 0 !important;
+    color: #94a3b8 !important;
+    font-size: 12px !important;
+  }
+</style>
+<footer class="bbg-site-footer">
+  <div class="bbg-footer-inner">
+    <nav class="bbg-footer-links" aria-label="사이트 하단 메뉴">
+      <a href="/">베베그램 툴박스 홈</a>
+      <span class="bbg-footer-divider">|</span>
+      <a href="/privacy.html" class="bbg-privacy-link">개인정보처리방침</a>
+      <span class="bbg-footer-divider">|</span>
+      <a href="/terms.html">이용약관</a>
+    </nav>
+    <p class="bbg-footer-notice">본 사이트에서 제공하는 계산 및 시뮬레이션 결과는 참고용이며 법적 효력을 갖지 않습니다.</p>
+    <p class="bbg-footer-copy">&copy; Bebegram Toolbox. All rights reserved.</p>
+  </div>
+</footer>
+<!-- BBG_FOOTER_END -->
+
+  <div id="toast" class="toast-msg"></div>
+
+  <script>
+    (function() {
+      const STORAGE_KEY_TEXT = 'neis_calc_text';
+      const STORAGE_KEY_TARGET = 'neis_calc_target';
+      const STORAGE_KEY_PRESET = 'neis_calc_preset_name';
+
+      const mainText = document.getElementById('mainText');
+      const targetByteInput = document.getElementById('targetByteInput');
+      const currentPresetName = document.getElementById('currentPresetName');
+      const presetBtns = document.querySelectorAll('.preset-btn');
+
+      const progressBar = document.getElementById('progressBar');
+      const byteCurrentDisplay = document.getElementById('byteCurrentDisplay');
+      const byteRemainDisplay = document.getElementById('byteRemainDisplay');
+      const charWithSpacesDisplay = document.getElementById('charWithSpacesDisplay');
+      const charNoSpacesDisplay = document.getElementById('charNoSpacesDisplay');
+      const safeStatusBox = document.getElementById('safeStatusBox');
+      const dangerStatusBox = document.getElementById('dangerStatusBox');
+      const toast = document.getElementById('toast');
+
+      const btnCompressSpaces = document.getElementById('btnCompressSpaces');
+      const btnEnterToSpace = document.getElementById('btnEnterToSpace');
+      const btnNormalizeSymbols = document.getElementById('btnNormalizeSymbols');
+      const btnTrimOuter = document.getElementById('btnTrimOuter');
+      const btnReset = document.getElementById('btnReset');
+      const btnCopyText = document.getElementById('btnCopyText');
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add('show');
+        setTimeout(function() {
+          toast.classList.remove('show');
+        }, 2200);
+      }
+
+      function calculateNeisBytes(str) {
+        let bytes = 0;
+        for (let i = 0; i < str.length; i++) {
+          const char = str[i];
+          const code = str.charCodeAt(i);
+
+          if (char === '\r') {
+            continue;
+          } else if (char === '\n') {
+            bytes += 2;
+          } else if (code <= 0x007f) {
+            bytes += 1;
+          } else if (code <= 0x07ff) {
+            bytes += 2;
+          } else if (code >= 0xd800 && code <= 0xdbff) {
+            bytes += 4;
+            i++;
+          } else {
+            bytes += 3;
+          }
+        }
+        return bytes;
+      }
+
+      function updateCalculation() {
+        const text = mainText.value;
+        const targetByte = parseInt(targetByteInput.value, 10) || 1500;
+        const currentBytes = calculateNeisBytes(text);
+        const charCountWith = text.length;
+        const charCountNo = text.replace(/\s/g, '').length;
+
+        const remain = targetByte - currentBytes;
+        const percent = targetByte > 0 ? Math.min(Math.round((currentBytes / targetByte) * 100), 100) : 0;
+
+        progressBar.style.width = percent + '%';
+        byteCurrentDisplay.textContent = currentBytes.toLocaleString() + ' / ' + targetByte.toLocaleString() + ' B';
+        charWithSpacesDisplay.textContent = charCountWith.toLocaleString() + ' 자';
+        charNoSpacesDisplay.textContent = charCountNo.toLocaleString() + ' 자';
+
+        if (remain >= 0) {
+          progressBar.classList.remove('danger');
+          byteRemainDisplay.classList.remove('danger');
+          byteRemainDisplay.classList.add('success');
+          byteRemainDisplay.textContent = remain.toLocaleString() + ' B 여유';
+          safeStatusBox.style.display = 'block';
+          dangerStatusBox.style.display = 'none';
+        } else {
+          const excess = Math.abs(remain);
+          const hangulApprox = Math.ceil(excess / 3);
+          progressBar.classList.add('danger');
+          byteRemainDisplay.classList.remove('success');
+          byteRemainDisplay.classList.add('danger');
+          byteRemainDisplay.textContent = excess.toLocaleString() + ' B 초과';
+          safeStatusBox.style.display = 'none';
+          dangerStatusBox.style.display = 'block';
+          dangerStatusBox.textContent = '목표 용량을 ' + excess.toLocaleString() + ' Byte 초과하였습니다. 한글 기준 약 ' + hangulApprox + '자 분량을 줄이셔야 정상 입력이 가능합니다.';
+        }
+
+        try {
+          localStorage.setItem(STORAGE_KEY_TEXT, text);
+          localStorage.setItem(STORAGE_KEY_TARGET, targetByte);
+        } catch (e) {}
+      }
+
+      presetBtns.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          presetBtns.forEach(function(b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+
+          const byteVal = btn.getAttribute('data-byte');
+          const nameVal = btn.getAttribute('data-name');
+
+          targetByteInput.value = byteVal;
+          currentPresetName.textContent = '선택 항목: ' + nameVal;
+          try {
+            localStorage.setItem(STORAGE_KEY_PRESET, nameVal);
+          } catch (e) {}
+          updateCalculation();
+        });
+      });
+
+      targetByteInput.addEventListener('input', function() {
+        presetBtns.forEach(function(b) {
+          if (b.getAttribute('data-byte') === targetByteInput.value) {
+            b.classList.add('active');
+            currentPresetName.textContent = '선택 항목: ' + b.getAttribute('data-name');
+          } else {
+            b.classList.remove('active');
+          }
+        });
+        updateCalculation();
+      });
+
+      mainText.addEventListener('input', updateCalculation);
+
+      btnCompressSpaces.addEventListener('click', function() {
+        const original = mainText.value;
+        const modified = original.replace(/[ \t]+/g, ' ');
+        if (original === modified) {
+          showToast('연속 공백이 없습니다.');
+          return;
+        }
+        mainText.value = modified;
+        updateCalculation();
+        showToast('연속 공백을 1칸으로 정리했습니다.');
+      });
+
+      btnEnterToSpace.addEventListener('click', function() {
+        const original = mainText.value;
+        const modified = original.replace(/\r?\n+/g, ' ');
+        if (original === modified) {
+          showToast('변환할 줄바꿈이 없습니다.');
+          return;
+        }
+        mainText.value = modified;
+        updateCalculation();
+        showToast('줄바꿈을 공백으로 변환하여 바이트를 절약했습니다.');
+      });
+
+      btnNormalizeSymbols.addEventListener('click', function() {
+        const original = mainText.value;
+        let modified = original
+          .replace(/[\u2018\u2019\u201A\u201B]/g, "'")
+          .replace(/[\u201C\u201D\u201E\u201F]/g, '"')
+          .replace(/[\u00B7\u2219\u2022]/g, ',')
+          .replace(/[\u2013\u2014]/g, '-')
+          .replace(/\u2026/g, '...');
+
+        if (original === modified) {
+          showToast('변환할 3바이트 특수기호가 없습니다.');
+          return;
+        }
+        mainText.value = modified;
+        updateCalculation();
+        showToast('특수문자를 1바이트 일반 기호로 치환했습니다.');
+      });
+
+      btnTrimOuter.addEventListener('click', function() {
+        const original = mainText.value;
+        const modified = original.trim();
+        if (original === modified) {
+          showToast('양쪽 끝에 여백이 없습니다.');
+          return;
+        }
+        mainText.value = modified;
+        updateCalculation();
+        showToast('앞뒤 불필요 여백을 제거했습니다.');
+      });
+
+      btnReset.addEventListener('click', function() {
+        if (!mainText.value.trim()) {
+          showToast('이미 입력란이 비어 있습니다.');
+          return;
+        }
+        if (confirm('입력된 모든 내용이 지워집니다. 초기화하시겠습니까?')) {
+          mainText.value = '';
+          updateCalculation();
+          showToast('내용이 초기화되었습니다.');
+        }
+      });
+
+      btnCopyText.addEventListener('click', function() {
+        const text = mainText.value;
+        if (!text) {
+          showToast('복사할 텍스트가 없습니다.');
+          return;
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function() {
+            showToast('텍스트가 클립보드에 복사되었습니다.');
+          }).catch(function() {
+            fallbackCopy(text);
+          });
+        } else {
+          fallbackCopy(text);
+        }
+      });
+
+      function fallbackCopy(text) {
+        const tempTextarea = document.createElement('textarea');
+        tempTextarea.value = text;
+        tempTextarea.style.position = 'fixed';
+        tempTextarea.style.left = '-9999px';
+        document.body.appendChild(tempTextarea);
+        tempTextarea.select();
+        try {
+          document.execCommand('copy');
+          showToast('텍스트가 클립보드에 복사되었습니다.');
+        } catch (err) {
+          showToast('복사 기능을 지원하지 않는 환경입니다.');
+        }
+        document.body.removeChild(tempTextarea);
+      }
+
+      window.addEventListener('DOMContentLoaded', function() {
+        try {
+          const savedText = localStorage.getItem(STORAGE_KEY_TEXT);
+          const savedTarget = localStorage.getItem(STORAGE_KEY_TARGET);
+          const savedPreset = localStorage.getItem(STORAGE_KEY_PRESET);
+
+          if (savedTarget) {
+            targetByteInput.value = savedTarget;
+          }
+          if (savedPreset) {
+            currentPresetName.textContent = '선택 항목: ' + savedPreset;
+            presetBtns.forEach(function(b) {
+              if (b.getAttribute('data-name') === savedPreset) {
+                b.classList.add('active');
+              } else {
+                b.classList.remove('active');
+              }
+            });
+          }
+          if (savedText) {
+            mainText.value = savedText;
+          }
+        } catch (e) {}
+        updateCalculation();
+      });
+    })();
+  </script>
+</body>
+</html>
