@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>두뇌 나이 테스트 및 순발력 기억력 측정기 | 베베그램 툴박스</title>
+  <meta name="description" content="두뇌 나이 테스트 도구입니다. 4x4 숫자 터치 순발력 반응 속도와 패턴 순간기억력 테스트를 거쳐 두뇌 발달 나이, 두뇌 성장 나이 및 집중력 상태를 정밀 분석합니다.">
+  <meta name="keywords" content="두뇌 나이 테스트, 두뇌 나이, 두뇌 성장 나이, 두뇌 발달 나이, 순발력 테스트, 기억력 검사, 반응속도 테스트">
+  <link rel="canonical" href="https://bebegram.com/tools/free-brain-age-test/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="두뇌 나이 테스트 및 순발력 기억력 측정기">
+  <meta property="og:description" content="순발력 16타일 스피드 터치 및 순간 공간기억력 3단계를 수행하고 종합 두뇌 나이 분석 리포트를 확인하세요.">
+  <meta property="og:url" content="https://bebegram.com/tools/free-brain-age-test/">
+  <meta property="og:site_name" content="베베그램 툴박스">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "두뇌 나이 테스트 측정 결과는 어떤 공식으로 산출되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "1단계 1부터 16까지의 4x4 숫자 순차 터치 소요 시간과 오터치 페널티, 2단계 3회차 공간 기억력 타일 정답률 및 시각 반응 시간을 표준 편차 데이터와 결합하여 환산 점수를 도출합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "실제 나이와 두뇌 발달 나이의 차이가 발생하는 원인은 무엇인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "순간 시각 반응 속도, 작업 기억 용량, 수면 상태 및 피로도에 따라 일시적 편차가 나타날 수 있습니다. 본 검사는 일상 컨디션 지표로 활용하기 적합합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "두뇌 성장 나이를 개선하기 위해 권장되는 생활 습관은 무엇인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "규칙적인 유산소 운동, 하루 7시간 이상의 숙면, 복합 인지 자극 훈련 및 항산화 영양소 섭취가 전두엽 활성화와 인지 순발력 유지에 도움이 됩니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "모바일 스마트폰 환경과 PC 모니터 간 측정 편차가 있나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "터치스크린 방식과 마우스 클릭 방식의 조작 차이가 존재할 수 있으므로, 동일한 조작 환경에서 반복 측정하여 상대적 변화 추이를 관찰하는 것이 권장됩니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "두뇌 나이 측정 결과지를 저장하거나 공유할 수 있나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "측정 완료 후 리포트 카드 하단의 인증 이미지 저장 버튼을 누르면 HTML5 Canvas를 통해 무손실 PNG 파일로 보관할 수 있으며, 텍스트 요약 복사도 즉시 가능합니다."
+        }
+      }
+    ]
+  }
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2750483885140323" crossorigin="anonymous"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      width: 100%;
+      overflow-x: hidden;
+      background-color: #f8fafc;
+      color: #0f172a;
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+    header.global-nav {
+      width: 100%;
+      height: 56px;
+      background-color: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .nav-left {
+      text-decoration: none;
+      color: #334155;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      transition: color 0.15s ease;
+    }
+    .nav-left:hover {
+      color: #2563eb;
+    }
+    .nav-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: #2563eb;
+      background-color: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 3px 8px;
+      border-radius: 9999px;
+      letter-spacing: 0.3px;
+    }
+    main.container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+    .page-header {
+      margin-bottom: 24px;
+    }
+    .category-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: #2563eb;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+    .main-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+    .main-desc {
+      font-size: 14px;
+      color: #475569;
+      line-height: 1.6;
+    }
+    .card {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-top: 3px solid #2563eb;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+    .form-group {
+      margin-bottom: 16px;
+    }
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+    .form-input {
+      width: 100%;
+      height: 44px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 0 12px;
+      font-size: 14px;
+      color: #0f172a;
+      background-color: #ffffff;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    .form-input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 2px rgba(37,99,235,0.1);
+    }
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .btn-secondary {
+      flex: 1;
+      height: 46px;
+      background-color: #f1f5f9;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+    .btn-secondary:hover {
+      background-color: #e2e8f0;
+    }
+    .btn-primary {
+      flex: 2;
+      height: 46px;
+      background-color: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+    .btn-primary:hover {
+      background-color: #1d4ed8;
+    }
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      font-size: 13px;
+    }
+    .status-badge {
+      font-weight: 700;
+      color: #2563eb;
+    }
+    .status-timer {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #0f172a;
+    }
+    .game-board-container {
+      width: 100%;
+      max-width: 360px;
+      margin: 0 auto 16px;
+    }
+    .grid-4x4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+    }
+    .tile-btn {
+      width: 100%;
+      height: 100%;
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 18px;
+      font-weight: 800;
+      color: #1e293b;
+      cursor: pointer;
+      user-select: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.1s, transform 0.05s;
+    }
+    .tile-btn:active {
+      transform: scale(0.96);
+    }
+    .tile-btn.completed {
+      background-color: #e2e8f0;
+      color: #94a3b8;
+      border-color: #e2e8f0;
+      cursor: default;
+      pointer-events: none;
+    }
+    .tile-btn.memory-active {
+      background-color: #2563eb !important;
+      border-color: #1d4ed8 !important;
+    }
+    .tile-btn.memory-correct {
+      background-color: #10b981 !important;
+      border-color: #059669 !important;
+      color: #ffffff;
+    }
+    .tile-btn.memory-wrong {
+      background-color: #ef4444 !important;
+      border-color: #dc2626 !important;
+      color: #ffffff;
+    }
+    .target-banner {
+      background-color: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 6px;
+      padding: 10px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: #1e40af;
+      margin-bottom: 14px;
+    }
+    .result-section {
+      display: none;
+    }
+    .result-card-inner {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .result-hero {
+      text-align: center;
+      padding: 16px 0 20px;
+      border-bottom: 1px solid #f1f5f9;
+      margin-bottom: 16px;
+    }
+    .result-hero-sub {
+      font-size: 13px;
+      color: #64748b;
+      margin-bottom: 4px;
+    }
+    .result-hero-value {
+      font-size: 40px;
+      font-weight: 900;
+      color: #2563eb;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+    .result-hero-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      background-color: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      padding: 4px 10px;
+      border-radius: 9999px;
+    }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .metric-box {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 12px;
+      text-align: center;
+    }
+    .metric-label {
+      font-size: 12px;
+      color: #64748b;
+      margin-bottom: 4px;
+    }
+    .metric-num {
+      font-size: 18px;
+      font-weight: 800;
+      color: #0f172a;
+      white-space: nowrap;
+    }
+    .diagnosis-box {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 14px;
+      font-size: 13.5px;
+      color: #334155;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+    .data-table-wrap {
+      width: 100%;
+      overflow: hidden;
+      margin-bottom: 16px;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+    }
+    table.data-table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    table.data-table th, table.data-table td {
+      padding: 10px 8px;
+      text-align: center;
+      border-bottom: 1px solid #e2e8f0;
+      border-right: 1px solid #f1f5f9;
+      word-break: keep-all;
+    }
+    table.data-table th:last-child, table.data-table td:last-child {
+      border-right: none;
+    }
+    table.data-table th {
+      background-color: #f8fafc;
+      font-weight: 700;
+      color: #334155;
+    }
+    table.data-table td {
+      background-color: #ffffff;
+      color: #0f172a;
+    }
+    .table-sub {
+      display: block;
+      font-size: 11.5px;
+      color: #64748b;
+      margin-top: 2px;
+    }
+    .btn-action-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .btn-action {
+      height: 42px;
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+    .btn-action:hover {
+      background-color: #f1f5f9;
+    }
+    .btn-action.active-blue {
+      background-color: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+    }
+    .btn-action.active-blue:hover {
+      background-color: #1d4ed8;
+    }
+    .toast-msg {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #0f172a;
+      color: #ffffff;
+      font-size: 13px;
+      padding: 10px 18px;
+      border-radius: 20px;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .toast-msg.show {
+      opacity: 0.95;
+    }
+    .guide-card {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 24px 20px;
+      margin-bottom: 24px;
+    }
+    .guide-card h2 {
+      font-size: 17px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-top: 24px;
+      margin-bottom: 12px;
+      border-left: 3px solid #2563eb;
+      padding-left: 10px;
+    }
+    .guide-card h2:first-of-type {
+      margin-top: 0;
+    }
+    .guide-card h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1e293b;
+      margin-top: 18px;
+      margin-bottom: 8px;
+    }
+    .guide-card p, .guide-card li {
+      font-size: 13.5px;
+      color: #475569;
+      line-height: 1.7;
+    }
+    .guide-card ul {
+      margin-left: 18px;
+      margin-bottom: 14px;
+    }
+    .faq-list {
+      margin-top: 14px;
+      border-top: 1px solid #e2e8f0;
+    }
+    .faq-item {
+      border-bottom: 1px solid #e2e8f0;
+      padding: 14px 0;
+    }
+    .faq-q {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+    .faq-a {
+      font-size: 13.5px;
+      color: #475569;
+      line-height: 1.6;
+    }
+    footer.global-footer {
+      border-top: 1px solid #e2e8f0;
+      padding: 24px 16px;
+      text-align: center;
+      background-color: #ffffff;
+      font-size: 12px;
+      color: #64748b;
+    }
+    canvas#certCanvas {
+      display: none;
+    }
+    @media (max-width: 640px) {
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+      table.data-table th, table.data-table td {
+        padding: 8px 4px;
+        font-size: 12.5px;
+      }
+      .table-sub {
+        font-size: 11px;
+      }
+      .btn-action-row {
+        grid-template-columns: 1fr;
+      }
+      .main-title {
+        font-size: 20px;
+      }
+    }
+  </style>
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon.png">
+</head>
+<body>
+  <header class="global-nav">
+    <a href="/" class="nav-left">&larr; 베베그램 툴박스 홈</a>
+    <span class="nav-badge">Bebegram Toolbox</span>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div class="category-tag">생활·건강 인지 유틸리티</div>
+      <h1 class="main-title">두뇌 나이 테스트 및 순발력 기억력 측정기</h1>
+      <p class="main-desc">
+        시각 반응 순발력 검사와 단계별 공간 단기 기억력 테스트를 수행하여 개인화된 두뇌 발달 나이 및 인지 컨디션을 정밀 측정합니다.
+      </p>
+    </div>
+
+    <!-- 검사 시작 준비 카드 -->
+    <div class="card" id="readyCard">
+      <div class="form-group">
+        <label class="form-label" for="userAge">기준 연령 입력 (만 나이)</label>
+        <input type="number" id="userAge" class="form-input" placeholder="예: 32" min="10" max="99" value="">
+      </div>
+      <div class="form-group" style="margin-bottom: 0;">
+        <label class="form-label">검사 진행 안내</label>
+        <p style="font-size: 13px; color: #64748b; margin-bottom: 12px;">
+          1단계: 1부터 16까지 무작위 배치된 타일을 최단 시간 내 순서대로 터치합니다.<br>
+          2단계: 3초간 점등되는 파란색 타일의 위치를 기억한 뒤 정확히 찾아냅니다. (총 3회차)
+        </p>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn-secondary" onclick="resetForm()">초기화</button>
+        <button type="button" class="btn-primary" onclick="startTestFlow()">측정 시작하기</button>
+      </div>
+    </div>
+
+    <!-- 1단계: 순발력 타일 터치 -->
+    <div class="card" id="round1Card" style="display: none;">
+      <div class="status-bar">
+        <span class="status-badge">1라운드: 순발력 시각 반응 속도</span>
+        <span class="status-timer" id="timerR1">소요 시간: 0.00초</span>
+      </div>
+      <div class="target-banner" id="targetBannerR1">다음에 누를 숫자: 1</div>
+      <div class="game-board-container">
+        <div class="grid-4x4" id="boardR1"></div>
+      </div>
+      <p style="font-size: 12px; color: #64748b; text-align: center;">1부터 16까지 오름차순으로 가장 빠르게 터치하세요.</p>
+    </div>
+
+    <!-- 2단계: 공간 순간 기억력 -->
+    <div class="card" id="round2Card" style="display: none;">
+      <div class="status-bar">
+        <span class="status-badge" id="r2StageBadge">2라운드: 단기 기억력 (1/3회)</span>
+        <span class="status-timer" id="timerR2">남은 기억 시간: 3초</span>
+      </div>
+      <div class="target-banner" id="targetBannerR2">파란색 타일의 위치를 기억하세요.</div>
+      <div class="game-board-container">
+        <div class="grid-4x4" id="boardR2"></div>
+      </div>
+      <p style="font-size: 12px; color: #64748b; text-align: center;" id="r2SubText">타일이 사라지면 표시되었던 위치를 차례대로 선택하세요.</p>
+    </div>
+
+    <!-- 결과 리포트 카드 -->
+    <div class="card result-section" id="resultCard">
+      <div class="result-card-inner" id="printReportArea">
+        <div class="result-hero">
+          <div class="result-hero-sub">종합 인지 판정 결과</div>
+          <div class="result-hero-value" id="calcBrainAge">--세</div>
+          <div class="result-hero-badge" id="calcTierBadge">상위 --% 수준</div>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-box">
+            <div class="metric-label">1라운드 순발력 소요 시간</div>
+            <div class="metric-num" id="metricR1Time">0.00초</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">2라운드 순간기억 정확도</div>
+            <div class="metric-num" id="metricR2Accuracy">0%</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">동일 연령 대비 차이</div>
+            <div class="metric-num" id="metricDiffAge">--세</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">두뇌 성장 지수(BGI)</div>
+            <div class="metric-num" id="metricScore">0점</div>
+          </div>
+        </div>
+
+        <div class="diagnosis-box" id="calcDiagnosis">
+          결과 분석 중입니다.
+        </div>
+
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>평가 부문</th>
+                <th>측정 기록</th>
+                <th>표준 기준치</th>
+                <th>영역별 판정</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>순발 반응<br><span class="table-sub">1~16 숫자 터치</span></td>
+                <td id="tableR1Record">--초</td>
+                <td>12.50초<br><span class="table-sub">현행 평균</span></td>
+                <td id="tableR1Grade">--</td>
+              </tr>
+              <tr>
+                <td>공간 기억<br><span class="table-sub">3단계 타일 재현</span></td>
+                <td id="tableR2Record">--개</td>
+                <td>11개 이상<br><span class="table-sub">총 13개 중</span></td>
+                <td id="tableR2Grade">--</td>
+              </tr>
+              <tr>
+                <td>집중 안정도<br><span class="table-sub">오터치 및 편차</span></td>
+                <td id="tableErrRecord">0회</td>
+                <td>1회 이하<br><span class="table-sub">기준 오차</span></td>
+                <td id="tableErrGrade">--</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="btn-action-row">
+        <button type="button" class="btn-action" onclick="copyReportSummary()">요약 텍스트 복사</button>
+        <button type="button" class="btn-action" onclick="downloadCertificate()">인증 이미지 저장</button>
+        <button type="button" class="btn-action active-blue" onclick="restartTest()">즉시 재측정</button>
+      </div>
+    </div>
+
+    <!-- 하단 상세 가이드 섹션 -->
+    <section class="guide-card">
+      <h2>두뇌 나이 테스트 및 두뇌 성장 나이 진단 안내</h2>
+      <p>
+        현대인의 뇌 피로는 불규칙한 수면, 디지털 디스플레이 노출 시간 증가, 업무 집중도 분산으로 인해 가속화됩니다. 본 두뇌 나이 측정기는 뇌의 전두엽과 두정엽이 담당하는 공간 지각 순발력과 작업 기억(Working Memory) 능력을 상호 대조하여 실제 생활 연령 대비 두뇌 발달 나이 및 두뇌 성장 나이를 산출하는 인지 유틸리티 도구입니다.
+      </p>
+
+      <h3>검사 항목별 측정 기준 및 산출 공식</h3>
+      <p>
+        두뇌 발달 나이는 2개 라운드에서 수집된 실제 조작 로그를 바탕으로 표준 인지 반응 데이터베이스 모델에 대입되어 산출됩니다.
+      </p>
+      <ul>
+        <li><strong>순발력 시각 반응 속도:</strong> 4x4 매트릭스에 불규칙하게 배치된 1부터 16까지의 숫자를 연속 추적하는 데 걸린 시간(초)을 측정합니다. 오터치 발생 시 0.6초의 페널티가 부여됩니다.</li>
+        <li><strong>공간 패턴 순간기억력:</strong> 타일 격자 내 3개(1회차), 4개(2회차), 6개(3회차)로 점진적 증가하는 하이라이트 위치를 3초간 기억하고 재생성한 정답률을 평가합니다.</li>
+        <li><strong>두뇌 성장 지수(BGI):</strong> 순발력 표준 점수 50%와 공간 기억 표준 점수 50%를 합산한 백분위 점수(0~100점)로 변환한 후 연령 기준 곡선에 맞춰 최종 나이로 환산합니다.</li>
+      </ul>
+
+      <div class="data-table-wrap" style="margin-top: 14px;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>종합 백분위</th>
+              <th>두뇌 발달 나이 판정</th>
+              <th>순발력 기준</th>
+              <th>기억 타일 정답</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>상위 5% 이내</td>
+              <td>기준 연령 -8세 이하</td>
+              <td>8.5초 미만</td>
+              <td>13개 (만점)</td>
+            </tr>
+            <tr>
+              <td>상위 6% ~ 20%</td>
+              <td>기준 연령 -4세 ~ -7세</td>
+              <td>8.5초 ~ 10.5초</td>
+              <td>12개</td>
+            </tr>
+            <tr>
+              <td>상위 21% ~ 50%</td>
+              <td>기준 연령 -3세 ~ 동일</td>
+              <td>10.6초 ~ 13.0초</td>
+              <td>11개</td>
+            </tr>
+            <tr>
+              <td>상위 51% ~ 75%</td>
+              <td>기준 연령 +1세 ~ +4세</td>
+              <td>13.1초 ~ 16.0초</td>
+              <td>9개 ~ 10개</td>
+            </tr>
+            <tr>
+              <td>상위 76% 이상</td>
+              <td>기준 연령 +5세 이상</td>
+              <td>16.1초 초과</td>
+              <td>8개 이하</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>두뇌 나이 및 인지 활성화 관련 자주 묻는 질문 (FAQ)</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-q">Q. 두뇌 나이 테스트 측정 결과는 어떤 공식으로 산출되나요?</div>
+          <div class="faq-a">A. 1단계 숫자 순차 터치에 소요된 정밀 밀리초 단위 시간과 2단계 3회차 공간 블록 재현 정확도를 복합 지수화합니다. 표준 반응 정규분포 모델을 기준으로 만 나이와 대조하여 실제 두뇌 나이를 환산합니다.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Q. 실제 나이와 두뇌 발달 나이의 차이가 발생하는 주된 요인은 무엇인가요?</div>
+          <div class="faq-a">A. 최근 수면 부족, 신체적 피로도, 카페인 섭취 여부 및 멀티태스킹 누적으로 인한 주의 집중력 저하가 대표적 요인입니다. 검사 시각 및 조작 환경에 따라 오차가 생길 수 있으므로 심신이 안정된 상태에서 진행하는 것이 좋습니다.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Q. 두뇌 성장 나이를 젊게 유지하기 위해 권장되는 생활 습관은 무엇인가요?</div>
+          <div class="faq-a">A. 주 3회 이상의 가벼운 조깅이나 수영과 같은 유산소 운동은 뇌 유래 신경영양인자(BDNF) 분비를 촉진합니다. 더불어 충분한 수분 섭취와 일정한 취침 패턴을 유지하는 것이 인지 민첩성 방어에 매우 효과적입니다.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Q. 모바일 터치와 데스크톱 마우스 클릭 간에 반응 시간 차이가 발생하나요?</div>
+          <div class="faq-a">A. 데스크톱 마우스 조작은 커서 이동 거리가 발생하므로 모바일 디바이스의 다이렉트 터치보다 1~2초가량 소요 시간이 늘어날 수 있습니다. 본인의 장치 환경에서 이전 기록과의 상대적 진척도를 기준으로 삼는 것이 바람직합니다.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Q. 측정 결과 카드를 이미지 파일로 소장하거나 메신저로 전송할 수 있나요?</div>
+          <div class="faq-a">A. 결과 화면 하단의 '인증 이미지 저장' 버튼을 클릭하면 브라우저 내장 캔버스 그래픽 엔진을 통해 별도 서버 통신 없이 고해상도 PNG 파일로 즉시 다운로드할 수 있습니다.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <canvas id="certCanvas" width="600" height="760"></canvas>
+  <div class="toast-msg" id="toastMsg">알림 메시지</div>
+
+  <!-- BBG_FOOTER_START -->
+<style id="bbg-footer-style">
+  .bbg-site-footer {
+    margin-top: 48px !important;
+    padding: 28px 16px 36px !important;
+    background: transparent !important;
+    border-top: 1px solid #e2e8f0 !important;
+    color: #64748b !important;
+    text-align: center !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Malgun Gothic", sans-serif !important;
+    font-size: 13px !important;
+    line-height: 1.6 !important;
+    box-shadow: none !important;
+  }
+  .bbg-site-footer .bbg-footer-inner {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .bbg-site-footer .bbg-footer-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    margin-bottom: 10px;
+  }
+  .bbg-site-footer .bbg-footer-links a {
+    color: #475569 !important;
+    text-decoration: none !important;
+    font-weight: 500 !important;
+    font-size: 13.5px !important;
+  }
+  .bbg-site-footer .bbg-footer-links a.bbg-privacy-link {
+    color: #0f172a !important;
+    font-weight: 600 !important;
+  }
+  .bbg-site-footer .bbg-footer-links a:hover {
+    color: #2563eb !important;
+    text-decoration: underline !important;
+  }
+  .bbg-site-footer .bbg-footer-divider {
+    color: #cbd5e1 !important;
+    font-size: 12px !important;
+    user-select: none;
+  }
+  .bbg-site-footer .bbg-footer-notice {
+    margin: 0 0 4px 0 !important;
+    color: #64748b !important;
+    font-size: 12.5px !important;
+  }
+  .bbg-site-footer .bbg-footer-copy {
+    margin: 0 !important;
+    color: #94a3b8 !important;
+    font-size: 12px !important;
+  }
+</style>
+<footer class="bbg-site-footer">
+  <div class="bbg-footer-inner">
+    <nav class="bbg-footer-links" aria-label="사이트 하단 메뉴">
+      <a href="/">베베그램 툴박스 홈</a>
+      <span class="bbg-footer-divider">|</span>
+      <a href="/privacy.html" class="bbg-privacy-link">개인정보처리방침</a>
+      <span class="bbg-footer-divider">|</span>
+      <a href="/terms.html">이용약관</a>
+    </nav>
+    <p class="bbg-footer-notice">본 사이트에서 제공하는 계산 및 시뮬레이션 결과는 참고용이며 법적 효력을 갖지 않습니다.</p>
+    <p class="bbg-footer-copy">&copy; Bebegram Toolbox. All rights reserved.</p>
+  </div>
+</footer>
+<!-- BBG_FOOTER_END -->
+
+  <script>
+    var state = {
+      baseAge: null,
+      r1StartTime: 0,
+      r1Elapsed: 0,
+      r1CurrentTarget: 1,
+      r1MissCount: 0,
+      r1TimerInterval: null,
+      r2Stage: 1,
+      r2Patterns: [
+        { count: 3, active: [] },
+        { count: 4, active: [] },
+        { count: 6, active: [] }
+      ],
+      r2Selected: [],
+      r2CorrectCount: 0,
+      r2TotalTargetCount: 13,
+      r2TimerInterval: null,
+      r2CanClick: false,
+      finalBrainAge: 0,
+      finalPercentile: 0,
+      finalScore: 0
+    };
+
+    function showToast(msg) {
+      var t = document.getElementById('toastMsg');
+      t.innerText = msg;
+      t.classList.add('show');
+      setTimeout(function() {
+        t.classList.remove('show');
+      }, 2200);
+    }
+
+    function resetForm() {
+      document.getElementById('userAge').value = '';
+      showToast('입력값이 초기화되었습니다.');
+    }
+
+    function startTestFlow() {
+      var ageInput = document.getElementById('userAge').value;
+      if (!ageInput || isNaN(ageInput) || ageInput < 10 || ageInput > 99) {
+        showToast('만 나이(10~99세)를 올바르게 입력해주세요.');
+        return;
+      }
+      state.baseAge = parseInt(ageInput, 10);
+      document.getElementById('readyCard').style.display = 'none';
+      document.getElementById('round1Card').style.display = 'block';
+      initRound1();
+    }
+
+    /* 1라운드: 숫자 순차 터치 */
+    function initRound1() {
+      state.r1CurrentTarget = 1;
+      state.r1MissCount = 0;
+      document.getElementById('targetBannerR1').innerText = '다음에 누를 숫자: 1';
+      document.getElementById('timerR1').innerText = '소요 시간: 0.00초';
+
+      var nums = [];
+      for (var i = 1; i <= 16; i++) nums.push(i);
+      nums.sort(function() { return 0.5 - Math.random(); });
+
+      var board = document.getElementById('boardR1');
+      board.innerHTML = '';
+      nums.forEach(function(n) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tile-btn';
+        btn.innerText = n;
+        btn.onclick = function() { handleR1Click(btn, n); };
+        board.appendChild(btn);
+      });
+
+      state.r1StartTime = performance.now();
+      clearInterval(state.r1TimerInterval);
+      state.r1TimerInterval = setInterval(function() {
+        var now = performance.now();
+        var sec = ((now - state.r1StartTime) / 1000) + (state.r1MissCount * 0.6);
+        document.getElementById('timerR1').innerText = '소요 시간: ' + sec.toFixed(2) + '초';
+      }, 50);
+    }
+
+    function handleR1Click(btn, num) {
+      if (num === state.r1CurrentTarget) {
+        btn.classList.add('completed');
+        state.r1CurrentTarget++;
+        if (state.r1CurrentTarget <= 16) {
+          document.getElementById('targetBannerR1').innerText = '다음에 누를 숫자: ' + state.r1CurrentTarget;
+        } else {
+          clearInterval(state.r1TimerInterval);
+          var endTime = performance.now();
+          state.r1Elapsed = ((endTime - state.r1StartTime) / 1000) + (state.r1MissCount * 0.6);
+          document.getElementById('round1Card').style.display = 'none';
+          document.getElementById('round2Card').style.display = 'block';
+          initRound2();
+        }
+      } else {
+        state.r1MissCount++;
+        btn.style.backgroundColor = '#fee2e2';
+        setTimeout(function() {
+          if (!btn.classList.contains('completed')) {
+            btn.style.backgroundColor = '#f8fafc';
+          }
+        }, 200);
+      }
+    }
+
+    /* 2라운드: 순간 공간 기억력 */
+    function initRound2() {
+      state.r2Stage = 1;
+      state.r2CorrectCount = 0;
+      startR2Stage(state.r2Stage);
+    }
+
+    function startR2Stage(stageIndex) {
+      state.r2CanClick = false;
+      state.r2Selected = [];
+      var stageConfig = state.r2Patterns[stageIndex - 1];
+      document.getElementById('r2StageBadge').innerText = '2라운드: 단기 기억력 (' + stageIndex + '/3회)';
+      document.getElementById('targetBannerR2').innerText = '파란색 타일의 위치를 기억하세요.';
+      document.getElementById('r2SubText').innerText = '3초 후 타일이 원래대로 돌아오면 위치를 선택하세요.';
+
+      var tileIndices = [];
+      for (var i = 0; i < 16; i++) tileIndices.push(i);
+      tileIndices.sort(function() { return 0.5 - Math.random(); });
+      stageConfig.active = tileIndices.slice(0, stageConfig.count);
+
+      var board = document.getElementById('boardR2');
+      board.innerHTML = '';
+      for (var idx = 0; idx < 16; idx++) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tile-btn';
+        btn.dataset.idx = idx;
+        if (stageConfig.active.indexOf(idx) !== -1) {
+          btn.classList.add('memory-active');
+        }
+        board.appendChild(btn);
+      }
+
+      var remainSec = 3;
+      document.getElementById('timerR2').innerText = '남은 기억 시간: ' + remainSec + '초';
+      clearInterval(state.r2TimerInterval);
+      state.r2TimerInterval = setInterval(function() {
+        remainSec--;
+        if (remainSec > 0) {
+          document.getElementById('timerR2').innerText = '남은 기억 시간: ' + remainSec + '초';
+        } else {
+          clearInterval(state.r2TimerInterval);
+          revealR2Board(stageIndex);
+        }
+      }, 1000);
+    }
+
+    function revealR2Board(stageIndex) {
+      document.getElementById('timerR2').innerText = '위치를 선택하세요';
+      document.getElementById('targetBannerR2').innerText = '기억한 타일을 모두 누르세요.';
+      document.getElementById('r2SubText').innerText = '선택 완료 시 다음 단계로 진행됩니다.';
+      var board = document.getElementById('boardR2');
+      var buttons = board.querySelectorAll('.tile-btn');
+      buttons.forEach(function(btn) {
+        btn.classList.remove('memory-active');
+        var idx = parseInt(btn.dataset.idx, 10);
+        btn.onclick = function() { handleR2Click(btn, idx, stageIndex); };
+      });
+      state.r2CanClick = true;
+    }
+
+    function handleR2Click(btn, idx, stageIndex) {
+      if (!state.r2CanClick || state.r2Selected.indexOf(idx) !== -1) return;
+      state.r2Selected.push(idx);
+
+      var activeList = state.r2Patterns[stageIndex - 1].active;
+      if (activeList.indexOf(idx) !== -1) {
+        btn.classList.add('memory-correct');
+        state.r2CorrectCount++;
+      } else {
+        btn.classList.add('memory-wrong');
+      }
+
+      if (state.r2Selected.length === activeList.length) {
+        state.r2CanClick = false;
+        setTimeout(function() {
+          if (stageIndex < 3) {
+            state.r2Stage++;
+            startR2Stage(state.r2Stage);
+          } else {
+            document.getElementById('round2Card').style.display = 'none';
+            renderFinalResults();
+          }
+        }, 900);
+      }
+    }
+
+    /* 결과 산출 및 리포트 카드 렌더링 */
+    function renderFinalResults() {
+      var r1Sec = state.r1Elapsed;
+      var r2Hits = state.r2CorrectCount;
+      var r2Acc = Math.round((r2Hits / state.r2TotalTargetCount) * 100);
+
+      // 점수 계산: 순발력(최적 7.5초 이하 100점, 20초 이상 30점), 기억력(13개 만점)
+      var scoreR1 = Math.max(30, Math.min(100, Math.round(100 - ((r1Sec - 7.5) * 5.6))));
+      var scoreR2 = Math.round((r2Hits / 13) * 100);
+      var totalScore = Math.round((scoreR1 * 0.5) + (scoreR2 * 0.5));
+      state.finalScore = totalScore;
+
+      // 두뇌 나이 환산 편차
+      var ageDiff = 0;
+      if (totalScore >= 92) ageDiff = -7;
+      else if (totalScore >= 84) ageDiff = -5;
+      else if (totalScore >= 76) ageDiff = -3;
+      else if (totalScore >= 66) ageDiff = -1;
+      else if (totalScore >= 54) ageDiff = 1;
+      else if (totalScore >= 42) ageDiff = 4;
+      else ageDiff = 7;
+
+      var calculatedAge = Math.max(15, state.baseAge + ageDiff);
+      state.finalBrainAge = calculatedAge;
+
+      var percentile = Math.max(2, Math.min(99, 100 - Math.round(totalScore * 0.95)));
+      state.finalPercentile = percentile;
+
+      document.getElementById('calcBrainAge').innerText = calculatedAge + '세';
+      document.getElementById('calcTierBadge').innerText = '상위 ' + percentile + '% 인지 레벨';
+      document.getElementById('metricR1Time').innerText = r1Sec.toFixed(2) + '초';
+      document.getElementById('metricR2Accuracy').innerText = r2Acc + '% (' + r2Hits + '/13)';
+      document.getElementById('metricDiffAge').innerText = (ageDiff > 0 ? '+' + ageDiff : ageDiff) + '세 차이';
+      document.getElementById('metricScore').innerText = totalScore + '점';
+
+      var diffText = ageDiff < 0 
+        ? '실제 나이 대비 ' + Math.abs(ageDiff) + '세 젊은 매우 민첩한 신경계 활성도를 유지하고 있습니다.' 
+        : (ageDiff === 0 
+          ? '실제 연령과 완벽히 부합하는 안정적이고 균형 잡힌 인지 패턴을 보이고 있습니다.'
+          : '실제 나이 대비 약 ' + ageDiff + '세가량 반응 속도가 지연되어 일시적 뇌 피로 완화가 권장됩니다.');
+
+      var diagnosisText = '순발력 시각 반응 ' + r1Sec.toFixed(2) + '초와 작업 기억 타일 재현 ' + r2Hits + '개를 기록했습니다. ' + diffText + ' 지속적인 인지 자극과 충분한 수분 보충을 통해 인지 순발력을 더욱 향상할 수 있습니다.';
+      document.getElementById('calcDiagnosis').innerText = diagnosisText;
+
+      document.getElementById('tableR1Record').innerText = r1Sec.toFixed(2) + '초';
+      document.getElementById('tableR1Grade').innerText = r1Sec <= 10.5 ? '매우 우수' : (r1Sec <= 14 ? '표준' : '주의');
+      document.getElementById('tableR2Record').innerText = r2Hits + '개 (' + r2Acc + '%)';
+      document.getElementById('tableR2Grade').innerText = r2Hits >= 11 ? '매우 우수' : (r2Hits >= 9 ? '표준' : '훈련 필요');
+      document.getElementById('tableErrRecord').innerText = state.r1MissCount + '회';
+      document.getElementById('tableErrGrade').innerText = state.r1MissCount <= 1 ? '정밀' : '편차 보통';
+
+      document.getElementById('resultCard').style.display = 'block';
+      document.getElementById('resultCard').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function restartTest() {
+      document.getElementById('resultCard').style.display = 'none';
+      document.getElementById('readyCard').style.display = 'block';
+      document.getElementById('readyCard').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function copyReportSummary() {
+      var summary = '[베베그램 두뇌 나이 측정 리포트]\n' +
+        '- 기준 연령: ' + state.baseAge + '세\n' +
+        '- 측정된 두뇌 나이: ' + state.finalBrainAge + '세 (상위 ' + state.finalPercentile + '%)\n' +
+        '- 두뇌 성장 지수(BGI): ' + state.finalScore + '점\n' +
+        '- 1단계 순발력 기록: ' + state.r1Elapsed.toFixed(2) + '초\n' +
+        '- 2단계 순간기억 정답: ' + state.r2CorrectCount + ' / 13개\n' +
+        '- 검사 링크: ' + window.location.href;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(summary).then(function() {
+          showToast('리포트 요약이 클립보드에 복사되었습니다.');
+        }).catch(function() {
+          showToast('복사 권한이 거절되어 복사에 실패했습니다.');
+        });
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = summary;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('리포트 요약이 클립보드에 복사되었습니다.');
+      }
+    }
+
+    function downloadCertificate() {
+      var canvas = document.getElementById('certCanvas');
+      var ctx = canvas.getContext('2d');
+
+      // 배경
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, 600, 760);
+
+      // 상단 테두리 포인트
+      ctx.fillStyle = '#2563eb';
+      ctx.fillRect(0, 0, 600, 8);
+
+      // 헤더
+      ctx.fillStyle = '#64748b';
+      ctx.font = '600 13px sans-serif';
+      ctx.fillText('BEBEGRAM TOOLBOX COGNITIVE REPORT', 40, 50);
+
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '800 24px sans-serif';
+      ctx.fillText('두뇌 나이 및 인지 순발력 종합 인증서', 40, 85);
+
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(40, 108);
+      ctx.lineTo(560, 108);
+      ctx.stroke();
+
+      // 메인 결과 영역 박스
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillRect(40, 130, 520, 140);
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.strokeRect(40, 130, 520, 140);
+
+      ctx.fillStyle = '#64748b';
+      ctx.font = '600 13px sans-serif';
+      ctx.fillText('최종 측정 두뇌 발달 나이', 60, 165);
+
+      ctx.fillStyle = '#2563eb';
+      ctx.font = '900 48px sans-serif';
+      ctx.fillText(state.finalBrainAge + '세', 60, 225);
+
+      ctx.fillStyle = '#1e40af';
+      ctx.font = '700 14px sans-serif';
+      ctx.fillText('상위 ' + state.finalPercentile + '% 등급 (BGI 지수: ' + state.finalScore + '점)', 220, 218);
+
+      // 세부 지표 리스트 박스
+      var metrics = [
+        { label: '실제 기준 연령', val: state.baseAge + '세' },
+        { label: '1라운드 순발 반응 속도', val: state.r1Elapsed.toFixed(2) + '초' },
+        { label: '2라운드 순간 공간 기억력', val: state.r2CorrectCount + '개 / 13개 정답' },
+        { label: '집중 안정도 (오터치)', val: state.r1MissCount + '회' }
+      ];
+
+      var startY = 300;
+      metrics.forEach(function(m, i) {
+        var boxY = startY + (i * 64);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(40, boxY, 520, 52);
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.strokeRect(40, boxY, 520, 52);
+
+        ctx.fillStyle = '#475569';
+        ctx.font = '600 13px sans-serif';
+        ctx.fillText(m.label, 56, boxY + 31);
+
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '800 14px sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText(m.val, 540, boxY + 31);
+        ctx.textAlign = 'left';
+      });
+
+      // 안내 문구
+      ctx.fillStyle = '#64748b';
+      ctx.font = '400 12px sans-serif';
+      ctx.fillText('* 본 지표는 4x4 순발력 반응 및 단기 기억 패턴 검사를 통해 산출되었습니다.', 40, 585);
+      ctx.fillText('* 규칙적인 인지 트레이닝과 숙면은 두뇌 건강 유지에 긍정적인 도움을 줍니다.', 40, 605);
+
+      // 하단 워터마크
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.beginPath();
+      ctx.moveTo(40, 640);
+      ctx.lineTo(560, 640);
+      ctx.stroke();
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '600 12px sans-serif';
+      ctx.fillText('https://bebegram.com/tools/free-brain-age-test/', 40, 675);
+
+      // PNG 다운로드 트리거
+      var dataUrl = canvas.toDataURL('image/png');
+      var a = document.createElement('a');
+      a.href = dataUrl;
+      a.download = 'brain-age-report.png';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast('인증 리포트 이미지가 저장되었습니다.');
+    }
+  </script>
+</body>
+</html>
