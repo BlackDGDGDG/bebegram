@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+<title>무료 아호 작명기 및 한자 낙관 도장 생성기 | 베베그램 툴박스</title>
+<meta name="description" content="본인만의 품격 있는 한자 아호(雅號)를 무료로 추천받고, 전통 전각 수제 도장 스타일의 붉은 낙관(雅號印) 이미지를 실시간으로 생성하여 HD PNG로 무료 다운로드하세요.">
+<meta name="keywords" content="무료 아호 작명기, 한자 아호 추천, 낙관 도장 생성기, 전각 도장 만들기, 호 계산기, 호 길이 계산, 호 계산, 부채꼴 호 공식, 아호 짓는 법, 무료 낙관 만들기">
+<link rel="canonical" href="https://bebegram.com/tools/free-penname-aho-generator/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="베베그램 툴박스">
+<meta property="og:title" content="무료 아호 작명기 및 한자 낙관 도장 생성기">
+<meta property="og:description" content="추구하는 삶의 가치와 성향에 맞춘 2글자 명品 한자 아호 추천 및 전통 전각 낙관 도장 실시간 HD 이미지 무료 생성 도구">
+<meta property="og:url" content="https://bebegram.com/tools/free-penname-aho-generator/">
+
+<!-- Structured Data: FAQPage -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "아호(雅號)는 본명이 아니라도 누구나 스스로 지어 사용할 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네, 아호는 예부터 선비나 문인, 예술가들이 본명 대신 부르던 우아한 칭호로 법적 개명 절차 없이 스스로 짓거나 선물 받아 자유롭게 사용할 수 있습니다. 서예, 그림, 집필, 다도, 일상생활 등에서 자신만의 삶의 철학을 담아 활용합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "낙관 도장 생성기에서 음각(백문)과 양각(주문)의 차이는 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "음각(백문)은 글자 부분이 하얗고 바탕이 붉게 찍히는 형태이며 주로 굳건함과 깊이를 나타냅니다. 양각(주문)은 글자 선이 붉고 바탕이 하얗게 찍히는 형태로 밝고 여유로운 느낌을 줍니다. 서예나 회화 작품에서는 두 도장을 함께 찍는 쌍인(雙印) 방식을 즐겨 사용합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "낙관 도장에 붙는 아인(雅印)과 지인(之印)은 어떤 의미인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "정사각형 4글자 전각 구조를 맞추기 위해 2글자 아호 뒤에 덧붙이는 전통 보조 글자입니다. '雅印(아인)'은 아담하고 우아한 도장이라는 뜻이며, '之印(지인)'은 ~의 도장이라는 소유와 정통성을 의미합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "수학에서의 부채꼴 호 계산기나 호 공식과 한자 아호(雅號)의 차이는 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "수학이나 공학에서 쓰이는 '호(弧, Arc)'는 원주의 일부분을 뜻하며 부채꼴 호 길이 공식이나 호 계산기로 측정하는 기하학적 개념입니다. 반면 작명에서의 '호(號)'는 이름 외에 부르는 칭호를 뜻하는 한자(號)로, 개인의 인품과 학문적 지향을 나타내는 우아한 명칭입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "생성된 낙관 이미지를 상업적 작품이나 낙관 도장 실제 조각용으로 써도 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "본 도구에서 제공하는 Canvas 생성 이미지 및 PNG 다운로드 파일은 개인적 작품 표기, 캘리그라피 디지털 낙관, 실제 도장 조각용 시안 등으로 제한 없이 자유롭게 활용하실 수 있습니다."
+      }
+    }
+  ]
+}
+</script>
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2750483885140323" crossorigin="anonymous"></script>
+<style>
+/* Reset & Core Setup */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  background-color: #f8fafc;
+  color: #0f172a;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Typography & Links */
+a {
+  color: #2563eb;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+/* Top Navigation Bar */
+.nav-header {
+  background-color: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.nav-container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0.875rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-back-link {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #475569;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.nav-back-link:hover {
+  color: #2563eb;
+  text-decoration: none;
+}
+.nav-badge {
+  background-color: #eff6ff;
+  color: #2563eb;
+  border: 1px solid #bfdbfe;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.625rem;
+  border-radius: 9999px;
+  letter-spacing: 0.02em;
+}
+
+/* Main Container */
+.main-wrapper {
+  max-width: 1080px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2rem 1rem 4rem 1rem;
+  flex: 1;
+}
+
+/* Page Header Title */
+.page-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+.page-title {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5rem;
+  word-break: keep-all;
+}
+.page-subtitle {
+  font-size: 1rem;
+  color: #64748b;
+  word-break: keep-all;
+}
+
+/* Fintech Style Card Base */
+.card-panel {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-top: 3px solid #2563eb;
+  border-radius: 12px;
+  padding: 1.75rem;
+  margin-bottom: 1.75rem;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+  min-width: 0;
+}
+
+.card-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.card-title span.sub-tag {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #64748b;
+}
+
+/* Input Form Controls */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+@media (max-width: 768px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.form-label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #334155;
+}
+.form-input {
+  width: 100%;
+  padding: 0.75rem 0.875rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: #0f172a;
+  background-color: #ffffff;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+.form-input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.select-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+}
+.radio-chip {
+  position: relative;
+}
+.radio-chip input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.radio-chip label {
+  display: block;
+  padding: 0.65rem 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: center;
+  color: #475569;
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  word-break: keep-all;
+}
+.radio-chip input[type="radio"]:checked + label {
+  background-color: #eff6ff;
+  color: #2563eb;
+  border-color: #2563eb;
+}
+
+/* Button Layout */
+.btn-group {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+.btn-secondary {
+  flex: 1;
+  padding: 0.875rem 1rem;
+  background-color: #f1f5f9;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+}
+.btn-secondary:hover {
+  background-color: #e2e8f0;
+}
+.btn-primary {
+  flex: 2;
+  padding: 0.875rem 1rem;
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  transition: background-color 0.15s ease;
+}
+.btn-primary:hover {
+  background-color: #1d4ed8;
+}
+
+/* Results Display Area */
+.results-wrapper {
+  display: none;
+  margin-top: 2rem;
+}
+.results-wrapper.active {
+  display: block;
+}
+
+.aho-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+@media (max-width: 768px) {
+  .aho-cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.aho-card {
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.aho-card:hover {
+  border-color: #2563eb;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08);
+}
+
+.aho-card-header {
+  border-bottom: 1px dashed #e2e8f0;
+  padding-bottom: 0.875rem;
+  margin-bottom: 0.875rem;
+  text-align: center;
+}
+.aho-hanja {
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: 0.1em;
+  font-family: "Noto Serif CJK KR", "Batang", serif;
+}
+.aho-reading {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #2563eb;
+  margin-top: 0.25rem;
+}
+
+.aho-details {
+  font-size: 0.85rem;
+  color: #334155;
+  margin-bottom: 1rem;
+  flex: 1;
+}
+.aho-detail-item {
+  margin-bottom: 0.5rem;
+  line-height: 1.45;
+}
+.aho-detail-char {
+  font-weight: 700;
+  color: #0f172a;
+}
+.aho-philosophy {
+  background-color: #f8fafc;
+  padding: 0.625rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  color: #475569;
+  line-height: 1.5;
+  margin-top: 0.5rem;
+  word-break: keep-all;
+}
+
+.btn-select-aho {
+  width: 100%;
+  padding: 0.625rem;
+  background-color: #eff6ff;
+  color: #2563eb;
+  border: 1px solid #bfdbfe;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.15s ease;
+}
+.btn-select-aho:hover {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+/* Dynamic Stamp Generator Section */
+.stamp-section {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-top: 3px solid #2563eb;
+  border-radius: 12px;
+  padding: 1.75rem;
+  margin-top: 2rem;
+}
+.stamp-grid {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+@media (max-width: 768px) {
+  .stamp-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.stamp-canvas-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+canvas#stampCanvas {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.stamp-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.option-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.option-row-label {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #334155;
+}
+.option-btn-group {
+  display: flex;
+  gap: 0.5rem;
+}
+.option-btn {
+  flex: 1;
+  padding: 0.5rem;
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #475569;
+  cursor: pointer;
+  text-align: center;
+}
+.option-btn.active {
+  background-color: #eff6ff;
+  color: #2563eb;
+  border-color: #2563eb;
+}
+
+.action-download-group {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+/* Toast Message */
+.toast-msg {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #0f172a;
+  color: #ffffff;
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 100;
+}
+.toast-msg.show {
+  opacity: 1;
+}
+
+/* Content SEO Section */
+.seo-section {
+  margin-top: 3.5rem;
+  border-top: 1px solid #e2e8f0;
+  padding-top: 2.5rem;
+  color: #334155;
+  line-height: 1.7;
+}
+.seo-section h2 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+}
+.seo-section h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  word-break: keep-all;
+}
+.seo-section p {
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+  word-break: keep-all;
+}
+.seo-section ul, .seo-section ol {
+  margin-bottom: 1.25rem;
+  padding-left: 1.25rem;
+  font-size: 0.95rem;
+}
+.seo-section li {
+  margin-bottom: 0.5rem;
+  word-break: keep-all;
+}
+
+/* SEO Tables (Strict Fix for Mobile Overflow) */
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.25rem 0;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+.seo-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  background-color: #ffffff;
+  font-size: 0.875rem;
+}
+.seo-table th, .seo-table td {
+  padding: 0.75rem 0.875rem;
+  border: 1px solid #e2e8f0;
+  text-align: left;
+  word-break: keep-all;
+}
+.seo-table th {
+  background-color: #f8fafc;
+  font-weight: 700;
+  color: #0f172a;
+}
+.table-sub-text {
+  display: block;
+  font-size: 0.75rem;
+  color: #64748b;
+  margin-top: 0.25rem;
+}
+@media (max-width: 640px) {
+  .seo-table th, .seo-table td {
+    padding: 0.5rem 0.4rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* FAQ Accordion Style */
+.faq-list {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+.faq-item {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 1.15rem;
+}
+.faq-question {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 0.5rem;
+  word-break: keep-all;
+}
+.faq-answer {
+  font-size: 0.9rem;
+  color: #475569;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+
+/* Footer */
+.footer-wrapper {
+  background-color: #ffffff;
+  border-top: 1px solid #e2e8f0;
+  padding: 2rem 1rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #64748b;
+  margin-top: auto;
+}
+.footer-container {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+</style>
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon.png">
+</head>
+<body>
+
+<!-- Navigation Header -->
+<header class="nav-header">
+  <div class="nav-container">
+    <a href="/" class="nav-back-link">
+      &larr; 베베그램 툴박스 홈
+    </a>
+    <span class="nav-badge">Bebegram Toolbox</span>
+  </div>
+</header>
+
+<!-- Main Container -->
+<main class="main-wrapper">
+  
+  <!-- Header Title -->
+  <section class="page-header">
+    <h1 class="page-title">무료 아호 작명기 및 한자 낙관 도장 생성기</h1>
+    <p class="page-subtitle">추구하는 삶의 가치와 성향에 맞춘 품격 있는 한자 아호 추천 및 실시간 전각 도장 생성</p>
+  </section>
+
+  <!-- Input Form Panel -->
+  <section class="card-panel">
+    <div class="card-title">
+      <span>아호 작명 설정</span>
+      <span class="sub-tag">현행 한자 성명학 기준 데이터 적용</span>
+    </div>
+
+    <form id="ahoForm" onsubmit="return false;">
+      <div class="form-grid">
+        
+        <!-- Name or Surname Input -->
+        <div class="form-group">
+          <label for="userName" class="form-label">본명 또는 성씨 (선택)</label>
+          <input type="text" id="userName" class="form-input" placeholder="예: 김철수 또는 김" maxlength="10">
+        </div>
+
+        <!-- Life Values -->
+        <div class="form-group">
+          <label class="form-label">추구하는 삶의 가치</label>
+          <div class="select-grid">
+            <div class="radio-chip">
+              <input type="radio" id="val_nature" name="lifeValue" value="nature" checked>
+              <label for="val_nature">자연 · 유유자적</label>
+            </div>
+            <div class="radio-chip">
+              <input type="radio" id="val_wisdom" name="lifeValue" value="wisdom">
+              <label for="val_wisdom">지혜 · 학문</label>
+            </div>
+            <div class="radio-chip">
+              <input type="radio" id="val_integrity" name="lifeValue" value="integrity">
+              <label for="val_integrity">올곧은 절개 · 품격</label>
+            </div>
+            <div class="radio-chip">
+              <input type="radio" id="val_peace" name="lifeValue" value="peace">
+              <label for="val_peace">평화 · 온화함</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Preferred Element -->
+        <div class="form-group">
+          <label class="form-label">선호하는 자연 소재</label>
+          <div class="select-grid">
+            <div class="radio-chip">
+              <input type="radio" id="elem_mountain" name="natElem" value="mountain" checked>
+              <label for="elem_mountain">산 · 바위 · 굳건함</label>
+            </div>
+            <div class="radio-chip">
+              <input type="radio" id="elem_water" name="natElem" value="water">
+              <label for="elem_water">물 · 바다 · 샘물</label>
+            </div>
+            <div class="radio-chip">
+              <input type="radio" id="elem_plant" name="natElem" value="plant">
+              <label for="elem_plant">소나무 · 대나무 · 매화</label>
+            </div>
+            <div class="radio-chip">
+              <input type="radio" id="elem_sky" name="natElem" value="sky">
+              <label for="elem_sky">구름 · 달 · 바람</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Activity Field -->
+        <div class="form-group">
+          <label class="form-label">주요 활동 및 사용 분야</label>
+          <div class="select-grid">
+            <div class="radio-chip">
+              <input type="radio" id="act_life" name="actField" value="life" checked>
+              <label for="act_life">인생 2막 · 일상 생활</label>
+            </div>
+            <div class="radio-chip">
+              <input type="radio" id="act_art" name="actField" value="art">
+              <label for="act_art">서예 · 미술 · 캘리그라피</label>
+            </div>
+            <div class="radio-chip">
+              <input type="radio" id="act_tea" name="actField" value="tea">
+              <label for="act_tea">다도 · 음악 · 풍류</label>
+            </div>
+            <div class="radio-chip">
+              <input type="radio" id="act_lit" name="actField" value="lit">
+              <label for="act_lit">문학 · 집필 · 학술</label>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="btn-group">
+        <button type="button" class="btn-secondary" onclick="resetForm()">설정 초기화</button>
+        <button type="button" class="btn-primary" onclick="generateAho()">아호 추천 및 분석 실행</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Recommended Results Section -->
+  <section id="resultsWrapper" class="results-wrapper">
+    <div class="card-panel">
+      <div class="card-title">
+        <span>맞춤 한자 아호 추천안 (3선)</span>
+        <button type="button" class="btn-secondary" style="padding: 0.35rem 0.75rem; font-size: 0.8rem;" onclick="generateAho()">다시 추천받기</button>
+      </div>
+
+      <div class="aho-cards-grid" id="ahoCardsGrid">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </div>
+
+    <!-- Canvas Traditional Seal Generator Section -->
+    <div class="stamp-section">
+      <div class="card-title" style="margin-bottom: 1.5rem;">
+        <span>전통 전각 낙관 도장(雅號印) 실시간 생성</span>
+        <span class="sub-tag">정사각형 고해상도 PNG 지원</span>
+      </div>
+
+      <div class="stamp-grid">
+        <!-- Canvas Preview -->
+        <div class="stamp-canvas-wrapper">
+          <canvas id="stampCanvas" width="240" height="240"></canvas>
+          <span style="font-size: 0.8rem; color: #64748b;">낙관 실시간 미리보기 (240x240px)</span>
+        </div>
+
+        <!-- Canvas Settings Controls -->
+        <div class="stamp-controls">
+          
+          <div class="option-row">
+            <span class="option-row-label">낙관 표기 아호</span>
+            <input type="text" id="stampAhoInput" class="form-input" value="松雲" maxlength="4" oninput="renderStamp()">
+          </div>
+
+          <div class="option-row">
+            <span class="option-row-label">음각 / 양각 스타일</span>
+            <div class="option-btn-group">
+              <button type="button" id="btnStyleYin" class="option-btn active" onclick="setStampStyle('yin')">음각 (백문 - 흰글자)</button>
+              <button type="button" id="btnStyleYang" class="option-btn" onclick="setStampStyle('yang')">양각 (주문 - 붉은글자)</button>
+            </div>
+          </div>
+
+          <div class="option-row">
+            <span class="option-row-label">도장 접미사 (4글자 완성)</span>
+            <div class="option-btn-group">
+              <button type="button" id="btnSuffixAhin" class="option-btn active" onclick="setStampSuffix('雅印')">雅印 (아인)</button>
+              <button type="button" id="btnSuffixJiin" class="option-btn" onclick="setStampSuffix('之印')">之印 (지인)</button>
+              <button type="button" id="btnSuffixNone" class="option-btn" onclick="setStampSuffix('')">없음 (2자)</button>
+            </div>
+          </div>
+
+          <div class="action-download-group">
+            <button type="button" class="btn-primary" onclick="downloadStampPNG()">낙관 이미지 HD 다운로드</button>
+            <button type="button" class="btn-secondary" onclick="copyAhoShareText()">추천 결과 복사</button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comprehensive SEO Guide Section (1,500+ characters) -->
+  <section class="seo-section">
+    <h2>좋은 아호 짓는 법과 피해야 할 한자</h2>
+    <p>
+      아호(雅號)는 본명 이외에 자신을 상징하기 위해 자율적으로 사용하는 우아한 칭호입니다. 과거 선비와 문인들이 학문적 지향이나 거처하는 장소, 성품의 지조를 담아 호를 지었던 전통은 오늘날 서예, 미술, 집필, 다도 등 삶의 다양성과 품격을 추구하는 일상으로 이어지고 있습니다.
+    </p>
+    
+    <h3>1. 성명학적 균형과 자연의 이치</h3>
+    <p>
+      아호를 지을 때는 본래 성씨 및 본명과의 음양오행 조화를 고려하는 것이 좋습니다. 본명이 다소 강한 음운을 지녔다면 아호는 온화하고 맑은 느낌의 한자(淸, 靜, 水, 雲)를 조합하여 삶의 균형을 꾀합니다. 반대로 평범한 성명에는 굳건하고 드높은 기상의 글자(山, 峰, 剛, 貞)를 배치하여 개성과 존엄성을 강화할 수 있습니다.
+    </p>
+
+    <h3>2. 피해야 할 불용 한자와 경계해야 할 글자</h3>
+    <p>
+      작명 및 아호 선별 시에는 지나치게 슬프거나 쇠퇴를 뜻하는 한자(病, 衰, 孤, 破)나 의미가 지나치게 과하여 부조화를 일으키는 글자는 피하는 것이 상례입니다. 또한 일상에서 자주 쓰이지 않아 발음이 어렵거나 오독의 여지가 있는 난해한 글자보다는, 품격 있으면서도 자연의 미덕을 내포한 70여 가지의 검증된 상용 한자를 활용하는 것이 바람직합니다.
+    </p>
+
+    <h2>호(號)와 자(字)의 차이 및 전통 사용 예절</h2>
+    <p>
+      동양의 전통 이름 체계에서 본명(名), 자(字), 호(號)는 각기 다른 사회적 역할과 예의를 가집니다. 본명은 부모나 집안의 어른이 지어준 소중한 이름이며, '자(字)'는 성인이 된 후 관례(冠禮)를 치르며 동년배나 스승이 불러주던 이름입니다. 반면 '호(號)'는 개인이 추구하는 예술적·학문적 정신이나 기상을 나타내기 위해 스스로 짓거나(자호) 아끼는 벗이나 스승이 지어준 칭호입니다.
+    </p>
+
+    <!-- Content Reference Table -->
+    <div class="table-wrapper">
+      <table class="seo-table">
+        <thead>
+          <tr>
+            <th style="width: 22%;">구분</th>
+            <th style="width: 43%;">정의 및 명명 주체</th>
+            <th style="width: 35%;">주요 사용 형태 및 예시</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>아호 (雅號)</strong></td>
+            <td>우아하고 대단한 정취를 담아 스스로 또는 지인이 지은 호<br><span class="table-sub-text">자율적 명명 / 제약 없음</span></td>
+            <td>서예 낙관, 그림 서명, 문학 필명, 다도 차호 (예: 퇴계, 율곡)</td>
+          </tr>
+          <tr>
+            <td><strong>당호 (堂號)</strong></td>
+            <td>자신이 거처하는 집, 서재, 연구실의 이름에서 따온 호<br><span class="table-sub-text">공간 기반 명명</span></td>
+            <td>서재 현판, 학문 연구 공간 명칭 (예: 여유당, 봉황각)</td>
+          </tr>
+          <tr>
+            <td><strong>자 (字)</strong></td>
+            <td>성인이 되었을 때 본명 대신 부르기 위해 받던 별명<br><span class="table-sub-text">관혼상제 전통 명명</span></td>
+            <td>연배가 비슷한 친구나 스승 간의 예의 표현 (예: 이순신의 '汝諧')</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      참고로 수학이나 공학 영역에서 부채꼴의 둘레를 구하는 <em>'호 계산기'</em>나 <em>'부채꼴 호 길이 공식'</em>, 또는 최신 게임의 <em>'호요랩 육성 계산기'</em>와 같이 '호(弧)'라는 명칭을 사용하는 수치 계산 도구들이 존재합니다. 그러나 본 웹 페이지의 <strong>아호 작명기</strong>는 수리적 호 길이 계산법이 아닌, 인품과 학문의 가치를 담는 <strong>한자 아호(雅號) 작명 및 전각 낙관 생성</strong>을 위한 전용 툴입니다.
+    </p>
+
+    <h2>자주 묻는 질문 (FAQ)</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-question">Q. 아호(雅號)는 누가 지어야 하나요? 셀프 작명도 가능한가요?</div>
+        <div class="faq-answer">
+          네, 아호는 본명이 아니므로 철학관이나 외부 전문가의 손을 빌리지 않고 자신이 직접 마음에 드는 가치와 자연 친화적 한자를 조합하여 셀프 작명하는 것이 전통적인 관례 중 하나입니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">Q. 성씨나 본명과 한자가 겹쳐도 상관없나요?</div>
+        <div class="faq-answer">
+          성씨나 본명에 포함된 한자를 아호에 그대로 사용하는 것도 가능하지만, 보통은 본명과 완전히 다른 한자 조합을 만들어 자신만의 새로운 삶의 방향성이나 예술적 페르소나를 표현하는 것이 일반적입니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">Q. 전각 도장 조각 시 음각(백문)과 양각(주문) 중 무엇을 선택해야 하나요?</div>
+        <div class="faq-answer">
+          성명인(본명 도장)은 굳건함을 상징하는 음각(백문인)으로 많이 새기고, 아호인(雅號印)은 유연함과 은은함을 나타내는 양각(주문인)으로 새기는 것이 전통적인 낙관 배치 관례입니다. 그러나 개인의 취향과 서체 스타일에 따라 자유롭게 선택하셔도 무방합니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">Q. 수학적 호 계산기(부채꼴 호 공식)나 기타 계산기 도구와 어떤 차이가 있나요?</div>
+        <div class="faq-answer">
+          수학적 호 계산기는 원의 일부분인 호(Arc)의 길이나 넓이를 삼각함수 공식 등으로 구하는 계산 도구인 반면, 본 도구는 한자 성명학 및 전각 예술에 기반하여 인품과 철학을 담은 호(號)를 추천하고 낙관 이미지를 렌더링하는 문화 예술 유틸리티입니다.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">Q. 생성된 낙관 이미지를 실제 전각 도장 제작용 도안으로 사용해도 되나요?</div>
+        <div class="faq-answer">
+          네, 본 생성기에서 제공하는 HD PNG 다운로드 이미지는 고해상도 2D Canvas로 렌더링되므로 실제 수제 도장 조각용 가이드 도안이나 디지털 캘리그라피 서명 이미지로 그대로 사용하실 수 있습니다.
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Footer -->
+<!-- BBG_FOOTER_START -->
+<style id="bbg-footer-style">
+  .bbg-site-footer {
+    margin-top: 48px !important;
+    padding: 28px 16px 36px !important;
+    background: transparent !important;
+    border-top: 1px solid #e2e8f0 !important;
+    color: #64748b !important;
+    text-align: center !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Malgun Gothic", sans-serif !important;
+    font-size: 13px !important;
+    line-height: 1.6 !important;
+    box-shadow: none !important;
+  }
+  .bbg-site-footer .bbg-footer-inner {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .bbg-site-footer .bbg-footer-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    margin-bottom: 10px;
+  }
+  .bbg-site-footer .bbg-footer-links a {
+    color: #475569 !important;
+    text-decoration: none !important;
+    font-weight: 500 !important;
+    font-size: 13.5px !important;
+  }
+  .bbg-site-footer .bbg-footer-links a.bbg-privacy-link {
+    color: #0f172a !important;
+    font-weight: 600 !important;
+  }
+  .bbg-site-footer .bbg-footer-links a:hover {
+    color: #2563eb !important;
+    text-decoration: underline !important;
+  }
+  .bbg-site-footer .bbg-footer-divider {
+    color: #cbd5e1 !important;
+    font-size: 12px !important;
+    user-select: none;
+  }
+  .bbg-site-footer .bbg-footer-notice {
+    margin: 0 0 4px 0 !important;
+    color: #64748b !important;
+    font-size: 12.5px !important;
+  }
+  .bbg-site-footer .bbg-footer-copy {
+    margin: 0 !important;
+    color: #94a3b8 !important;
+    font-size: 12px !important;
+  }
+</style>
+<footer class="bbg-site-footer">
+  <div class="bbg-footer-inner">
+    <nav class="bbg-footer-links" aria-label="사이트 하단 메뉴">
+      <a href="/">베베그램 툴박스 홈</a>
+      <span class="bbg-footer-divider">|</span>
+      <a href="/privacy.html" class="bbg-privacy-link">개인정보처리방침</a>
+      <span class="bbg-footer-divider">|</span>
+      <a href="/terms.html">이용약관</a>
+    </nav>
+    <p class="bbg-footer-notice">본 사이트에서 제공하는 계산 및 시뮬레이션 결과는 참고용이며 법적 효력을 갖지 않습니다.</p>
+    <p class="bbg-footer-copy">&copy; Bebegram Toolbox. All rights reserved.</p>
+  </div>
+</footer>
+<!-- BBG_FOOTER_END -->
+
+<!-- Toast Message Container -->
+<div id="toastMsg" class="toast-msg">복사되었습니다.</div>
+
+<!-- JavaScript Logic Engine -->
+<script>
+/* Built-in Curated 70 Elegantly Selected Hanja Database */
+const hanjaDb = [
+  { char: '松', reading: '송', meaning: '소나무 송', cat: ['nature', 'integrity'], desc: '사계절 푸르름과 변치 않는 지조' },
+  { char: '竹', reading: '죽', meaning: '대나무 죽', cat: ['nature', 'integrity'], desc: '강직함과 굳은 절개' },
+  { char: '梅', reading: '매', meaning: '매화 매', cat: ['nature', 'integrity'], desc: '추위를 이기고 피어나는 은은한 향기' },
+  { char: '雲', reading: '운', meaning: '구름 운', cat: ['nature', 'peace'], desc: '매이지 않는 자유로움과 유유자적' },
+  { char: '月', reading: '월', meaning: '달 월', cat: ['nature', 'peace'], desc: '어둠을 밝히는 고요하고 은은한 빛' },
+  { char: '風', reading: '풍', meaning: '바람 풍', cat: ['nature', 'peace'], desc: '막힘없이 사방으로 통하는 경쾌함' },
+  { char: '山', reading: '산', meaning: '메 산', cat: ['nature', 'wisdom'], desc: '중후하고 흔들리지 않는 묵직함' },
+  { char: '巖', reading: '암', meaning: '바위 암', cat: ['nature', 'integrity'], desc: '견고하고 변함없는 굳은 기상' },
+  { char: '水', reading: '수', meaning: '물 수', cat: ['nature', 'peace'], desc: '유연하게 만물을 이롭게 하는 덕' },
+  { char: '海', reading: '해', meaning: '바다 해', cat: ['nature', 'wisdom'], desc: '모든 것을 품어안는 깊은 포용력' },
+  { char: '溪', reading: '계', meaning: '시내 계', cat: ['nature', 'peace'], desc: '맑게 흘러 멈추지 않는 성실함' },
+  { char: '泉', reading: '천', meaning: '샘 천', cat: ['nature', 'wisdom'], desc: '마르지 않는 지혜의 샘물' },
+  { char: '淸', reading: '청', meaning: '맑을 청', cat: ['nature', 'wisdom', 'integrity'], desc: '티 없이 깨끗하고 맑은 정신' },
+  { char: '靜', reading: '정', meaning: '고요할 정', cat: ['nature', 'wisdom', 'peace'], desc: '평정심과 고요한 학문적 깊이' },
+  { char: '悠', reading: '유', meaning: '멀/유유할 유', cat: ['nature', 'peace'], desc: '세속에 얽매이지 않는 여유' },
+  { char: '閒', reading: '한', meaning: '한가할 한', cat: ['nature', 'peace'], desc: '마음의 평화와 한가로운 풍류' },
+  { char: '虛', reading: '허', meaning: '비울 허', cat: ['wisdom', 'peace'], desc: '마음을 비워 사물을 겸허히 수용함' },
+  { char: '朴', reading: '박', meaning: '순박할 박', cat: ['nature', 'integrity'], desc: '꾸밈없는 자연 그대로의 본성' },
+  { char: '素', reading: '소', meaning: '바탕 소', cat: ['wisdom', 'integrity'], desc: '본연의 소박함과 정결함' },
+  { char: '智', reading: '지', meaning: '지혜 지', cat: ['wisdom'], desc: '사물의 이치를 꿰뚫는 깊은 지혜' },
+  { char: '哲', reading: '철', meaning: '밝을 철', cat: ['wisdom'], desc: '명철함과 높고 넓은 안목' },
+  { char: '齋', reading: '재', meaning: '재계할 재', cat: ['wisdom', 'art'], desc: '몸과 마음을 바르게 다스리는 공간' },
+  { char: '堂', reading: '당', meaning: '집 당', cat: ['wisdom', 'art'], desc: '덕을 쌓고 학문을 익히는 집' },
+  { char: '軒', reading: '헌', meaning: '집 헌', cat: ['wisdom', 'art'], desc: '드높은 기상과 쾌적한 거처' },
+  { char: '亭', reading: '정', meaning: '정자 정', cat: ['nature', 'art'], desc: '자연을 벗 삼아 휴식하는 정자' },
+  { char: '居', reading: '거', meaning: '살 거', cat: ['nature', 'wisdom'], desc: '머물러 도를 닦고 삶을 영위함' },
+  { char: '詩', reading: '시', meaning: '시 시', cat: ['art', 'lit'], desc: '아름다운 정서와 문학적 운율' },
+  { char: '書', reading: '서', meaning: '글 서', cat: ['wisdom', 'art', 'lit'], desc: '학문과 글씨의 고결한 깊이' },
+  { char: '墨', reading: '묵', meaning: '먹 묵', cat: ['art'], desc: '은은하고 짙은 묵향과 예술성' },
+  { char: '硏', reading: '연', meaning: '벼루 연', cat: ['art', 'lit'], desc: '갈고 닦아 다듬는 도학의 자세' },
+  { char: '溫', reading: '온', meaning: '따뜻할 온', cat: ['peace'], desc: '온화하고 따스한 인품' },
+  { char: '鶴', reading: '학', meaning: '학 학', cat: ['nature', 'integrity'], desc: '고고하고 선비다운 품격' },
+  { char: '琴', reading: '금', meaning: '거문고 금', cat: ['art'], desc: '조화롭고 아름다운 예술적 가락' },
+  { char: '藝', reading: '예', meaning: '재주 예', cat: ['art'], desc: '뛰어난 예술적 예솔과 재능' },
+  { char: '道', reading: '도', meaning: '길 도', cat: ['wisdom', 'integrity'], desc: '진리와 올바른 삶의 궤적' },
+  { char: '聖', reading: '성', meaning: '성스러울 성', cat: ['wisdom', 'integrity'], desc: '높은 덕망과 숭고한 정신' },
+  { char: '觀', reading: '관', meaning: '볼 관', cat: ['wisdom'], desc: '세상과 삶의 이치를 깊이 관조함' },
+  { char: '覺', reading: '각', meaning: '깨달을 각', cat: ['wisdom'], desc: '진리를 깨닫고 맑아짐' },
+  { char: '貞', reading: '정', meaning: '곧을 정', cat: ['integrity'], desc: '올곧고 변함없는 높은 지조' },
+  { char: '潔', reading: '결', meaning: '깨끗할 결', cat: ['integrity'], desc: '부끄러움 없는 맑은 지조' },
+  { char: '剛', reading: '강', meaning: '굳셀 강', cat: ['integrity'], desc: '어떠한 굴곡에도 꺾이지 않는 강인함' },
+  { char: '毅', reading: '의', meaning: '굳셀 의', cat: ['integrity'], desc: '의연하고 꿋꿋한 기상' },
+  { char: '柱', reading: '주', meaning: '기둥 주', cat: ['integrity', 'wisdom'], desc: '중심을 잡는 든든한 대들보' },
+  { char: '石', reading: '석', meaning: '돌 석', cat: ['nature', 'integrity'], desc: '세월이 지나도 변치 않는 단단함' },
+  { char: '峰', reading: '봉', meaning: '봉우리 봉', cat: ['nature', 'integrity'], desc: '높이 우뚝 선 우아한 봉우리' },
+  { char: '翠', reading: '취', meaning: '푸를 취', cat: ['nature'], desc: '싱그럽고 푸른 수풀의 비취빛' },
+  { char: '丹', reading: '단', meaning: '붉을 단', cat: ['integrity'], desc: '변하지 않는 붉은 마음과 정성' },
+  { char: '直', reading: '직', meaning: '곧을 직', cat: ['integrity'], desc: '굽히지 않는 바른 태도' },
+  { char: '誠', reading: '성', meaning: '정성 성', cat: ['wisdom', 'integrity'], desc: '진실되고 매사에 솔직함' },
+  { char: '義', reading: '의', meaning: '옳을 의', cat: ['integrity'], desc: '의로움과 도의를 지킴' },
+  { char: '廉', reading: '렴', meaning: '청렴할 렴', cat: ['integrity'], desc: '탐욕이 없고 청렴결백함' },
+  { char: '鏡', reading: '경', meaning: '거울 경', cat: ['wisdom'], desc: '스스로를 비추어 삼가는 경계' },
+  { char: '霜', reading: '상', meaning: '서리 상', cat: ['nature', 'integrity'], desc: '시련 속에서도 꼿꼿한 기상' },
+  { char: '雪', reading: '설', meaning: '눈 설', cat: ['nature', 'integrity'], desc: '순백의 순수함과 굳은 의지' },
+  { char: '德', reading: '덕', meaning: '덕 덕', cat: ['peace', 'wisdom'], desc: '남을 넓게 베풀고 품는 덕망' },
+  { char: '志', reading: '지', meaning: '뜻 지', cat: ['wisdom', 'integrity'], desc: '품은 바 뜻을 흔들림 없이 추진함' },
+  { char: '和', reading: '화', meaning: '화목할 화', cat: ['peace'], desc: '세상과 온화하게 어우러짐' },
+  { char: '順', reading: '순', meaning: '순할 순', cat: ['peace'], desc: '순리와 이치에 부합하는 삶' },
+  { char: '仁', reading: '인', meaning: '어질 인', cat: ['peace', 'wisdom'], desc: '인자하고 따뜻한 어묨' },
+  { char: '慈', reading: '자', meaning: '사랑 자', cat: ['peace'], desc: '자애롭고 은혜로운 마음' },
+  { char: '廣', reading: '광', meaning: '넓을 광', cat: ['peace', 'wisdom'], desc: '도량이 넓고 탁 트인 식견' },
+  { char: '福', reading: '복', meaning: '복 복', cat: ['peace'], desc: '삶의 유복함과 안녕' },
+  { char: '祥', reading: '상', meaning: '상서로울 상', cat: ['peace'], desc: '상서롭고 좋은 기운' },
+  { char: '喜', reading: '희', meaning: '기쁠 희', cat: ['peace'], desc: '삶의 경사와 기쁨' },
+  { char: '安', reading: '안', meaning: '편안할 안', cat: ['peace'], desc: '편안하고 흔들림 없는 안식' },
+  { char: '泰', reading: '태', meaning: '태평할 태', cat: ['peace'], desc: '여유롭고 풍요로운 태평함' },
+  { char: '康', reading: '강', meaning: '편안할 강', cat: ['peace'], desc: '건강하고 안락한 상태' },
+  { char: '明', reading: '명', meaning: '밝을 명', cat: ['wisdom'], desc: '지혜롭고 명쾌한 안목' },
+  { char: '光', reading: '광', meaning: '빛 광', cat: ['wisdom'], desc: '세상을 비추는 밝은 영향력' },
+  { char: '旭', reading: '욱', meaning: '돋을 욱', cat: ['nature', 'peace'], desc: '아침 해처럼 힘차게 떠오름' },
+  { char: '煥', reading: '환', meaning: '빛날 환', cat: ['art', 'wisdom'], desc: '찬란하게 빛나는 결실' },
+  { char: '園', reading: '원', meaning: '동산 원', cat: ['nature', 'peace'], desc: '평화롭고 풍요로운 터전' },
+  { char: '洲', reading: '주', meaning: '모래톱 주', cat: ['nature'], desc: '물과 만나는 여유로운 모래섬' },
+  { char: '澤', reading: '택', meaning: '못/은혜 택', cat: ['nature', 'peace'], desc: '풍부한 은혜와 연못의 풍요' },
+  { char: '惠', reading: '혜', meaning: '은혜 혜', cat: ['peace'], desc: '베풀고 나누는 은혜' },
+  { char: '煙', reading: '연', meaning: '안개 연', cat: ['nature'], desc: '아늑하고 몽환적인 자연의 운치' }
+];
+
+/* Global State */
+let currentStampStyle = 'yin'; // 'yin' (백문 - red bg) or 'yang' (주문 - white bg)
+let currentStampSuffix = '雅印'; // '雅印', '之印', ''
+let generatedResultsCache = [];
+
+/* Reset Form */
+function resetForm() {
+  document.getElementById('userName').value = '';
+  document.getElementById('val_nature').checked = true;
+  document.getElementById('elem_mountain').checked = true;
+  document.getElementById('act_life').checked = true;
+  document.getElementById('resultsWrapper').classList.remove('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* Generate Aho Algorithm */
+function generateAho() {
+  const nameVal = document.getElementById('userName').value.trim();
+  const valueVal = document.querySelector('input[name="lifeValue"]:checked').value;
+  const elemVal = document.querySelector('input[name="natElem"]:checked').value;
+  const actVal = document.querySelector('input[name="actField"]:checked').value;
+
+  // Filter Hanja pool based on user options
+  let targetCats = [];
+  if (valueVal === 'nature') targetCats.push('nature', 'peace');
+  if (valueVal === 'wisdom') targetCats.push('wisdom', 'lit');
+  if (valueVal === 'integrity') targetCats.push('integrity', 'nature');
+  if (valueVal === 'peace') targetCats.push('peace', 'wisdom');
+
+  if (elemVal === 'mountain') targetCats.push('nature', 'integrity');
+  if (elemVal === 'water') targetCats.push('nature', 'wisdom');
+  if (elemVal === 'plant') targetCats.push('nature', 'integrity');
+  if (elemVal === 'sky') targetCats.push('nature', 'peace');
+
+  if (actVal === 'art') targetCats.push('art');
+  if (actVal === 'lit') targetCats.push('lit', 'wisdom');
+  if (actVal === 'tea') targetCats.push('art', 'peace');
+
+  // Score hanja
+  let scoredHanja = hanjaDb.map(h => {
+    let score = 0;
+    h.cat.forEach(c => {
+      if (targetCats.includes(c)) score += 2;
+    });
+    // Add small random noise for diversity
+    score += Math.random();
+    return { ...h, score };
+  });
+
+  scoredHanja.sort((a, b) => b.score - a.score);
+
+  // Generate 3 unique 2-character pairs
+  let results = [];
+  let usedPairs = new Set();
+
+  for (let i = 0; i < scoredHanja.length && results.length < 3; i++) {
+    for (let j = i + 1; j < scoredHanja.length && results.length < 3; j++) {
+      let h1 = scoredHanja[i];
+      let h2 = scoredHanja[j];
+
+      // Avoid same character or duplicate sound collision
+      if (h1.char === h2.char || h1.reading === h2.reading) continue;
+
+      let pairKey = h1.char + h2.char;
+      if (usedPairs.has(pairKey)) continue;
+
+      usedPairs.add(pairKey);
+
+      // Build philosophy explanation text
+      let philosophy = buildPhilosophy(h1, h2, nameVal, valueVal);
+
+      results.push({
+        hanja: h1.char + h2.char,
+        reading: h1.reading + h2.reading,
+        char1: h1,
+        char2: h2,
+        philosophy: philosophy
+      });
+    }
+  }
+
+  generatedResultsCache = results;
+  renderResultsCards(results);
+
+  // Auto load first recommendation into stamp preview
+  if (results.length > 0) {
+    document.getElementById('stampAhoInput').value = results[0].hanja;
+    renderStamp();
+  }
+
+  const resultsElem = document.getElementById('resultsWrapper');
+  resultsElem.classList.add('active');
+  resultsElem.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/* Philosophy Text Generator */
+function buildPhilosophy(h1, h2, name, valueCategory) {
+  let prefix = name ? `${name} 님의 ` : '';
+  let mid = `[${h1.char}]의 ${h1.desc.split(' ')[0]}과 [${h2.char}]의 ${h2.desc.split(' ')[0]}이 조화를 이루는 아호입니다. `;
+  
+  let tail = '';
+  if (valueCategory === 'nature') {
+    tail = '자연의 이치에 순응하며 얽매이지 않고 유유자적한 삶을 지향하는 깊은 뜻이 내포되어 있습니다.';
+  } else if (valueCategory === 'wisdom') {
+    tail = '지혜를 갈고닦아 세상을 맑고 명쾌하게 관조하고자 하는 학문적 서원과 정진의 다짐을 담았습니다.';
+  } else if (valueCategory === 'integrity') {
+    tail = '어떠한 시련에도 굽히지 않는 곧은 지조와 선비다운 높은 품격을 드러내는 우아한 호입니다.';
+  } else {
+    tail = '마음의 평화를 지키고 온화한 덕으로 타인을 품어 안는 따뜻한 삶의 철학을 나타냅니다.';
+  }
+
+  return prefix + mid + tail;
+}
+
+/* Render Result Cards */
+function renderResultsCards(results) {
+  const container = document.getElementById('ahoCardsGrid');
+  container.innerHTML = '';
+
+  results.forEach((item, index) => {
+    const card = document.createElement('div');
+    card.className = 'aho-card';
+
+    card.innerHTML = `
+      <div>
+        <div class="aho-card-header">
+          <div class="aho-hanja">${item.hanja}</div>
+          <div class="aho-reading">[ ${item.reading} ]</div>
+        </div>
+        <div class="aho-details">
+          <div class="aho-detail-item">
+            <span class="aho-detail-char">${item.char1.char} (${item.char1.reading})</span>: ${item.char1.meaning} - <span style="color:#64748b;">${item.char1.desc}</span>
+          </div>
+          <div class="aho-detail-item">
+            <span class="aho-detail-char">${item.char2.char} (${item.char2.reading})</span>: ${item.char2.meaning} - <span style="color:#64748b;">${item.char2.desc}</span>
+          </div>
+          <div class="aho-philosophy">
+            <strong>담긴 철학:</strong> ${item.philosophy}
+          </div>
+        </div>
+      </div>
+      <button type="button" class="btn-select-aho" onclick="selectAhoForStamp('${item.hanja}')">
+        이 아호로 낙관 생성
+      </button>
+    `;
+    container.appendChild(card);
+  });
+}
+
+/* Select Aho for Canvas Stamp */
+function selectAhoForStamp(hanjaStr) {
+  document.getElementById('stampAhoInput').value = hanjaStr;
+  renderStamp();
+  document.getElementById('stampCanvas').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  showToast(`'${hanjaStr}' 아호가 낙관 도장 도안에 반영되었습니다.`);
+}
+
+/* Canvas Seal Rendering Engine */
+function renderStamp() {
+  const canvas = document.getElementById('stampCanvas');
+  const ctx = canvas.getContext('2d');
+  const w = canvas.width;
+  const h = canvas.height;
+
+  let ahoText = document.getElementById('stampAhoInput').value.trim() || '松雲';
+  
+  // Clear Canvas
+  ctx.clearRect(0, 0, w, h);
+
+  // Background Colors
+  const redBgColor = '#b91c1c'; // Vermilion Red
+  const whiteColor = '#ffffff';
+
+  if (currentStampStyle === 'yin') {
+    // 음각 (백문 - Red Bg, White Text)
+    ctx.fillStyle = redBgColor;
+    ctx.fillRect(0, 0, w, h);
+
+    // Rounded inner margin box (Stamp Border Effect)
+    ctx.strokeStyle = redBgColor;
+    ctx.lineWidth = 6;
+    ctx.strokeRect(4, 4, w - 8, h - 8);
+
+    ctx.fillStyle = whiteColor;
+  } else {
+    // 양각 (주문 - White Bg, Red Text & Red Border)
+    ctx.fillStyle = whiteColor;
+    ctx.fillRect(0, 0, w, h);
+
+    ctx.strokeStyle = redBgColor;
+    ctx.lineWidth = 10;
+    ctx.strokeRect(8, 8, w - 16, h - 16);
+
+    ctx.fillStyle = redBgColor;
+  }
+
+  // Construct 4-character array for traditional seal layout
+  // Layout in 4-char seal: Top-Right(1), Bottom-Right(2), Top-Left(3), Bottom-Left(4)
+  let charArr = [];
+  if (ahoText.length >= 2) {
+    charArr[0] = ahoText[0];
+    charArr[1] = ahoText[1];
+  } else if (ahoText.length === 1) {
+    charArr[0] = ahoText[0];
+    charArr[1] = '印';
+  } else {
+    charArr[0] = '雅';
+    charArr[1] = '號';
+  }
+
+  if (currentStampSuffix.length === 2) {
+    charArr[2] = currentStampSuffix[0];
+    charArr[3] = currentStampSuffix[1];
+  } else if (ahoText.length >= 4) {
+    charArr[0] = ahoText[0];
+    charArr[1] = ahoText[1];
+    charArr[2] = ahoText[2];
+    charArr[3] = ahoText[3];
+  } else {
+    charArr[2] = '雅';
+    charArr[3] = '印';
+  }
+
+  // Draw Font Setup
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  
+  // Traditional Hanja font fallback order
+  const fontFamily = '"Noto Serif CJK KR", "Batang", "Gungsuh", serif';
+
+  if (charArr.length === 4) {
+    ctx.font = `bold 72px ${fontFamily}`;
+    
+    // Position 1: Top Right
+    ctx.fillText(charArr[0], w * 0.72, h * 0.28);
+    // Position 2: Bottom Right
+    ctx.fillText(charArr[1], w * 0.72, h * 0.73);
+    // Position 3: Top Left
+    ctx.fillText(charArr[2], w * 0.28, h * 0.28);
+    // Position 4: Bottom Left
+    ctx.fillText(charArr[3], w * 0.28, h * 0.73);
+
+    // Inner dividing traditional seal lines (subtle texture)
+    ctx.strokeStyle = (currentStampStyle === 'yin') ? redBgColor : whiteColor;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(w / 2, 12);
+    ctx.lineTo(w / 2, h - 12);
+    ctx.moveTo(12, h / 2);
+    ctx.lineTo(w - 12, h / 2);
+    ctx.stroke();
+  }
+}
+
+/* Stamp Style Controls */
+function setStampStyle(style) {
+  currentStampStyle = style;
+  document.getElementById('btnStyleYin').classList.toggle('active', style === 'yin');
+  document.getElementById('btnStyleYang').classList.toggle('active', style === 'yang');
+  renderStamp();
+}
+
+function setStampSuffix(suffix) {
+  currentStampSuffix = suffix;
+  document.getElementById('btnSuffixAhin').classList.toggle('active', suffix === '雅印');
+  document.getElementById('btnSuffixJiin').classList.toggle('active', suffix === '之印');
+  document.getElementById('btnSuffixNone').classList.toggle('active', suffix === '');
+  renderStamp();
+}
+
+/* HD Canvas PNG Download */
+function downloadStampPNG() {
+  const canvas = document.getElementById('stampCanvas');
+  const ahoText = document.getElementById('stampAhoInput').value.trim() || '아호';
+  
+  // Create offscreen higher-resolution canvas for crisp HD export (600x600)
+  const exportCanvas = document.createElement('canvas');
+  exportCanvas.width = 600;
+  exportCanvas.height = 600;
+  const expCtx = exportCanvas.getContext('2d');
+
+  // Scale down rendering logic to HD size
+  expCtx.scale(2.5, 2.5);
+  
+  // Draw current canvas content
+  expCtx.drawImage(canvas, 0, 0);
+
+  const link = document.createElement('a');
+  link.download = `낙관도장_${ahoText}_베베그램.png`;
+  link.href = exportCanvas.toDataURL('image/png');
+  link.click();
+
+  showToast('낙관 도장 HD PNG 이미지가 다운로드되었습니다.');
+}
+
+/* Copy Recommendation Text to Clipboard */
+function copyAhoShareText() {
+  if (generatedResultsCache.length === 0) {
+    showToast('복사할 추천 아호 결과가 없습니다.');
+    return;
+  }
+
+  let text = `[베베그램 무료 아호 추천 결과]\n\n`;
+  generatedResultsCache.forEach((item, idx) => {
+    text += `${idx + 1}. ${item.hanja} (${item.reading})\n`;
+    text += `   - ${item.char1.char}: ${item.char1.meaning}\n`;
+    text += `   - ${item.char2.char}: ${item.char2.meaning}\n`;
+    text += `   - 철학: ${item.philosophy}\n\n`;
+  });
+  text += `아호 및 낙관 도장 생성기: https://bebegram.com/tools/free-penname-aho-generator/`;
+
+  navigator.clipboard.writeText(text).then(() => {
+    showToast('추천 아호 결과가 클립보드에 복사되었습니다.');
+  }).catch(() => {
+    showToast('클립보드 복사에 실패했습니다.');
+  });
+}
+
+/* Toast Message Display */
+function showToast(msg) {
+  const toast = document.getElementById('toastMsg');
+  toast.innerText = msg;
+  toast.classList.add('show');
+  setTimeout(() => {
+    toast.classList.remove('show');
+  }, 2500);
+}
+
+/* Initial Canvas Render on Load */
+window.addEventListener('DOMContentLoaded', () => {
+  renderStamp();
+});
+</script>
+</body>
+</html>
