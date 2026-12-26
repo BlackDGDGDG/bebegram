@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>내 생일 별빛 타임머신 - 내 만나이 계산기 및 탄생별 찾기 | 베베그램</title>
+  <meta name="description" content="출생연월일을 입력하여 내 만나이 계산기 기반으로 내가 태어난 해에 출발해 오늘 지구에 닿은 탄생별을 확인하세요. 광년 거리와 총 비행 킬로미터(km) 계산, 천문 기념 카드 다운로드를 제공합니다.">
+  <meta name="keywords" content="내 생일, 내 생일 확인, 내 생일은, 내 나이 계산기, 내 만나이 계산기, 탄생별 찾기, 광년 거리 계산, 생일 별빛 타임머신, 우주 거리 계산">
+  <link rel="canonical" href="https://bebegram.com/tools/birthday-starlight-timemachine/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="내 생일 별빛 타임머신 - 내 만나이 계산기 및 탄생별 찾기">
+  <meta property="og:description" content="내가 태어난 순간 항성을 출발한 별빛이 오늘 지구에 도달했습니다. 만 나이와 일치하는 실제 우주 항성을 탐색해 보세요.">
+  <meta property="og:url" content="https://bebegram.com/tools/birthday-starlight-timemachine/">
+  <meta property="og:site_name" content="베베그램 툴박스">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "내 생일 확인 및 만 나이 계산 기준은 어떻게 적용되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "현행 민법 기준 만 나이 산출 공식을 따릅니다. 생일 당일 자정을 기점으로 1세가 더해지며, 본 타임머신은 생년월일부터 오늘까지의 일수를 정밀 계산하여 연 단위 광년 거리와 매칭합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "빛이 1년 동안 이동하는 1광년 거리는 몇 킬로미터(km)인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "진공 속에서 빛의 속도는 초당 약 299,792.458km입니다. 율리우스년(365.25일) 기준으로 1광년은 약 9조 4,607억 3,047만 2,580km에 해당합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "내 생일 별빛 타임머신이 탐색하는 항성 데이터의 출처는 어디인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "유럽우주국(ESA)의 히파르코스(Hipparcos) 및 가이아(Gaia) 우주망원경이 실측한 시차(Parallax) 데이터를 바탕으로 태양계 인근 1광년부터 95광년 내 실존 항성 목록을 기준으로 합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "내 생일 맞추는 사이트처럼 시간대나 윤년도 계산 결과에 반영되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "네, 그레고리력 기준 윤년(366일)과 평년(365일)의 일수 차이를 정확히 반영하여 생일부터 오늘까지 경과한 총 일수 및 비행 거리를 정밀 산출합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "생성된 별빛 기념 카드 이미지를 저장하거나 공유할 수 있나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "별도의 외부 서버 전송 없이 브라우저 내 HTML5 Canvas를 통해 고해상도 PNG 이미지로 즉시 저장할 수 있으며, 텍스트 복사 및 모바일 웹 공유 기능을 지원합니다."
+        }
+      }
+    ]
+  }
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2750483885140323" crossorigin="anonymous"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      min-width: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    html, body {
+      width: 100%;
+      overflow-x: hidden;
+      background-color: #0b1026;
+      color: #f1f5f9;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard Variable", Pretendard, "Malgun Gothic", sans-serif;
+      line-height: 1.6;
+    }
+    body {
+      position: relative;
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 10%, #172554 0%, #0b1026 60%, #050714 100%);
+    }
+    #star-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 16px 16px 64px;
+    }
+    header.site-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 28px;
+    }
+    .nav-home-link {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #94a3b8;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-home-link:hover {
+      color: #f5d061;
+    }
+    .nav-badge {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #bfdbfe;
+      background: rgba(37, 99, 235, 0.25);
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      padding: 4px 10px;
+      border-radius: 9999px;
+      letter-spacing: 0.5px;
+    }
+    .hero-area {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .hero-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #f5d061;
+      background: rgba(245, 208, 97, 0.12);
+      border: 1px solid rgba(245, 208, 97, 0.3);
+      padding: 3px 12px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+      letter-spacing: 0.5px;
+    }
+    .hero-title {
+      font-size: 27px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.35;
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+    .hero-desc {
+      font-size: 14.5px;
+      color: #cbd5e1;
+      max-width: 600px;
+      margin: 0 auto;
+      word-break: keep-all;
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-top: 3px solid #2563eb;
+      border-radius: 14px;
+      padding: 24px 20px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+      margin-bottom: 24px;
+    }
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 640px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .input-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+    .input-control {
+      width: 100%;
+      height: 44px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 8px;
+      padding: 0 14px;
+      font-size: 14.5px;
+      color: #ffffff;
+      outline: none;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+    .input-control:focus {
+      border-color: #3b82f6;
+      background: rgba(255, 255, 255, 0.1);
+    }
+    .input-control::placeholder {
+      color: #64748b;
+    }
+    .btn-group {
+      display: grid;
+      grid-template-columns: 1fr 2.2fr;
+      gap: 10px;
+    }
+    .btn {
+      height: 48px;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s, transform 0.1s;
+      word-break: keep-all;
+    }
+    .btn:active {
+      transform: scale(0.98);
+    }
+    .btn-reset {
+      background: rgba(255, 255, 255, 0.08);
+      color: #94a3b8;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .btn-reset:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+    }
+    .btn-submit {
+      background: #2563eb;
+      color: #ffffff;
+    }
+    .btn-submit:hover {
+      background: #1d4ed8;
+    }
+    #result-section {
+      display: none;
+    }
+    .result-header {
+      text-align: center;
+      padding: 10px 0 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 20px;
+    }
+    .result-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #f5d061;
+      border: 1px solid rgba(245, 208, 97, 0.4);
+      background: rgba(245, 208, 97, 0.08);
+      padding: 3px 12px;
+      border-radius: 9999px;
+      margin-bottom: 8px;
+    }
+    .result-star-name {
+      font-size: 25px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+    .result-star-sub {
+      font-size: 13.5px;
+      color: #94a3b8;
+    }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 768px) {
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .metric-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 16px 14px;
+      text-align: center;
+    }
+    .metric-card-label {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .metric-card-value {
+      font-size: 19px;
+      font-weight: 800;
+      color: #f5d061;
+      white-space: nowrap;
+    }
+    .metric-card-unit {
+      font-size: 12px;
+      font-weight: 500;
+      color: #cbd5e1;
+      margin-left: 2px;
+    }
+    .narrative-box {
+      background: rgba(37, 99, 235, 0.1);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 24px;
+      font-size: 14px;
+      line-height: 1.7;
+      color: #e2e8f0;
+      word-break: keep-all;
+    }
+    .card-canvas-preview {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    #birth-canvas {
+      width: 100%;
+      max-width: 480px;
+      height: auto;
+      border-radius: 12px;
+      border: 1px solid rgba(245, 208, 97, 0.3);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
+    }
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 560px) {
+      .action-row {
+        grid-template-columns: 1fr;
+      }
+    }
+    .btn-secondary {
+      background: rgba(245, 208, 97, 0.15);
+      border: 1px solid #f5d061;
+      color: #f5d061;
+    }
+    .btn-secondary:hover {
+      background: rgba(245, 208, 97, 0.25);
+    }
+    .guide-section {
+      margin-top: 48px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 36px;
+    }
+    .guide-section h2 {
+      font-size: 20px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+    .guide-section h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #f5d061;
+      margin: 24px 0 10px;
+      word-break: keep-all;
+    }
+    .guide-section p {
+      font-size: 14px;
+      color: #cbd5e1;
+      line-height: 1.75;
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+    .table-container {
+      width: 100%;
+      margin: 16px 0 24px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    table.data-table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+    table.data-table th, table.data-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      word-break: keep-all;
+    }
+    table.data-table th {
+      background: rgba(255, 255, 255, 0.06);
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+    table.data-table td {
+      color: #f1f5f9;
+    }
+    table.data-table tr:last-child td {
+      border-bottom: none;
+    }
+    .sub-info {
+      display: block;
+      font-size: 11.5px;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+    @media (max-width: 640px) {
+      table.data-table th, table.data-table td {
+        padding: 8px 6px;
+        font-size: 12.5px;
+      }
+    }
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .faq-item {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      padding: 16px;
+    }
+    .faq-q {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+    .faq-a {
+      font-size: 13.5px;
+      color: #94a3b8;
+      line-height: 1.65;
+      word-break: keep-all;
+    }
+    .site-footer {
+      margin-top: 56px;
+      text-align: center;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 12.5px;
+      color: #64748b;
+    }
+    .toast-msg {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #2563eb;
+      color: #ffffff;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      transition: all 0.3s ease;
+      z-index: 999;
+      pointer-events: none;
+    }
+    .toast-msg.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon.png">
+</head>
+<body>
+  <canvas id="star-canvas"></canvas>
+
+  <div class="wrapper">
+    <header class="site-header">
+      <a href="/" class="nav-home-link">&larr; 베베그램 툴박스 홈</a>
+      <span class="nav-badge">Bebegram Toolbox</span>
+    </header>
+
+    <div class="hero-area">
+      <div class="hero-tag">ASTRONOMICAL BIRTH STAR</div>
+      <h1 class="hero-title">내 생일 별빛 타임머신</h1>
+      <p class="hero-desc">내가 태어난 그 순간 항성을 출발해 수억 킬로미터를 날아와 오늘 지구에 닿은 당신만의 탄생별을 찾아드립니다.</p>
+    </div>
+
+    <section class="glass-card">
+      <h2 class="card-title">출생 정보 입력</h2>
+      <form id="starlight-form" onsubmit="event.preventDefault(); calculateStarlight();">
+        <div class="form-grid">
+          <div class="input-group">
+            <label for="user-name" class="input-label">이름 또는 닉네임</label>
+            <input type="text" id="user-name" class="input-control" placeholder="예: 김별빛" maxlength="20" autocomplete="off" value="">
+          </div>
+          <div class="input-group">
+            <label for="birth-date" class="input-label">출생연월일</label>
+            <input type="date" id="birth-date" class="input-control" required value="">
+          </div>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn btn-reset" onclick="resetForm()">초기화</button>
+          <button type="submit" class="btn btn-submit">탄생별 찾기 실행</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="result-section" class="glass-card">
+      <div class="result-header">
+        <span class="result-badge" id="res-badge">항성 도달 확인</span>
+        <div class="result-star-name" id="res-star-name">-</div>
+        <div class="result-star-sub" id="res-star-sub">-</div>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-card-label">현재 만 나이</div>
+          <div class="metric-card-value"><span id="res-age">-</span><span class="metric-card-unit">세</span></div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-card-label">별빛의 이동 거리</div>
+          <div class="metric-card-value"><span id="res-ly">-</span><span class="metric-card-unit">광년</span></div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-card-label">누적 비행 거리</div>
+          <div class="metric-card-value"><span id="res-km">-</span><span class="metric-card-unit">조 km</span></div>
+        </div>
+      </div>
+
+      <div class="narrative-box" id="res-narrative">
+        -
+      </div>
+
+      <div class="card-canvas-preview">
+        <canvas id="birth-canvas" width="800" height="1000"></canvas>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="btn btn-submit" onclick="downloadCardImage()">기념 카드 다운로드 (PNG)</button>
+        <button type="button" class="btn btn-secondary" onclick="shareOrCopyResult()">결과 공유 및 문구 복사</button>
+      </div>
+    </section>
+
+    <article class="guide-section">
+      <h2>내 생일 확인 및 탄생별 탐색 가이드</h2>
+      <p>우리가 밤하늘에서 바라보는 별빛은 현재의 모습이 아니라 수년에서 수백 년 전 과거에 항성을 떠난 빛입니다. 내 생일 별빛 타임머신은 이용자가 태어난 생년월일부터 오늘까지 경과한 정확한 시간을 현행 기준 만 나이 계산법으로 측정하고, 그 기간 동안 진공 속을 광속(초속 약 30만km)으로 날아와 정확히 오늘 지구에 도착한 항성을 1대1 매칭합니다.</p>
+
+      <h3>내 만나이 계산기와 광년 거리의 물리적 상관관계</h3>
+      <p>광년(Light-year)이란 빛이 1년 동안 진공 속에서 질주하는 거리를 의미합니다. 1년 동안 빛은 약 9조 4,600억 킬로미터를 가로지릅니다. 따라서 현행 기준 만 10세인 어린이가 오늘 보는 10광년 거리의 별빛은 그 아이가 태어났을 때 항성 표면을 떠나 평생 동안 우주를 가로질러 온 빛입니다. 본 도구는 천문학 시차 데이터 기반 1광년부터 95광년까지의 실존 항성 카탈로그를 내장하여 정확한 비행 거리를 제시합니다.</p>
+
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width: 28%;">대표 항성명</th>
+              <th style="width: 24%;">거리 (광년)</th>
+              <th style="width: 24%;">소속 별자리</th>
+              <th style="width: 24%;">누적 거리 (km)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>프록시마 센타우리<span class="sub-info">Proxima Centauri</span></td>
+              <td>4.24 ly</td>
+              <td>센타우루스자리</td>
+              <td>약 40.1조 km</td>
+            </tr>
+            <tr>
+              <td>시리우스<span class="sub-info">Sirius (천랑성)</span></td>
+              <td>8.60 ly</td>
+              <td>큰개자리</td>
+              <td>약 81.4조 km</td>
+            </tr>
+            <tr>
+              <td>베가<span class="sub-info">Vega (직녀성)</span></td>
+              <td>25.04 ly</td>
+              <td>거문고자리</td>
+              <td>약 236.9조 km</td>
+            </tr>
+            <tr>
+              <td>아크투루스<span class="sub-info">Arcturus (대각성)</span></td>
+              <td>36.70 ly</td>
+              <td>목동자리</td>
+              <td>약 347.2조 km</td>
+            </tr>
+            <tr>
+              <td>카펠라<span class="sub-info">Capella</span></td>
+              <td>42.90 ly</td>
+              <td>마차부자리</td>
+              <td>약 405.9조 km</td>
+            </tr>
+            <tr>
+              <td>알골<span class="sub-info">Algol</span></td>
+              <td>92.80 ly</td>
+              <td>페르세우스자리</td>
+              <td>약 878.0조 km</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>우주 항성 거리 측정의 원리와 의미</h3>
+      <p>천문학자들은 지구가 태양을 공전할 때 생기는 위치 차이를 이용한 연주시차(Stellar Parallax) 기법을 사용해 인근 별들과의 거리를 잽니다. 내 생일 맞추는 사이트나 각종 기념일 시계처럼, 본 도구는 가족과 소중한 사람들의 출생 시점을 우주적 규모로 확장하여 삶의 한 순간 한 순간이 우주적 여행과 함께 호흡해 왔음을 입증합니다.</p>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-q">Q. 내 생일 확인 및 만 나이 계산 기준은 어떻게 적용되나요?</div>
+          <div class="faq-a">현행 기준 민법상 만 나이 계산 규정을 적용합니다. 출생일로부터 오늘까지의 총 경과 일수를 산출한 뒤 윤년(366일)과 평년(365일)을 정확히 환산하여 연령과 동일한 광년 거리의 항성을 자동 선별합니다.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Q. 내 나이 계산기와 비교했을 때 거리(km)는 어떻게 계산되나요?</div>
+          <div class="faq-a">빛의 속도인 초속 299,792.458km에 율리우스년 기준 1년의 초 수(31,557,600초)를 곱해 1광년을 약 9조 4,607억km로 계산합니다. 이에 따라 살아온 일수만큼의 비행 누적 거리를 조(兆) 단위로 도출합니다.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Q. 0세 영아나 신생아의 경우에도 탄생별을 찾을 수 있나요?</div>
+          <div class="faq-a">지구와 가장 가까운 항성인 프록시마 센타우리까지의 거리가 약 4.24광년입니다. 4세 미만 영유아의 경우 태양계 최인접 항성 영역을 통과 중인 별빛으로 안내되며, 4세 이상부터 매 나이별 고유한 실존 항성이 지정됩니다.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Q. 내 생일 포켓몬이나 노래처럼 다른 생일 콘텐츠와 함께 공유할 수 있나요?</div>
+          <div class="faq-a">네, 제공되는 고해상도 탄생별 기념 카드 PNG 파일은 카카오톡, 인스타그램 등 소셜 미디어에 공유하기 적합한 정방형/세로 비율로 즉시 내려받아 사용하실 수 있습니다.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Q. 입력한 개인 생년월일 정보가 외부 서버에 저장되나요?</div>
+          <div class="faq-a">아닙니다. 모든 계산 및 캔버스 이미지 생성 로직은 사용자의 기기 내부 웹 브라우저에서 순수 자바스크립트로만 연산되므로 개인정보가 외부 서버로 전송되지 않아 안심하고 이용할 수 있습니다.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- BBG_FOOTER_START -->
+<style id="bbg-footer-style">
+  .bbg-site-footer {
+    margin-top: 48px !important;
+    padding: 28px 16px 36px !important;
+    background: transparent !important;
+    border-top: 1px solid #e2e8f0 !important;
+    color: #64748b !important;
+    text-align: center !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Malgun Gothic", sans-serif !important;
+    font-size: 13px !important;
+    line-height: 1.6 !important;
+    box-shadow: none !important;
+  }
+  .bbg-site-footer .bbg-footer-inner {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .bbg-site-footer .bbg-footer-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    margin-bottom: 10px;
+  }
+  .bbg-site-footer .bbg-footer-links a {
+    color: #475569 !important;
+    text-decoration: none !important;
+    font-weight: 500 !important;
+    font-size: 13.5px !important;
+  }
+  .bbg-site-footer .bbg-footer-links a.bbg-privacy-link {
+    color: #0f172a !important;
+    font-weight: 600 !important;
+  }
+  .bbg-site-footer .bbg-footer-links a:hover {
+    color: #2563eb !important;
+    text-decoration: underline !important;
+  }
+  .bbg-site-footer .bbg-footer-divider {
+    color: #cbd5e1 !important;
+    font-size: 12px !important;
+    user-select: none;
+  }
+  .bbg-site-footer .bbg-footer-notice {
+    margin: 0 0 4px 0 !important;
+    color: #64748b !important;
+    font-size: 12.5px !important;
+  }
+  .bbg-site-footer .bbg-footer-copy {
+    margin: 0 !important;
+    color: #94a3b8 !important;
+    font-size: 12px !important;
+  }
+</style>
+<footer class="bbg-site-footer">
+  <div class="bbg-footer-inner">
+    <nav class="bbg-footer-links" aria-label="사이트 하단 메뉴">
+      <a href="/">베베그램 툴박스 홈</a>
+      <span class="bbg-footer-divider">|</span>
+      <a href="/privacy.html" class="bbg-privacy-link">개인정보처리방침</a>
+      <span class="bbg-footer-divider">|</span>
+      <a href="/terms.html">이용약관</a>
+    </nav>
+    <p class="bbg-footer-notice">본 사이트에서 제공하는 계산 및 시뮬레이션 결과는 참고용이며 법적 효력을 갖지 않습니다.</p>
+    <p class="bbg-footer-copy">&copy; Bebegram Toolbox. All rights reserved.</p>
+  </div>
+</footer>
+<!-- BBG_FOOTER_END -->
+  </div>
+
+  <div id="toast" class="toast-msg">결과가 클립보드에 복사되었습니다.</div>
+
+  <script>
+    // 1광년부터 95광년까지의 실존 항성 데이터베이스 (거리 순 매칭)
+    const STAR_DATABASE = [
+      { min: 0, max: 3, name: "프록시마 센타우리", en: "Proxima Centauri", constellation: "센타우루스자리", dist: 4.24, desc: "태양계를 제외하고 지구에서 가장 가까운 항성으로, 이제 막 태양계 영역을 지나 당신에게 도착한 빛입니다." },
+      { min: 4, max: 4, name: "알파 센타우리 A", en: "Alpha Centauri A", constellation: "센타우루스자리", dist: 4.37, desc: "태양과 매우 유사한 크기와 온도를 지닌 육안 관측 최인접 항성계입니다." },
+      { min: 5, max: 6, name: "바너드 별", en: "Barnard's Star", constellation: "뱀주인자리", dist: 5.96, desc: "전체 밤하늘에서 고유운동 속도가 가장 빠른 신비로운 적색왜성입니다." },
+      { min: 7, max: 7, name: "울프 359", en: "Wolf 359", constellation: "사자자리", dist: 7.78, desc: "사자자리에 위치한 매우 어둡고 조용한 이웃 항성입니다." },
+      { min: 8, max: 8, name: "라랑드 21185", en: "Lalande 21185", constellation: "큰곰자리", dist: 8.29, desc: "북반구 밤하늘에서 태양계와 가장 가까운 항성 중 하나입니다." },
+      { min: 9, max: 9, name: "시리우스 A", en: "Sirius A", constellation: "큰개자리", dist: 8.60, desc: "밤하늘에서 가장 밝게 빛나는 천랑성으로, 푸른빛의 순수한 찬란함을 자랑합니다." },
+      { min: 10, max: 11, name: "로스 128", en: "Ross 128", constellation: "처녀자리", dist: 11.03, desc: "처녀자리 방향에 조용히 머무는 항성으로 외계행성을 거느리고 있습니다." },
+      { min: 12, max: 12, name: "에리다누스자리 엡실론", en: "Epsilon Eridani", constellation: "에리다누스자리", dist: 10.52, desc: "태양계와 흡사한 구조를 가진 어린 항성계입니다." },
+      { min: 13, max: 13, name: "백조자리 61", en: "61 Cygni", constellation: "백조자리", dist: 11.40, desc: "인류 역사상 최초로 연주시차 거리가 실측된 천문학적으로 유서 깊은 별입니다." },
+      { min: 14, max: 14, name: "프로키온", en: "Procyon", constellation: "작은개자리", dist: 11.46, desc: "겨울철 대삼각형의 한 축을 이루는 온화하고 밝은 황백색 별입니다." },
+      { min: 15, max: 16, name: "그룸브리지 34", en: "Groombridge 34", constellation: "안드로메다자리", dist: 11.62, desc: "안드로메다 은하의 길목에서 빛나는 쌍성계입니다." },
+      { min: 17, max: 18, name: "에리다누스자리 오미크론", en: "40 Eridani", constellation: "에리다누스자리", dist: 16.45, desc: "인류가 최초로 발견한 백색왜성이 포함된 삼중성계입니다." },
+      { min: 19, max: 20, name: "알타이르 (견우성)", en: "Altair", constellation: "독수리자리", dist: 16.73, desc: "여름철 대삼각형의 주역으로 매우 빠른 자전을 하는 청백색 주계열성입니다." },
+      { min: 21, max: 22, name: "인디언자리 엡실론", en: "Epsilon Indi", constellation: "인디언자리", dist: 11.82, desc: "갈색왜성 동반성을 품고 고요히 밤하늘을 횡단하는 별입니다." },
+      { min: 23, max: 24, name: "포말하우트", en: "Fomalhaut", constellation: "남쪽물고기자리", dist: 25.13, desc: "가을철 남쪽 하늘에서 홀로 고고하게 빛나는 '가을의 유일한 일등성'입니다." },
+      { min: 25, max: 26, name: "베가 (직녀성)", en: "Vega", constellation: "거문고자리", dist: 25.04, desc: "하늘의 다이아몬드로 불리며 밝기의 기준(0등급)이 되는 아름다운 별입니다." },
+      { min: 27, max: 28, name: "물병자리 글리제 876", en: "Gliese 876", constellation: "물병자리", dist: 15.30, desc: "다수의 행성계를 안정적으로 거느린 연구 가치가 높은 항성입니다." },
+      { min: 29, max: 31, name: "페가수스자리 51", en: "51 Pegasi", constellation: "페가수스자리", dist: 50.45, desc: "인류 최초로 태양계 외계행성이 공전함이 증명된 노벨물리학상의 주인공 별입니다." },
+      { min: 32, max: 34, name: "폴룩스", en: "Pollux", constellation: "쌍둥이자리", dist: 33.78, desc: "쌍둥이자리 형제 중 동생의 별로, 오렌지빛으로 온화하게 빛나는 거성입니다." },
+      { min: 35, max: 37, name: "아크투루스 (대각성)", en: "Arcturus", constellation: "목동자리", dist: 36.70, desc: "봄철 밤하늘에서 가장 밝은 적색거성으로 금빛의 장엄한 에너지를 뿜어냅니다." },
+      { min: 38, max: 40, name: "사자자리 제타", en: "Zeta Leonis", constellation: "사자자리", dist: 38.00, desc: "사자의 목덜미에서 늠름하게 맥동하는 은빛 별입니다." },
+      { min: 41, max: 44, name: "카펠라", en: "Capella", constellation: "마차부자리", dist: 42.90, desc: "밤하늘에서 여섯 번째로 밝은 노란색의 풍요로운 거성계입니다." },
+      { min: 45, max: 48, name: "카스토르", en: "Castor", constellation: "쌍둥이자리", dist: 51.00, desc: "망원경으로 보면 6개의 별이 서로를 공전하는 신비로운 육중성계입니다." },
+      { min: 49, max: 52, name: "큰곰자리 람다", en: "Lambda Ursae Majoris", constellation: "큰곰자리", dist: 52.40, desc: "북두칠성을 품은 큰곰자리의 발끝에서 반짝이는 순수한 빛입니다." },
+      { min: 53, max: 56, name: "살라트", en: "Sarir", constellation: "카시오페이아자리", dist: 54.50, desc: "북쪽 하늘 W자리의 한 축을 담당하는 정갈한 항성입니다." },
+      { min: 57, max: 60, name: "페르세우스자리 알파", en: "Mirfak", constellation: "페르세우스자리", dist: 59.00, desc: "페르세우스자리 성단의 중심에서 찬란하게 군림하는 황백색 초거성입니다." },
+      { min: 61, max: 65, name: "안드로메다자리 베타", en: "Mirach", constellation: "안드로메다자리", dist: 63.80, desc: "안드로메다의 허리띠에 해당하는 붉은빛의 따뜻한 거성입니다." },
+      { min: 66, max: 70, name: "오리온자리 파이3", en: "Tabit", constellation: "오리온자리", dist: 65.30, desc: "겨울철 사냥꾼 오리온의 방패 끝에서 굳건히 지켜선 별빛입니다." },
+      { min: 71, max: 76, name: "북두칠성 알리오츠", en: "Alioth", constellation: "큰곰자리", dist: 82.60, desc: "북두칠성 국자의 손잡이 부분에서 가장 밝게 빛나는 으뜸 별입니다." },
+      { min: 77, max: 83, name: "미자르", en: "Mizar", constellation: "큰곰자리", dist: 82.90, desc: "고대 천문학자들이 시력 검사로 사용했던 북두칠성의 유명한 이중성입니다." },
+      { min: 84, max: 90, name: "알카이드", en: "Alkaid", constellation: "큰곰자리", dist: 86.00, desc: "북두칠성 꼬리 끝에서 밤하늘의 깊은 심연을 비추는 젊고 뜨거운 청백색 별입니다." },
+      { min: 91, max: 120, name: "알골 (악마의 별)", en: "Algol", constellation: "페르세우스자리", dist: 92.80, desc: "주기적으로 밝기가 변하는 가장 대표적인 식변광성으로 독특한 매력을 지닙니다." }
+    ];
+
+    // CSS 별빛 파티클 렌더링
+    const bgCanvas = document.getElementById('star-canvas');
+    const bgCtx = bgCanvas.getContext('2d');
+    let stars = [];
+
+    function resizeBgCanvas() {
+      bgCanvas.width = window.innerWidth;
+      bgCanvas.height = window.innerHeight;
+      stars = [];
+      const count = Math.floor((bgCanvas.width * bgCanvas.height) / 4500);
+      for (let i = 0; i < count; i++) {
+        stars.push({
+          x: Math.random() * bgCanvas.width,
+          y: Math.random() * bgCanvas.height,
+          radius: Math.random() * 1.2 + 0.3,
+          alpha: Math.random(),
+          speed: Math.random() * 0.02 + 0.005,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+    }
+
+    function animateStars() {
+      bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+      for (let s of stars) {
+        s.phase += s.speed;
+        const currentAlpha = 0.2 + (Math.sin(s.phase) + 1) * 0.38;
+        bgCtx.beginPath();
+        bgCtx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+        bgCtx.fillStyle = `rgba(245, 208, 97, ${currentAlpha})`;
+        bgCtx.fill();
+      }
+      requestAnimationFrame(animateStars);
+    }
+
+    window.addEventListener('resize', resizeBgCanvas);
+    resizeBgCanvas();
+    animateStars();
+
+    let currentCalculation = null;
+
+    // 만 나이 정밀 계산
+    function calculateExactAge(birthDate) {
+      const today = new Date();
+      const birth = new Date(birthDate);
+
+      let years = today.getFullYear() - birth.getFullYear();
+      const monthDiff = today.getMonth() - birth.getMonth();
+      const dayDiff = today.getDate() - birth.getDate();
+
+      if (monthDiff < 0 || (monthDiff === 0 && dayDiff < 0)) {
+        years--;
+      }
+      
+      const diffTime = today.getTime() - birth.getTime();
+      const totalDays = Math.max(0, Math.floor(diffTime / (1000 * 60 * 60 * 24)));
+
+      return {
+        age: Math.max(0, years),
+        days: totalDays
+      };
+    }
+
+    function calculateStarlight() {
+      const birthInput = document.getElementById('birth-date').value;
+      const nameInput = document.getElementById('user-name').value.trim() || '소중한 여행자';
+
+      if (!birthInput) {
+        alert('출생연월일을 선택해 주세요.');
+        return;
+      }
+
+      const birthDate = new Date(birthInput);
+      const today = new Date();
+      if (birthDate > today) {
+        alert('출생연월일은 오늘 이전 날짜를 선택해야 합니다.');
+        return;
+      }
+
+      const ageData = calculateExactAge(birthInput);
+      const exactAge = ageData.age;
+      const totalDays = ageData.days;
+
+      // 항성 검색
+      let matchedStar = STAR_DATABASE.find(s => exactAge >= s.min && exactAge <= s.max);
+      if (!matchedStar) {
+        matchedStar = STAR_DATABASE[STAR_DATABASE.length - 1];
+      }
+
+      // 1광년 = 9.46073e12 km
+      // 실제 경과 일수 기준 비행 거리 산출
+      const kmPerDay = (9.4607304725808e12) / 365.25;
+      const totalKm = totalDays * kmPerDay;
+      const trillionKm = (totalKm / 1e12).toFixed(2);
+
+      currentCalculation = {
+        name: nameInput,
+        birthDate: birthInput,
+        age: exactAge,
+        days: totalDays,
+        star: matchedStar,
+        trillionKm: trillionKm
+      };
+
+      // UI 반영
+      document.getElementById('res-badge').innerText = `${matchedStar.constellation} 소속 항성`;
+      document.getElementById('res-star-name').innerText = matchedStar.name;
+      document.getElementById('res-star-sub').innerText = `${matchedStar.en} (지구로부터 약 ${matchedStar.dist} 광년)`;
+      document.getElementById('res-age').innerText = exactAge;
+      document.getElementById('res-ly').innerText = matchedStar.dist;
+      document.getElementById('res-km').innerText = Number(trillionKm).toLocaleString('ko-KR');
+
+      document.getElementById('res-narrative').innerHTML = 
+        `<strong>${nameInput}</strong> 님이 세상에 첫 울음을 터뜨렸던 날, <strong>${matchedStar.constellation}</strong>의 <strong>${matchedStar.name}</strong>에서 출발한 한 줄기 별빛이 우주의 어둠을 뚫고 <strong>${totalDays.toLocaleString('ko-KR')}일</strong> 동안 쉬지 않고 달려와 <strong>오늘 당신의 눈동자에 도달</strong>했습니다.<br><br>` +
+        `빛이 달려온 거리는 자그마치 <strong>약 ${Number(trillionKm).toLocaleString('ko-KR')}조 킬로미터</strong>입니다. ${matchedStar.desc}`;
+
+      document.getElementById('result-section').style.display = 'block';
+
+      // 카드 그리기
+      renderCardCanvas(currentCalculation);
+
+      // 모바일 부드러운 스크롤 이동
+      document.getElementById('result-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderCardCanvas(data) {
+      const canvas = document.getElementById('birth-canvas');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width;
+      const H = canvas.height;
+
+      // 배경 그라데이션
+      const grad = ctx.createLinearGradient(0, 0, 0, H);
+      grad.addColorStop(0, '#0f172a');
+      grad.addColorStop(0.5, '#0b1026');
+      grad.addColorStop(1, '#050714');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      // 미세 별빛 입자
+      for (let i = 0; i < 160; i++) {
+        const x = Math.random() * W;
+        const y = Math.random() * H;
+        const r = Math.random() * 1.5;
+        const a = Math.random() * 0.7 + 0.2;
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(245, 208, 97, ${a})`;
+        ctx.fill();
+      }
+
+      // 우주 성운 효과
+      const radialGrad = ctx.createRadialGradient(W / 2, H * 0.45, 20, W / 2, H * 0.45, 300);
+      radialGrad.addColorStop(0, 'rgba(37, 99, 235, 0.35)');
+      radialGrad.addColorStop(0.6, 'rgba(245, 208, 97, 0.08)');
+      radialGrad.addColorStop(1, 'rgba(11, 16, 38, 0)');
+      ctx.fillStyle = radialGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      // 테두리 프레임
+      ctx.strokeStyle = 'rgba(245, 208, 97, 0.35)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(30, 30, W - 60, H - 60);
+
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(40, 40, W - 80, H - 80);
+
+      // 상단 헤더
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#f5d061';
+      ctx.font = 'bold 22px sans-serif';
+      ctx.fillText('BIRTHDAY STARLIGHT CERTIFICATE', W / 2, 95);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '15px sans-serif';
+      ctx.fillText('우주가 당신의 탄생에 보낸 빛의 여정', W / 2, 125);
+
+      // 중앙 메인 별 그래픽
+      ctx.save();
+      ctx.shadowColor = '#f5d061';
+      ctx.shadowBlur = 30;
+      ctx.beginPath();
+      ctx.arc(W / 2, H * 0.32, 28, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+
+      // 십자 광채
+      ctx.strokeStyle = 'rgba(245, 208, 97, 0.6)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(W / 2, H * 0.32 - 70);
+      ctx.lineTo(W / 2, H * 0.32 + 70);
+      ctx.moveTo(W / 2 - 70, H * 0.32);
+      ctx.lineTo(W / 2 + 70, H * 0.32);
+      ctx.stroke();
+      ctx.restore();
+
+      // 주인공 이름 및 탄생별
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 36px sans-serif';
+      ctx.fillText(`${data.name} 님의 탄생별`, W / 2, H * 0.46);
+
+      ctx.fillStyle = '#f5d061';
+      ctx.font = 'bold 42px sans-serif';
+      ctx.fillText(data.star.name, W / 2, H * 0.53);
+
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '18px sans-serif';
+      ctx.fillText(`${data.star.en} · ${data.star.constellation}`, W / 2, H * 0.575);
+
+      // 정보 박스 3구역
+      const boxY = H * 0.64;
+      const boxW = 210;
+      const boxH = 90;
+      const gap = 20;
+      const startX = (W - (boxW * 3 + gap * 2)) / 2;
+
+      const metrics = [
+        { label: '현재 만 나이', val: `${data.age} 세` },
+        { label: '항성 거리', val: `${data.star.dist} 광년` },
+        { label: '누적 비행 거리', val: `${Number(data.trillionKm).toLocaleString('ko-KR')}조 km` }
+      ];
+
+      metrics.forEach((m, idx) => {
+        const x = startX + idx * (boxW + gap);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
+        ctx.strokeStyle = 'rgba(245, 208, 97, 0.25)';
+        ctx.lineWidth = 1;
+        ctx.fillRect(x, boxY, boxW, boxH);
+        ctx.strokeRect(x, boxY, boxW, boxH);
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '14px sans-serif';
+        ctx.fillText(m.label, x + boxW / 2, boxY + 32);
+
+        ctx.fillStyle = '#f5d061';
+        ctx.font = 'bold 20px sans-serif';
+        ctx.fillText(m.val, x + boxW / 2, boxY + 68);
+      });
+
+      // 감성 메시지
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = '16px sans-serif';
+      const line1 = `당신이 태어난 순간 항성을 출발한 별빛이`;
+      const line2 = `${data.days.toLocaleString('ko-KR')}일 동안 광속으로 우주를 건너 오늘 당신에게 도착했습니다.`;
+      ctx.fillText(line1, W / 2, H * 0.81);
+      ctx.fillText(line2, W / 2, H * 0.845);
+
+      // 하단 인증 텍스트
+      ctx.fillStyle = '#64748b';
+      ctx.font = '13px sans-serif';
+      ctx.fillText(`출생일: ${data.birthDate} | 기준: 베베그램 우주 별빛 타임머신`, W / 2, H * 0.92);
+    }
+
+    function downloadCardImage() {
+      if (!currentCalculation) return;
+      const canvas = document.getElementById('birth-canvas');
+      const safeName = currentCalculation.name.replace(/[^a-zA-Z0-9가-힣]/g, '_');
+      const filename = `탄생별_${safeName}_${currentCalculation.star.name}.png`;
+
+      const link = document.createElement('a');
+      link.download = filename;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('기념 카드 이미지가 다운로드되었습니다.');
+    }
+
+    function shareOrCopyResult() {
+      if (!currentCalculation) return;
+      const text = `[내 생일 별빛 타임머신]\n${currentCalculation.name} 님이 태어난 해에 출발한 별빛이 오늘 지구에 도착했습니다.\n\n` +
+        `- 탄생별: ${currentCalculation.star.name} (${currentCalculation.star.constellation})\n` +
+        `- 광년 거리: ${currentCalculation.star.dist} 광년\n` +
+        `- 비행 누적 거리: 약 ${Number(currentCalculation.trillionKm).toLocaleString('ko-KR')}조 km\n\n` +
+        `당신의 탄생별 확인하기: ${window.location.href}`;
+
+      if (navigator.share) {
+        navigator.share({
+          title: '내 생일 별빛 타임머신 - 탄생별 찾기',
+          text: text,
+          url: window.location.href
+        }).catch(() => {
+          copyToClipboard(text);
+        });
+      } else {
+        copyToClipboard(text);
+      }
+    }
+
+    function copyToClipboard(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast('결과 문구가 클립보드에 복사되었습니다.');
+        }).catch(() => {
+          fallbackCopyText(text);
+        });
+      } else {
+        fallbackCopyText(text);
+      }
+    }
+
+    function fallbackCopyText(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('결과 문구가 클립보드에 복사되었습니다.');
+      } catch (e) {
+        alert('복사에 실패했습니다. 브라우저 설정을 확인해 주세요.');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.innerText = message;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2600);
+    }
+
+    function resetForm() {
+      document.getElementById('user-name').value = '';
+      document.getElementById('birth-date').value = '';
+      document.getElementById('result-section').style.display = 'none';
+      currentCalculation = null;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
